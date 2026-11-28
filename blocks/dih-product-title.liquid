@@ -5,7 +5,7 @@
   {% content_for 'block', type: 'dih-product-title', id: 'title' %}
 {%- enddoc -%}
 {%- assign product = closest.product -%}
-<h1 class="dih-product-title" {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>
+<h1 class="dih-product-title" {{ block.shopify_attributes }}>{{ block.settings.heading | default: product.title | escape }}</h1>
 
 {% stylesheet %}
   .dih-product-title {
@@ -34,6 +34,14 @@
     {
       "name": "t:dih.dih_product_title.preset",
       "category": "t:dih.categories.product"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:dih.dih_product_title.settings.heading.label",
+      "info": "t:dih.dih_product_title.settings.heading.info"
     }
   ]
 }

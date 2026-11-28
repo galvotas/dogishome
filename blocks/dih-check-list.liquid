@@ -1,0 +1,50 @@
+{%- doc -%}
+  Bullet list with golden check icons. Holds _dih-check-item blocks.
+
+  @example
+  {% content_for 'block', type: 'dih-check-list', id: 'bullets' %}
+{%- enddoc -%}
+<ul class="dih-checks" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</ul>
+
+{% stylesheet %}
+  .dih-checks {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :is(.dih-product-title, .dih-ptext) + .dih-checks {
+    margin-top: -4px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_check_list.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_dih-check-item"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_check_list.preset",
+      "category": "t:dih.categories.product",
+      "blocks": {
+        "c1": {
+          "type": "_dih-check-item"
+        }
+      },
+      "block_order": [
+        "c1"
+      ]
+    }
+  ]
+}
+{% endschema %}

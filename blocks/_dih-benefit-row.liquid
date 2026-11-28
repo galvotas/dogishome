@@ -1,0 +1,193 @@
+{%- doc -%}
+  Benefit row for the Benefits section: icon in a golden circle, a bold
+  title and a description.
+{%- enddoc -%}
+<li class="dih-benefit-row" {{ block.shopify_attributes }}>
+  <span class="dih-benefit-row__icon">{%- render 'dih-icon', name: block.settings.icon -%}</span>
+  <span class="dih-benefit-row__text">
+    <span class="dih-benefit-row__title">{{ block.settings.title | escape }}</span>
+    {%- if block.settings.text != blank -%}
+      <span class="dih-benefit-row__body">{{ block.settings.text | escape }}</span>
+    {%- endif -%}
+  </span>
+</li>
+
+{% stylesheet %}
+  .dih-benefit-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .dih-benefit-row__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--dih-golden-100);
+    color: var(--dih-golden-600);
+    font-size: 20px;
+  }
+
+  .dih-benefit-row__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .dih-benefit-row__title {
+    font: 700 16px/1.3 var(--dih-font-body);
+    color: var(--dih-ink-900);
+  }
+
+  .dih-benefit-row__body {
+    font: 400 15px/1.55 var(--dih-font-body);
+    color: var(--dih-ink-700);
+    text-wrap: pretty;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_benefit_row.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:dih.dih_benefit_row.settings.icon.label",
+      "options": [
+        {
+          "value": "sofa",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_sofa"
+        },
+        {
+          "value": "car",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_car"
+        },
+        {
+          "value": "bed-double",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_bed_double"
+        },
+        {
+          "value": "armchair",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_armchair"
+        },
+        {
+          "value": "house",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_house"
+        },
+        {
+          "value": "square",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_square"
+        },
+        {
+          "value": "truck",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_truck"
+        },
+        {
+          "value": "rotate-ccw",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_rotate_ccw"
+        },
+        {
+          "value": "shield-check",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_shield_check"
+        },
+        {
+          "value": "package-check",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_package_check"
+        },
+        {
+          "value": "heart-handshake",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_heart_handshake"
+        },
+        {
+          "value": "heart",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_heart"
+        },
+        {
+          "value": "droplets",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_droplets"
+        },
+        {
+          "value": "sparkles",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_sparkles"
+        },
+        {
+          "value": "paw-print",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_paw_print"
+        },
+        {
+          "value": "bone",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_bone"
+        },
+        {
+          "value": "leaf",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_leaf"
+        },
+        {
+          "value": "moon",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_moon"
+        },
+        {
+          "value": "repeat",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_repeat"
+        },
+        {
+          "value": "badge-check",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_badge_check"
+        },
+        {
+          "value": "circle-check",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_circle_check"
+        },
+        {
+          "value": "star",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_star"
+        },
+        {
+          "value": "anchor",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_anchor"
+        },
+        {
+          "value": "washing-machine",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_washing_machine"
+        },
+        {
+          "value": "grip-horizontal",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_grip_horizontal"
+        },
+        {
+          "value": "cloud",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_cloud"
+        },
+        {
+          "value": "check",
+          "label": "t:dih.dih_benefit_row.settings.icon.options.o_check"
+        }
+      ],
+      "default": "droplets"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:dih.dih_benefit_row.settings.title.label",
+      "default": "Waterproof protection"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:dih.dih_benefit_row.settings.text.label",
+      "default": "Helps keep moisture, wet paws and accidental spills away from your furniture."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_benefit_row.preset"
+    }
+  ]
+}
+{% endschema %}

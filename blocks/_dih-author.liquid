@@ -1,0 +1,74 @@
+{%- doc -%}
+  Author line for the story sections: name, role and a success badge.
+{%- enddoc -%}
+<div class="dih-author" {{ block.shopify_attributes }}>
+  <span class="dih-author__who">
+    <span class="dih-author__name">{{ block.settings.name | escape }}</span>
+    {%- if block.settings.role != blank -%}
+      <span class="dih-author__role">{{ block.settings.role | escape }}</span>
+    {%- endif -%}
+  </span>
+  {%- if block.settings.badge != blank -%}
+    <span class="dih-badge dih-badge--success">
+      {%- render 'dih-icon', name: 'badge-check' -%}
+      {{- block.settings.badge | escape -}}
+    </span>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .dih-author {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .dih-author__who {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .dih-author__name {
+    font: 700 14px/1.2 var(--dih-font-body);
+  }
+
+  .dih-author__role {
+    font: 400 13px/1.2 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_author.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:dih.dih_author.settings.name.label",
+      "default": "Diana B., co-founder"
+    },
+    {
+      "type": "text",
+      "id": "role",
+      "label": "t:dih.dih_author.settings.role.label",
+      "default": "Certified dog groomer"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "t:dih.dih_author.settings.badge.label",
+      "default": "Certified groomer"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_author.preset"
+    }
+  ]
+}
+{% endschema %}

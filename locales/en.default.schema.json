@@ -1243,9 +1243,49 @@
     "disclosures": "Disclosures"
   },
   "dih": {
-    "dih_bestseller": {
-      "name": "Bestseller (DIH)",
+    "dih_benefits": {
+      "name": "Benefits (DIH)",
       "settings": {
+        "image": {
+          "label": "Image",
+          "info": "On product pages, defaults to the product's featured image."
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "background": {
+          "label": "Background",
+          "options": {
+            "o_cream_100": "Cream",
+            "o_cream_200": "Sand",
+            "o_golden_100": "Golden",
+            "o_cream_50": "White"
+          }
+        },
+        "header_1": {
+          "content": "Padding"
+        },
+        "padding_block_start": {
+          "label": "Top"
+        },
+        "padding_block_end": {
+          "label": "Bottom"
+        }
+      },
+      "preset": "Benefits (DIH)"
+    },
+    "dih_bestseller": {
+      "settings": {
+        "title": {
+          "label": "Title",
+          "info": "Leave empty to show the product title."
+        },
         "eyebrow": {
           "label": "Eyebrow"
         },
@@ -1306,7 +1346,477 @@
           "label": "Bottom"
         }
       },
+      "name": "Bestseller (DIH)",
       "preset": "Bestseller (DIH)"
+    },
+    "dih_comparison": {
+      "name": "Comparison (DIH)",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "column_1": {
+          "label": "Column 1 (highlighted)"
+        },
+        "column_2": {
+          "label": "Column 2"
+        },
+        "column_3": {
+          "label": "Column 3"
+        },
+        "background": {
+          "label": "Background",
+          "options": {
+            "o_cream_100": "Cream",
+            "o_cream_200": "Sand",
+            "o_golden_100": "Golden",
+            "o_cream_50": "White"
+          }
+        },
+        "header_1": {
+          "content": "Padding"
+        },
+        "padding_block_start": {
+          "label": "Top"
+        },
+        "padding_block_end": {
+          "label": "Bottom"
+        }
+      },
+      "preset": "Comparison (DIH)"
+    },
+    "dih_problem": {
+      "name": "Problem (DIH)",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "closing": {
+          "label": "Closing line"
+        },
+        "background": {
+          "label": "Background",
+          "options": {
+            "o_cream_100": "Cream",
+            "o_cream_200": "Sand",
+            "o_golden_100": "Golden",
+            "o_cream_50": "White"
+          }
+        },
+        "header_1": {
+          "content": "Padding"
+        },
+        "padding_block_start": {
+          "label": "Top"
+        },
+        "padding_block_end": {
+          "label": "Bottom"
+        }
+      },
+      "preset": "Problem (DIH)"
+    },
+    "dih_reviews": {
+      "settings": {
+        "text": {
+          "label": "Text"
+        },
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "summary_label": {
+          "label": "Rating label"
+        },
+        "rating": {
+          "label": "Stars"
+        },
+        "count_prefix": {
+          "label": "Count prefix"
+        },
+        "count_text": {
+          "label": "Count"
+        },
+        "count_link": {
+          "label": "Count link"
+        },
+        "footnote": {
+          "label": "Footnote"
+        },
+        "anchor": {
+          "label": "Anchor ID",
+          "info": "Links to #reviews jump here."
+        },
+        "background": {
+          "label": "Background",
+          "options": {
+            "o_cream_100": "Cream",
+            "o_cream_200": "Sand",
+            "o_golden_100": "Golden",
+            "o_cream_50": "White"
+          }
+        },
+        "header_1": {
+          "content": "Padding"
+        },
+        "padding_block_start": {
+          "label": "Top"
+        },
+        "padding_block_end": {
+          "label": "Bottom"
+        }
+      },
+      "name": "Reviews (DIH)",
+      "preset": "Reviews (DIH)"
+    },
+    "dih_solution": {
+      "name": "Solution (DIH)",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "closing": {
+          "label": "Closing line"
+        },
+        "background": {
+          "label": "Background",
+          "options": {
+            "o_cream_100": "Cream",
+            "o_cream_200": "Sand",
+            "o_golden_100": "Golden",
+            "o_cream_50": "White"
+          }
+        },
+        "header_1": {
+          "content": "Padding"
+        },
+        "padding_block_start": {
+          "label": "Top"
+        },
+        "padding_block_end": {
+          "label": "Bottom"
+        }
+      },
+      "preset": "Solution (DIH)"
+    },
+    "dih_author": {
+      "name": "Author",
+      "settings": {
+        "name": {
+          "label": "Name"
+        },
+        "role": {
+          "label": "Role"
+        },
+        "badge": {
+          "label": "Badge"
+        }
+      },
+      "preset": "Author"
+    },
+    "dih_benefit_row": {
+      "name": "Benefit row",
+      "settings": {
+        "icon": {
+          "label": "Icon",
+          "options": {
+            "o_sofa": "Sofa",
+            "o_car": "Car",
+            "o_bed_double": "Bed",
+            "o_armchair": "Armchair",
+            "o_house": "House",
+            "o_square": "Square",
+            "o_truck": "Truck",
+            "o_rotate_ccw": "Returns",
+            "o_shield_check": "Shield",
+            "o_package_check": "Package",
+            "o_heart_handshake": "Heart handshake",
+            "o_heart": "Heart",
+            "o_droplets": "Droplets",
+            "o_sparkles": "Sparkles",
+            "o_paw_print": "Paw",
+            "o_bone": "Bone",
+            "o_leaf": "Leaf",
+            "o_moon": "Moon",
+            "o_repeat": "Repeat",
+            "o_badge_check": "Badge check",
+            "o_circle_check": "Check",
+            "o_star": "Star",
+            "o_anchor": "Anchor",
+            "o_washing_machine": "Washing machine",
+            "o_grip_horizontal": "Grip",
+            "o_cloud": "Cloud",
+            "o_check": "Check"
+          }
+        },
+        "title": {
+          "label": "Title"
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "preset": "Benefit row"
+    },
+    "dih_callout": {
+      "settings": {
+        "title": {
+          "label": "Title"
+        },
+        "icon": {
+          "label": "Icon",
+          "options": {
+            "o_heart_handshake": "Heart handshake",
+            "o_heart": "Heart",
+            "o_paw_print": "Paw",
+            "o_sparkles": "Sparkles",
+            "o_shield_check": "Shield",
+            "o_leaf": "Leaf"
+          }
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "name": "Callout",
+      "preset": "Callout"
+    },
+    "dih_check_item": {
+      "name": "Check item",
+      "settings": {
+        "text": {
+          "label": "Text"
+        }
+      },
+      "preset": "Check item"
+    },
+    "dih_compare_row": {
+      "name": "Comparison row",
+      "settings": {
+        "label": {
+          "label": "Feature"
+        },
+        "col_1": {
+          "label": "Column 1 has it"
+        },
+        "col_2": {
+          "label": "Column 2 has it"
+        },
+        "col_3": {
+          "label": "Column 3 has it"
+        }
+      },
+      "preset": "Comparison row"
+    },
+    "dih_photo_card": {
+      "name": "Photo card",
+      "settings": {
+        "image": {
+          "label": "Image"
+        },
+        "image_asset": {
+          "label": "Theme image file",
+          "info": "Used when no image is picked. A file name in the theme's assets folder."
+        },
+        "image_alt": {
+          "label": "Theme image alt text"
+        },
+        "title": {
+          "label": "Title"
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "preset": "Photo card"
+    },
+    "dih_text": {
+      "settings": {
+        "style": {
+          "options": {
+            "o_statement": "Statement (italic)",
+            "o_body": "Body",
+            "o_lead": "Lead"
+          },
+          "label": "Style"
+        },
+        "statement_size": {
+          "label": "Statement size"
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "name": "Text",
+      "preset": "Text"
+    },
+    "dih_bundle_picker": {
+      "settings": {
+        "desc_1": {
+          "label": "1-bed description"
+        },
+        "desc_2": {
+          "label": "2-bed description"
+        },
+        "desc_3": {
+          "label": "3-bed description"
+        },
+        "header_1": {
+          "content": "Product options"
+        },
+        "size_option_name": {
+          "label": "Size option name",
+          "info": "Must match the option name on the product."
+        },
+        "color_option_name": {
+          "label": "Color option name"
+        },
+        "default_size": {
+          "label": "Preselected size",
+          "info": "Option value or size label. Leave empty to use the first size."
+        },
+        "default_color": {
+          "label": "Preselected color",
+          "info": "Option value or color name. Leave empty to use the first color."
+        },
+        "header_2": {
+          "content": "Bundles"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "aside": {
+          "label": "Side note"
+        },
+        "default_bundle": {
+          "label": "Preselected bundle",
+          "options": {
+            "o_1": "1 bed",
+            "o_2": "2 beds",
+            "o_3": "3 beds"
+          }
+        },
+        "title_1": {
+          "label": "1-bed title"
+        },
+        "tag_1": {
+          "label": "1-bed tag"
+        },
+        "title_2": {
+          "label": "2-bed title"
+        },
+        "tag_2": {
+          "label": "2-bed tag"
+        },
+        "discount_2": {
+          "label": "2-bed discount",
+          "info": "Create a matching automatic discount (minimum quantity 2) in Shopify."
+        },
+        "title_3": {
+          "label": "3-bed title"
+        },
+        "tag_3": {
+          "label": "3-bed tag"
+        },
+        "discount_3": {
+          "label": "3-bed discount",
+          "info": "Create a matching automatic discount (minimum quantity 3) in Shopify."
+        },
+        "compare_multiplier": {
+          "label": "Before price multiplier",
+          "info": "The crossed-out price is the 1-bed price times this number, rounded."
+        },
+        "header_3": {
+          "content": "Selector"
+        },
+        "beds_hint": {
+          "label": "Per-bed hint"
+        },
+        "bestseller_color": {
+          "label": "Bestseller color",
+          "info": "Option value or color name that shows the badge."
+        },
+        "bestseller_label": {
+          "label": "Bestseller badge"
+        },
+        "summary_heading": {
+          "label": "Summary heading"
+        },
+        "shipping_note": {
+          "label": "Shipping note",
+          "info": "[date] is replaced with tomorrow's date."
+        },
+        "header_4": {
+          "content": "Size guide"
+        },
+        "show_size_guide": {
+          "label": "Show size guide",
+          "info": "Lists the size blocks added to this picker."
+        },
+        "size_guide_label": {
+          "label": "Link label"
+        },
+        "size_guide_title": {
+          "label": "Dialog title"
+        },
+        "size_guide_text": {
+          "label": "Dialog text"
+        }
+      },
+      "name": "Bundle picker",
+      "preset": "Bundle picker"
+    },
+    "dih_check_list": {
+      "name": "Check list",
+      "preset": "Check list"
+    },
+    "categories": {
+      "product": "Product"
+    },
+    "dih_product_text": {
+      "name": "Product text",
+      "settings": {
+        "style": {
+          "label": "Style",
+          "options": {
+            "o_subtitle": "Subtitle",
+            "o_intro": "Intro"
+          }
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "preset": "Product text"
+    },
+    "dih_product_title": {
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "info": "Leave empty to show the product title."
+        }
+      },
+      "name": "Product title",
+      "preset": "Product title"
     },
     "dih_hero": {
       "name": "Hero (DIH)",
@@ -1609,58 +2119,6 @@
         }
       }
     },
-    "dih_reviews": {
-      "name": "Reviews (DIH)",
-      "settings": {
-        "eyebrow": {
-          "label": "Eyebrow"
-        },
-        "heading": {
-          "label": "Heading"
-        },
-        "summary_label": {
-          "label": "Rating label"
-        },
-        "rating": {
-          "label": "Stars"
-        },
-        "count_prefix": {
-          "label": "Count prefix"
-        },
-        "count_text": {
-          "label": "Count"
-        },
-        "count_link": {
-          "label": "Count link"
-        },
-        "footnote": {
-          "label": "Footnote"
-        },
-        "anchor": {
-          "label": "Anchor ID",
-          "info": "Links to #reviews jump here."
-        },
-        "background": {
-          "label": "Background",
-          "options": {
-            "o_cream_100": "Cream",
-            "o_cream_200": "Sand",
-            "o_golden_100": "Golden",
-            "o_cream_50": "White"
-          }
-        },
-        "header_1": {
-          "content": "Padding"
-        },
-        "padding_block_start": {
-          "label": "Top"
-        },
-        "padding_block_end": {
-          "label": "Bottom"
-        }
-      },
-      "preset": "Reviews (DIH)"
-    },
     "dih_ugc": {
       "name": "Customer photos (DIH)",
       "settings": {
@@ -1711,26 +2169,6 @@
         }
       },
       "preset": "Accordion row"
-    },
-    "dih_callout": {
-      "name": "Callout",
-      "settings": {
-        "icon": {
-          "label": "Icon",
-          "options": {
-            "o_heart_handshake": "Heart handshake",
-            "o_heart": "Heart",
-            "o_paw_print": "Paw",
-            "o_sparkles": "Sparkles",
-            "o_shield_check": "Shield",
-            "o_leaf": "Leaf"
-          }
-        },
-        "text": {
-          "label": "Text"
-        }
-      },
-      "preset": "Callout"
     },
     "dih_color": {
       "name": "Color details",
@@ -1816,22 +2254,6 @@
         }
       },
       "preset": "Size details"
-    },
-    "dih_text": {
-      "name": "Text",
-      "settings": {
-        "style": {
-          "label": "Style",
-          "options": {
-            "o_body": "Body",
-            "o_lead": "Lead"
-          }
-        },
-        "text": {
-          "label": "Text"
-        }
-      },
-      "preset": "Text"
     },
     "dih_trust_item": {
       "name": "Trust item",
@@ -1937,116 +2359,6 @@
       },
       "preset": "Accordion"
     },
-    "categories": {
-      "product": "Product"
-    },
-    "dih_bundle_picker": {
-      "name": "Bundle picker",
-      "settings": {
-        "header_1": {
-          "content": "Product options"
-        },
-        "size_option_name": {
-          "label": "Size option name",
-          "info": "Must match the option name on the product."
-        },
-        "color_option_name": {
-          "label": "Color option name"
-        },
-        "default_size": {
-          "label": "Preselected size",
-          "info": "Option value or size label. Leave empty to use the first size."
-        },
-        "default_color": {
-          "label": "Preselected color",
-          "info": "Option value or color name. Leave empty to use the first color."
-        },
-        "header_2": {
-          "content": "Bundles"
-        },
-        "heading": {
-          "label": "Heading"
-        },
-        "aside": {
-          "label": "Side note"
-        },
-        "default_bundle": {
-          "label": "Preselected bundle",
-          "options": {
-            "o_1": "1 bed",
-            "o_2": "2 beds",
-            "o_3": "3 beds"
-          }
-        },
-        "title_1": {
-          "label": "1-bed title"
-        },
-        "tag_1": {
-          "label": "1-bed tag"
-        },
-        "title_2": {
-          "label": "2-bed title"
-        },
-        "tag_2": {
-          "label": "2-bed tag"
-        },
-        "discount_2": {
-          "label": "2-bed discount",
-          "info": "Create a matching automatic discount (minimum quantity 2) in Shopify."
-        },
-        "title_3": {
-          "label": "3-bed title"
-        },
-        "tag_3": {
-          "label": "3-bed tag"
-        },
-        "discount_3": {
-          "label": "3-bed discount",
-          "info": "Create a matching automatic discount (minimum quantity 3) in Shopify."
-        },
-        "compare_multiplier": {
-          "label": "Before price multiplier",
-          "info": "The crossed-out price is the 1-bed price times this number, rounded."
-        },
-        "header_3": {
-          "content": "Selector"
-        },
-        "beds_hint": {
-          "label": "Per-bed hint"
-        },
-        "bestseller_color": {
-          "label": "Bestseller color",
-          "info": "Option value or color name that shows the badge."
-        },
-        "bestseller_label": {
-          "label": "Bestseller badge"
-        },
-        "summary_heading": {
-          "label": "Summary heading"
-        },
-        "shipping_note": {
-          "label": "Shipping note",
-          "info": "[date] is replaced with tomorrow's date."
-        },
-        "header_4": {
-          "content": "Size guide"
-        },
-        "show_size_guide": {
-          "label": "Show size guide",
-          "info": "Lists the size blocks added to this picker."
-        },
-        "size_guide_label": {
-          "label": "Link label"
-        },
-        "size_guide_title": {
-          "label": "Dialog title"
-        },
-        "size_guide_text": {
-          "label": "Dialog text"
-        }
-      },
-      "preset": "Bundle picker"
-    },
     "dih_mini_reviews": {
       "name": "Mini reviews",
       "settings": {
@@ -2062,10 +2374,6 @@
     "dih_payment_icons": {
       "name": "Payment icons",
       "preset": "Payment icons"
-    },
-    "dih_product_title": {
-      "name": "Product title",
-      "preset": "Product title"
     },
     "dih_rating_row": {
       "name": "Rating row",

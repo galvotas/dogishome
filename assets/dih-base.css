@@ -507,3 +507,33 @@
   max-width: 680px;
   padding-bottom: 20px;
 }
+
+/* Centered section header (eyebrow, h2, subline) and statement line */
+.dih-sec-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 680px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.dih-sec-head__text {
+  font: 400 17px/1.55 var(--dih-font-body);
+  color: var(--dih-ink-700);
+  text-wrap: pretty;
+}
+
+.dih-statement {
+  font-family: var(--dih-font-display);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--dih-ink-900);
+}
+
+.dih-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+}

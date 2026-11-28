@@ -1,0 +1,60 @@
+{%- doc -%}
+  One comparison table row: a feature label and a yes/no mark for each of
+  the three compared products.
+{%- enddoc -%}
+<tr class="dih-compare__row" {{ block.shopify_attributes }}>
+  <th scope="row" class="dih-compare__label">{{ block.settings.label | escape }}</th>
+  {%- for i in (1..3) -%}
+    {%- liquid
+      assign key = 'col_' | append: i
+      assign has = block.settings[key]
+    -%}
+    <td class="dih-compare__cell{% if forloop.first %} dih-compare__cell--hl{% endif %}">
+      {%- if has -%}
+        {%- render 'dih-icon', name: 'circle-check', class: 'dih-compare__yes' -%}
+        <span class="dih-visually-hidden">{{ 'dih.compare.yes' | t }}</span>
+      {%- else -%}
+        {%- render 'dih-icon', name: 'circle-x', class: 'dih-compare__no' -%}
+        <span class="dih-visually-hidden">{{ 'dih.compare.no' | t }}</span>
+      {%- endif -%}
+    </td>
+  {%- endfor -%}
+</tr>
+
+{% schema %}
+{
+  "name": "t:dih.dih_compare_row.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:dih.dih_compare_row.settings.label.label",
+      "default": "Waterproof protection"
+    },
+    {
+      "type": "checkbox",
+      "id": "col_1",
+      "label": "t:dih.dih_compare_row.settings.col_1.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "col_2",
+      "label": "t:dih.dih_compare_row.settings.col_2.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "col_3",
+      "label": "t:dih.dih_compare_row.settings.col_3.label",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_compare_row.preset"
+    }
+  ]
+}
+{% endschema %}

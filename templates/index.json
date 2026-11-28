@@ -27,32 +27,43 @@
     "bestseller": {
       "type": "dih-bestseller",
       "blocks": {
-        "benefit_1": {
-          "type": "_dih-benefit",
+        "check_1": {
+          "type": "_dih-check-item",
           "settings": {
-            "icon": "anchor",
-            "text": "Stays in place when they jump up"
+            "text": "<b>Protects furniture</b> from fur, dirt and muddy paws"
           }
         },
-        "benefit_2": {
-          "type": "_dih-benefit",
+        "check_2": {
+          "type": "_dih-check-item",
           "settings": {
-            "icon": "droplets",
-            "text": "Waterproof core protects the sofa"
+            "text": "<b>Waterproof protection</b> against everyday messes"
           }
         },
-        "benefit_3": {
-          "type": "_dih-benefit",
+        "check_3": {
+          "type": "_dih-check-item",
           "settings": {
-            "icon": "washing-machine",
-            "text": "Machine washable"
+            "text": "<b>Soft, raised edges</b> for ultimate comfort"
+          }
+        },
+        "check_4": {
+          "type": "_dih-check-item",
+          "settings": {
+            "text": "<b>Non-slip backing</b> that keeps the bed in place"
+          }
+        },
+        "check_5": {
+          "type": "_dih-check-item",
+          "settings": {
+            "text": "<b>Machine washable</b> for effortless cleaning"
           }
         }
       },
       "block_order": [
-        "benefit_1",
-        "benefit_2",
-        "benefit_3"
+        "check_1",
+        "check_2",
+        "check_3",
+        "check_4",
+        "check_5"
       ],
       "settings": {
         "eyebrow": "Our bestseller",
@@ -69,63 +80,54 @@
         "button_label": "Shop now",
         "background": "cream-200",
         "padding-block-start": 88,
-        "padding-block-end": 88
+        "padding-block-end": 88,
+        "title": "The Clean & Cozy Dog Bed"
       }
     },
-    "ugc": {
-      "type": "dih-ugc",
+    "solution": {
+      "type": "dih-solution",
       "blocks": {
-        "photo_1": {
-          "type": "_dih-ugc-card",
+        "card_1": {
+          "type": "_dih-photo-card",
           "settings": {
-            "name": "Bella · size L",
-            "caption": "ugc · golden retriever on sofa"
+            "image_asset": "dih-use-couch.jpg",
+            "image_alt": "Dachshund asleep on a grey sofa bed",
+            "title": "A cleaner couch",
+            "text": "Enjoy endless cuddles without worrying about dirty cushions."
           }
         },
-        "photo_2": {
-          "type": "_dih-ugc-card",
+        "card_2": {
+          "type": "_dih-photo-card",
           "settings": {
-            "name": "Milo · size XL",
-            "caption": "ugc · beagle curled up"
+            "image_asset": "dih-use-bed.jpg",
+            "image_alt": "Dachshund asleep on a cream bed protector on a blue duvet",
+            "title": "Fresher bedding",
+            "text": "Let your best friend sleep close without the mess."
           }
         },
-        "photo_3": {
-          "type": "_dih-ugc-card",
+        "card_3": {
+          "type": "_dih-photo-card",
           "settings": {
-            "name": "Rosie · size M",
-            "caption": "ugc · owner and dog on couch"
-          }
-        },
-        "photo_4": {
-          "type": "_dih-ugc-card",
-          "settings": {
-            "name": "Otis · size XXL",
-            "caption": "ugc · two dogs on 3-seat sofa"
-          }
-        },
-        "photo_5": {
-          "type": "_dih-ugc-card",
-          "settings": {
-            "name": "Nala · size S",
-            "caption": "ugc · small dog on armchair"
+            "image_asset": "dih-use-car.jpg",
+            "image_alt": "Small white dog in a quilted bed on the back seat",
+            "title": "A cleaner car",
+            "text": "Enjoy more adventures together and less cleaning afterward."
           }
         }
       },
       "block_order": [
-        "photo_1",
-        "photo_2",
-        "photo_3",
-        "photo_4",
-        "photo_5"
+        "card_1",
+        "card_2",
+        "card_3"
       ],
       "settings": {
-        "rating_label": "Excellent",
-        "rating_link": "#reviews",
-        "heading": "Happy pups, clean sofas",
-        "text": "Real dogs, real homes. See where they settle in.",
+        "eyebrow": "3-in-1 protection",
+        "heading": "One bed. Three cleaner spaces.",
+        "text": "All the comfort your dog deserves. All the protection your home and car need.",
+        "closing": "More freedom for your dog. Less cleaning for you.",
         "background": "golden-100",
-        "padding-block-start": 80,
-        "padding-block-end": 80
+        "padding-block-start": 96,
+        "padding-block-end": 96
       }
     },
     "mission": {
@@ -135,28 +137,37 @@
           "type": "_dih-text",
           "settings": {
             "style": "lead",
-            "text": "<p>Every dog deserves a warm, clean place to call their own.</p>"
+            "text": "<p>On the couch. In our beds. On our adventures.</p>"
           }
         },
         "body_1": {
           "type": "_dih-text",
           "settings": {
             "style": "body",
-            "text": "<p>We started Dog is Home after years of sharing our sofa with our own dogs. We wanted a bed that gives them a spot of their own and keeps the house clean, without looking like an old blanket thrown over the couch.</p>"
+            "text": "<p>We believe having a dog shouldn't mean choosing between a clean home and spending time with your best friend.</p>"
           }
         },
         "body_2": {
           "type": "_dih-text",
           "settings": {
             "style": "body",
-            "text": "<p>Every order also helps dogs still waiting for a home. We give 3% of all profit to dog shelters across the USA, Canada and Australia.</p>"
+            "text": "<p>That's why we created Dog is Home — thoughtfully designed essentials that make sharing your space with your dog cleaner, easier and more comfortable.</p>"
+          }
+        },
+        "statement": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "statement",
+            "statement_size": 22,
+            "text": "<p>Because home isn't just a place.<br>It's wherever your dog is.</p>"
           }
         },
         "callout": {
           "type": "_dih-callout",
           "settings": {
             "icon": "heart-handshake",
-            "text": "3% of all profit goes to dog shelters in the USA, Canada and Australia."
+            "title": "Every purchase helps a dog find their home.",
+            "text": "We donate 3% of our profits to dog shelters across the USA, Canada and Australia, helping dogs still waiting for a family of their own."
           }
         }
       },
@@ -164,11 +175,12 @@
         "lead",
         "body_1",
         "body_2",
+        "statement",
         "callout"
       ],
       "settings": {
         "eyebrow": "Our mission",
-        "heading": "Why we started Dog is Home",
+        "heading": "Because dogs belong wherever we are.",
         "image_ratio": "4 / 5",
         "focal_point": "50% 70%",
         "image_position": "right",
@@ -192,21 +204,28 @@
           "type": "_dih-text",
           "settings": {
             "style": "body",
-            "text": "<p>As a certified groomer, Diana handles dozens of dogs every week and knows what helps them relax: soft fabric, a raised edge to lean on and a surface that stays clean and fresh.</p>"
+            "text": "<p>As a certified groomer, our co-founder Diana works with dogs every day and understands what makes them feel comfortable and relaxed.</p>"
           }
         },
         "body_2": {
           "type": "_dih-text",
           "settings": {
             "style": "body",
-            "text": "<p>She tested every fabric, bolster and backing with our own dogs and her grooming clients before we made the first bed.</p>"
+            "text": "<p>From the soft fabric and supportive edges to the protective, non-slip backing, every detail was chosen with both dogs and their humans in mind.</p>"
           }
         },
-        "quote": {
-          "type": "_dih-quote",
+        "statement": {
+          "type": "_dih-text",
           "settings": {
-            "quote": "“The raised edges give dogs a place to rest their head, and that alone helps most of them settle faster.”",
-            "name": "Diana Basalayeva, co-founder",
+            "style": "statement",
+            "statement_size": 21,
+            "text": "<p>Because a comfortable dog and a clean home shouldn't be mutually exclusive.</p>"
+          }
+        },
+        "author": {
+          "type": "_dih-author",
+          "settings": {
+            "name": "Diana B., co-founder",
             "role": "Certified dog groomer",
             "badge": "Certified groomer"
           }
@@ -216,14 +235,15 @@
         "lead",
         "body_1",
         "body_2",
-        "quote"
+        "statement",
+        "author"
       ],
       "settings": {
         "eyebrow": "Groomer approved",
-        "heading": "Made for the dogs who run the house",
+        "heading": "Designed for dogs. Thoughtfully made for their humans.",
         "image_ratio": "4 / 3",
         "focal_point": "",
-        "image_position": "right",
+        "image_position": "left",
         "mobile_image": "under_heading",
         "background": "cream-200",
         "padding-block-start": 96,
@@ -344,7 +364,8 @@
         "anchor": "reviews",
         "background": "cream-100",
         "padding-block-start": 88,
-        "padding-block-end": 88
+        "padding-block-end": 88,
+        "text": ""
       }
     },
     "faq": {
@@ -353,7 +374,7 @@
         "faq_1": {
           "type": "_dih-accordion-item",
           "settings": {
-            "heading": "Will it fit my sofa?",
+            "heading": "Will it fit my couch?",
             "content": "<p>Measure the width and depth of your seat and compare it to our size guide. If you're between sizes, go one size up.</p>",
             "open": true
           }
@@ -361,56 +382,80 @@
         "faq_2": {
           "type": "_dih-accordion-item",
           "settings": {
-            "heading": "Is it fully waterproof?",
-            "content": "<p>Yes. A waterproof inner layer sits between the soft top and the non-slip base, so spills and accidents don't reach your sofa.</p>",
+            "heading": "Is the bed fully waterproof?",
+            "content": "<p>Yes. A waterproof inner layer sits between the soft top and the non-slip base, so spills and accidents don't reach your furniture.</p>",
             "open": false
           }
         },
         "faq_3": {
           "type": "_dih-accordion-item",
           "settings": {
-            "heading": "Can I choose different sizes and colors in a bundle?",
-            "content": "<p>Yes. When you pick 2 or 3 beds, you can choose a size and color for each one.</p>",
+            "heading": "Can I wash it in the washing machine?",
+            "content": "<p>Yes. Machine wash cold on a gentle cycle and tumble dry low. Avoid bleach and fabric softener to protect the waterproof layer.</p>",
             "open": false
           }
         },
         "faq_4": {
           "type": "_dih-accordion-item",
           "settings": {
-            "heading": "How do I wash it?",
-            "content": "<p>Machine wash cold on a gentle cycle and tumble dry low. Avoid bleach and fabric softener to protect the waterproof layer.</p>",
+            "heading": "Does it protect against dog hair and muddy paws?",
+            "content": "<p>Yes. Fur, dirt and muddy paw prints stay on the bed instead of your furniture. Shake it out, use a lint roller or put it in the wash.</p>",
             "open": false
           }
         },
         "faq_5": {
           "type": "_dih-accordion-item",
           "settings": {
-            "heading": "Will it slide around?",
-            "content": "<p>The non-slip backing grips the sofa cushions, so the bed stays in place when your dog jumps on and off.</p>",
+            "heading": "Can I use it in my car?",
+            "content": "<p>Yes. It fits the back seat or the trunk, and the non-slip backing keeps it in place while you drive.</p>",
             "open": false
           }
         },
         "faq_6": {
           "type": "_dih-accordion-item",
           "settings": {
-            "heading": "How much is shipping?",
-            "content": "<p>Shipping is free on every order.</p>",
+            "heading": "Will it slide around on my furniture?",
+            "content": "<p>The non-slip backing grips the cushions, so the bed stays in place when your dog jumps on and off.</p>",
             "open": false
           }
         },
         "faq_7": {
           "type": "_dih-accordion-item",
           "settings": {
-            "heading": "When will I receive it?",
-            "content": "<p>Orders ship within 1–2 business days and usually arrive within 5–9 days.</p>",
+            "heading": "Can I mix and match sizes and colors in a bundle?",
+            "content": "<p>Yes. When you pick 2 or 3 beds, you can choose a size and color for each one.</p>",
             "open": false
           }
         },
         "faq_8": {
           "type": "_dih-accordion-item",
           "settings": {
-            "heading": "Do you offer a guarantee?",
-            "content": "<p>Every bed comes with a 90-day money-back guarantee and a 1-year warranty.</p>",
+            "heading": "Is shipping free?",
+            "content": "<p>Yes. Shipping is free on every order.</p>",
+            "open": false
+          }
+        },
+        "faq_9": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "When will my order arrive?",
+            "content": "<p>Orders ship within 1–2 business days and usually arrive within 5–9 days.</p>",
+            "open": false
+          }
+        },
+        "faq_10": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "What if my dog doesn't love it?",
+            "content": "<p>Return it within 90 days for a full refund. Every bed also comes with a 1-year warranty.</p>",
+            "open": false
+          }
+        },
+        "faq_11": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Can it be used for cats?",
+            "content": "<p>Of course! Cats love the soft surface and raised edges just as much, and the bed keeps their fur off your couch, bed and car too.</p>",
             "open": false
           }
         }
@@ -423,11 +468,14 @@
         "faq_5",
         "faq_6",
         "faq_7",
-        "faq_8"
+        "faq_8",
+        "faq_9",
+        "faq_10",
+        "faq_11"
       ],
       "settings": {
-        "eyebrow": "Got questions? We've got answers",
-        "heading": "Frequently asked questions",
+        "eyebrow": "FAQ",
+        "heading": "Everything you need to know",
         "background": "cream-200",
         "padding-block-start": 96,
         "padding-block-end": 96
@@ -437,7 +485,7 @@
   "order": [
     "hero",
     "bestseller",
-    "ugc",
+    "solution",
     "mission",
     "groomer",
     "reviews",

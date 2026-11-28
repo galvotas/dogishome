@@ -58,7 +58,7 @@
           </span>
         {%- endif -%}
         <h3 class="dih-bestseller__title">
-          <a href="{{ product_url }}">{{ product.title | default: section.settings.fallback_title | escape }}</a>
+          <a href="{{ product_url }}">{{ section.settings.title | default: product.title | default: section.settings.fallback_title | escape }}</a>
         </h3>
         <ul class="dih-bestseller__benefits">
           {% content_for 'blocks' %}
@@ -199,7 +199,7 @@
   .dih-bestseller__benefits {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
   }
 
   .dih-bestseller__colors {
@@ -246,6 +246,9 @@
   "class": "dih-bestseller-section",
   "blocks": [
     {
+      "type": "_dih-check-item"
+    },
+    {
       "type": "_dih-benefit"
     }
   ],
@@ -266,6 +269,12 @@
       "type": "product",
       "id": "product",
       "label": "t:dih.dih_bestseller.settings.product.label"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:dih.dih_bestseller.settings.title.label",
+      "info": "t:dih.dih_bestseller.settings.title.info"
     },
     {
       "type": "text",
@@ -385,32 +394,29 @@
     {
       "name": "t:dih.dih_bestseller.preset",
       "blocks": {
-        "b1": {
-          "type": "_dih-benefit",
+        "c1": {
+          "type": "_dih-check-item",
           "settings": {
-            "icon": "anchor",
-            "text": "Stays in place when they jump up"
+            "text": "<b>Protects furniture</b> from fur, dirt and muddy paws"
           }
         },
-        "b2": {
-          "type": "_dih-benefit",
+        "c2": {
+          "type": "_dih-check-item",
           "settings": {
-            "icon": "droplets",
-            "text": "Waterproof core protects the sofa"
+            "text": "<b>Waterproof protection</b> against everyday messes"
           }
         },
-        "b3": {
-          "type": "_dih-benefit",
+        "c3": {
+          "type": "_dih-check-item",
           "settings": {
-            "icon": "washing-machine",
-            "text": "Machine washable"
+            "text": "<b>Machine washable</b> for effortless cleaning"
           }
         }
       },
       "block_order": [
-        "b1",
-        "b2",
-        "b3"
+        "c1",
+        "c2",
+        "c3"
       ]
     }
   ]

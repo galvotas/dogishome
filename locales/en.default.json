@@ -402,6 +402,10 @@
     }
   },
   "dih": {
+    "compare": {
+      "yes": "Yes",
+      "no": "No"
+    },
     "general": {
       "close": "Close",
       "image_placeholder": "Image coming soon"

@@ -1,0 +1,236 @@
+{% comment %}
+  Section contract.
+  Comparison table: centered heading and subline over a white table card.
+  Three product columns (the first is highlighted) and one _dih-compare-row
+  block per feature with a yes/no mark per column.
+  @example
+  <!-- Add "Comparison (DIH)" to the product template -->
+{% endcomment %}
+<div
+  class="dih dih-section dih-comparison dih-bg--{{ section.settings.background }}"
+  style="--dih-pad-top: {{ section.settings.padding-block-start }}px; --dih-pad-bottom: {{ section.settings.padding-block-end }}px;"
+>
+  <div class="dih-container dih-compare">
+    <div class="dih-sec-head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="dih-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="dih-h2">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="dih-sec-head__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+    <div class="dih-compare__scroll" tabindex="0" role="region" aria-label="{{ section.settings.heading | escape }}">
+      <table class="dih-compare__table">
+        <colgroup><col class="dih-compare__col-label"><col><col><col></colgroup>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col" class="dih-compare__head dih-compare__cell--hl">{{ section.settings.column_1 | escape }}</th>
+            <th scope="col" class="dih-compare__head">{{ section.settings.column_2 | escape }}</th>
+            <th scope="col" class="dih-compare__head">{{ section.settings.column_3 | escape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% content_for 'blocks' %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .dih-compare {
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .dih-compare__scroll {
+    position: relative;
+    overflow-x: auto;
+  }
+
+  .dih-compare__scroll:focus-visible {
+    outline: none;
+    box-shadow: var(--dih-focus-ring);
+    border-radius: var(--dih-radius-lg);
+  }
+
+  .dih-compare__table {
+    width: 100%;
+    min-width: 560px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border-radius: var(--dih-radius-lg);
+    box-shadow: var(--dih-shadow-sm);
+    overflow: hidden;
+    font: 500 15px/1.35 var(--dih-font-body);
+  }
+
+  .dih-compare__col-label {
+    width: 34.8%;
+  }
+
+  .dih-compare__table td,
+  .dih-compare__table th {
+    padding: 16px 12px;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .dih-compare__table thead td,
+  .dih-compare__table thead th {
+    padding: 18px 12px;
+  }
+
+  .dih-compare__head {
+    font: 600 14px/1.25 var(--dih-font-body);
+    color: var(--dih-ink-700);
+  }
+
+  .dih-compare__head.dih-compare__cell--hl {
+    font: 700 15px/1.25 var(--dih-font-body);
+    color: var(--dih-ink-900);
+  }
+
+  .dih-compare__cell--hl {
+    background: var(--dih-golden-100);
+  }
+
+  .dih-compare__table tbody > tr > * {
+    border-top: 1px solid var(--dih-border-subtle);
+  }
+
+  .dih-compare__table .dih-compare__label {
+    padding: 16px 20px;
+    text-align: start;
+    font-weight: 600;
+    color: var(--dih-ink-900);
+  }
+
+  .dih-compare__cell {
+    font-size: 22px;
+    line-height: 1.35;
+  }
+
+  .dih-compare__yes {
+    color: var(--dih-ink-500);
+  }
+
+  .dih-compare__cell--hl .dih-compare__yes {
+    color: var(--dih-success);
+  }
+
+  .dih-compare__no {
+    color: var(--dih-ink-300);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_comparison.name",
+  "tag": "section",
+  "class": "dih-comparison-section",
+  "blocks": [
+    {
+      "type": "_dih-compare-row"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:dih.dih_comparison.settings.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:dih.dih_comparison.settings.heading.label",
+      "default": "Not just another dog bed."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:dih.dih_comparison.settings.text.label",
+      "default": "All the comfort of a dog bed. All the protection of a furniture cover. Without having to choose between the two."
+    },
+    {
+      "type": "text",
+      "id": "column_1",
+      "label": "t:dih.dih_comparison.settings.column_1.label",
+      "default": "Dog is Home"
+    },
+    {
+      "type": "text",
+      "id": "column_2",
+      "label": "t:dih.dih_comparison.settings.column_2.label",
+      "default": "Regular dog bed"
+    },
+    {
+      "type": "text",
+      "id": "column_3",
+      "label": "t:dih.dih_comparison.settings.column_3.label",
+      "default": "Furniture cover"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "t:dih.dih_comparison.settings.background.label",
+      "options": [
+        {
+          "value": "cream-100",
+          "label": "t:dih.dih_comparison.settings.background.options.o_cream_100"
+        },
+        {
+          "value": "cream-200",
+          "label": "t:dih.dih_comparison.settings.background.options.o_cream_200"
+        },
+        {
+          "value": "golden-100",
+          "label": "t:dih.dih_comparison.settings.background.options.o_golden_100"
+        },
+        {
+          "value": "cream-50",
+          "label": "t:dih.dih_comparison.settings.background.options.o_cream_50"
+        }
+      ],
+      "default": "cream-200"
+    },
+    {
+      "type": "header",
+      "content": "t:dih.dih_comparison.settings.header_1.content"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:dih.dih_comparison.settings.padding_block_start.label",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:dih.dih_comparison.settings.padding_block_end.label",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_comparison.preset"
+    }
+  ]
+}
+{% endschema %}

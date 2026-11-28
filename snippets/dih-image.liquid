@@ -1,0 +1,34 @@
+{%- doc -%}
+  Renders a merchant-picked image responsively, or falls back to an image
+  bundled in the theme's assets folder when nothing is picked.
+
+  @param {object} [image] - Image from an image_picker setting
+  @param {string} [asset] - Fallback file name in assets/, e.g. 'dih-use-couch.jpg'
+  @param {string} [alt] - Alt text for the fallback asset (picked images use their own alt)
+  @param {string} [class] - Class for the img element
+  @param {string} [sizes] - Sizes attribute for responsive images
+  @param {string} [loading] - 'lazy' (default) or 'eager'
+
+  @example
+  {% render 'dih-image', image: block.settings.image, asset: block.settings.image_asset, alt: block.settings.image_alt, class: 'dih-card__img', sizes: '33vw' %}
+{%- enddoc -%}
+{%- liquid
+  assign loading = loading | default: 'lazy'
+  assign sizes = sizes | default: '100vw'
+-%}
+{%- if image != blank -%}
+  {{
+    image
+    | image_url: width: 1600
+    | image_tag:
+      widths: '400, 600, 800, 1000, 1200, 1600',
+      sizes: sizes,
+      loading: loading,
+      alt: image.alt,
+      class: class
+  }}
+{%- elsif asset != blank -%}
+  <img src="{{ asset | asset_url }}" alt="{{ alt | escape }}" class="{{ class }}" loading="{{ loading }}">
+{%- else -%}
+  <div class="dih-ph {{ class }}"><span class="dih-ph__label">{{ 'dih.general.image_placeholder' | t }}</span></div>
+{%- endif -%}

@@ -29,12 +29,12 @@ const ADDED_MS = 2200;
  * Pricing (per README): each bed uses its variant price. A bundle of n beds
  * takes off[n-1] percent per bed, rounded to whole currency units. The
  * crossed-out "before" price is round(1-bed price x multiplier) per bed.
- * Savings under 50 units display as a percentage, otherwise as money.
+ * Bundle cards show the saving in money; the summary shows % under 50 units, otherwise money.
  *
  * @typedef {{
  *   config: HTMLScriptElement, form: HTMLFormElement,
  *   bundleInputs: HTMLInputElement[], cardPer: HTMLElement[], cardCompare: HTMLElement[],
- *   cardSave: HTMLElement[], cardSub: HTMLElement[],
+ *   cardSave: HTMLElement[],
  *   bedsWrap?: HTMLElement, bedTabs?: HTMLButtonElement[], bedDots?: HTMLElement[], bedSizes?: HTMLElement[],
  *   sizeLabel: HTMLElement, sizeInputs: HTMLInputElement[], sizeLabels: HTMLElement[],
  *   colorLabel: HTMLElement, colorInputs: HTMLInputElement[], colorLabels: HTMLElement[], bestBadge?: HTMLElement,
@@ -372,8 +372,7 @@ class DihBundlePicker extends Component {
       const { total, compare } = this.#totals(k);
       setText(refs.cardPer?.[index], this.#money(this.#whole(total / k)));
       setText(refs.cardCompare?.[index], this.#money(this.#whole(compare / k)));
-      setText(refs.cardSave?.[index], this.#t('save', { amount: `${compare ? Math.round((1 - total / compare) * 100) : 0}%` }));
-      setText(refs.cardSub?.[index], k > 1 ? this.#t('total', { amount: this.#money(total) }) : c.i18n.singleBed);
+      setText(refs.cardSave?.[index], this.#t('save', { amount: this.#money(compare - total) }));
     });
 
     // Bed tabs

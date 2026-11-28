@@ -1,0 +1,105 @@
+{%- doc -%}
+  Photo card for the Problem and Solution sections: 4:3 photo, title and a
+  short description. Uses the picked image, or a bundled theme image.
+{%- enddoc -%}
+<div class="dih-photo-card" {{ block.shopify_attributes }}>
+  {%- render 'dih-image',
+    image: block.settings.image,
+    asset: block.settings.image_asset,
+    alt: block.settings.image_alt,
+    class: 'dih-photo-card__img',
+    sizes: '(min-width: 1240px) 381px, (min-width: 930px) calc((100vw - 96px) / 3), (min-width: 632px) calc((100vw - 72px) / 2), calc(100vw - 48px)'
+  -%}
+  <div class="dih-photo-card__text">
+    {%- if block.settings.title != blank -%}
+      <h3 class="dih-photo-card__title">{{ block.settings.title | escape }}</h3>
+    {%- endif -%}
+    {%- if block.settings.text != blank -%}
+      <p class="dih-photo-card__body">{{ block.settings.text | escape }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .dih-photo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .dih-photo-card__img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--dih-radius-lg);
+    background: var(--dih-cream-300);
+  }
+
+  div.dih-photo-card__img {
+    display: flex;
+  }
+
+  .dih-photo-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .dih-photo-card__title {
+    margin: 0;
+    font: 700 18px/1.3 var(--dih-font-body);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--dih-ink-900);
+  }
+
+  .dih-photo-card__body {
+    font: 400 15px/1.55 var(--dih-font-body);
+    color: var(--dih-ink-700);
+    text-wrap: pretty;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_photo_card.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:dih.dih_photo_card.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "t:dih.dih_photo_card.settings.image_asset.label",
+      "info": "t:dih.dih_photo_card.settings.image_asset.info"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:dih.dih_photo_card.settings.image_alt.label"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:dih.dih_photo_card.settings.title.label",
+      "default": "Dirty couches"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:dih.dih_photo_card.settings.text.label",
+      "default": "Muddy paws, drool and dirt ruining your favorite spot to relax."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_photo_card.preset"
+    }
+  ]
+}
+{% endschema %}

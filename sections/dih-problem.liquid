@@ -1,0 +1,137 @@
+{% comment %}
+  Section contract.
+  "Love your dog. Not the mess.": the everyday messes, shown as three photo cards.
+  Centered eyebrow, heading and subline; _dih-photo-card blocks in a
+  responsive grid; optional italic closing line.
+  @example
+  <!-- Add "Problem (DIH)" to the product or home template -->
+{% endcomment %}
+<div
+  class="dih dih-section dih-problem dih-bg--{{ section.settings.background }}"
+  style="--dih-pad-top: {{ section.settings.padding-block-start }}px; --dih-pad-bottom: {{ section.settings.padding-block-end }}px;"
+>
+  <div class="dih-container dih-cards-section">
+    <div class="dih-sec-head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="dih-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="dih-h2">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="dih-sec-head__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+    <div class="dih-card-grid">
+      {% content_for 'blocks' %}
+    </div>
+    {%- if section.settings.closing != blank -%}
+      <p class="dih-statement dih-cards-section__closing">{{ section.settings.closing | escape }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .dih-cards-section {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .dih-cards-section__closing {
+    font-size: 24px;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_problem.name",
+  "tag": "section",
+  "class": "dih-problem-section",
+  "blocks": [
+    {
+      "type": "_dih-photo-card"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:dih.dih_problem.settings.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:dih.dih_problem.settings.heading.label",
+      "default": "Love your dog. Not the mess."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:dih.dih_problem.settings.text.label",
+      "default": "Sharing your favorite spaces with your dog shouldn't mean spending more time cleaning them."
+    },
+    {
+      "type": "text",
+      "id": "closing",
+      "label": "t:dih.dih_problem.settings.closing.label"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "t:dih.dih_problem.settings.background.label",
+      "options": [
+        {
+          "value": "cream-100",
+          "label": "t:dih.dih_problem.settings.background.options.o_cream_100"
+        },
+        {
+          "value": "cream-200",
+          "label": "t:dih.dih_problem.settings.background.options.o_cream_200"
+        },
+        {
+          "value": "golden-100",
+          "label": "t:dih.dih_problem.settings.background.options.o_golden_100"
+        },
+        {
+          "value": "cream-50",
+          "label": "t:dih.dih_problem.settings.background.options.o_cream_50"
+        }
+      ],
+      "default": "cream-200"
+    },
+    {
+      "type": "header",
+      "content": "t:dih.dih_problem.settings.header_1.content"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:dih.dih_problem.settings.padding_block_start.label",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:dih.dih_problem.settings.padding_block_end.label",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_problem.preset"
+    }
+  ]
+}
+{% endschema %}

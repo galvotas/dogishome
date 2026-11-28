@@ -1,9 +1,14 @@
 {%- doc -%}
   Golden callout card with an icon and one line of copy.
 {%- enddoc -%}
-<div class="dih-callout" {{ block.shopify_attributes }}>
+<div class="dih-callout{% if block.settings.title != blank %} dih-callout--titled{% endif %}" {{ block.shopify_attributes }}>
   {%- render 'dih-icon', name: block.settings.icon, class: 'dih-callout__icon' -%}
-  <p class="dih-callout__text">{{ block.settings.text | escape }}</p>
+  <div class="dih-callout__body">
+    {%- if block.settings.title != blank -%}
+      <p class="dih-callout__title">{{ block.settings.title | escape }}</p>
+    {%- endif -%}
+    <p class="dih-callout__text">{{ block.settings.text | escape }}</p>
+  </div>
 </div>
 
 {% stylesheet %}
@@ -25,6 +30,32 @@
   .dih-callout__text {
     font: 600 15px/1.45 var(--dih-font-body);
     color: var(--dih-ink-900);
+  }
+
+  .dih-callout--titled {
+    align-items: flex-start;
+    padding: 18px 20px;
+  }
+
+  .dih-callout--titled .dih-callout__icon {
+    margin-top: 2px;
+  }
+
+  .dih-callout__body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .dih-callout__title {
+    font: 700 15px/1.4 var(--dih-font-body);
+    color: var(--dih-ink-900);
+  }
+
+  .dih-callout--titled .dih-callout__text {
+    font: 400 15px/1.55 var(--dih-font-body);
+    color: var(--dih-ink-700);
+    text-wrap: pretty;
   }
 {% endstylesheet %}
 
@@ -64,6 +95,11 @@
         }
       ],
       "default": "heart-handshake"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:dih.dih_callout.settings.title.label"
     },
     {
       "type": "text",

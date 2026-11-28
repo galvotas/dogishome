@@ -1,0 +1,52 @@
+{%- doc -%}
+  One check-list row: golden check icon and text with bold key phrases.
+{%- enddoc -%}
+<li class="dih-check" {{ block.shopify_attributes }}>
+  {%- render 'dih-icon', name: 'check', class: 'dih-check__icon' -%}
+  <span class="dih-check__text">{{ block.settings.text }}</span>
+</li>
+
+{% stylesheet %}
+  .dih-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .dih-check__icon {
+    font-size: 18px;
+    margin-top: 2px;
+    color: var(--dih-golden-600);
+  }
+
+  .dih-check__text {
+    font: 400 15px/1.45 var(--dih-font-body);
+    color: var(--dih-ink-700);
+  }
+
+  .dih-check__text b,
+  .dih-check__text strong {
+    font-weight: 700;
+    color: var(--dih-ink-900);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_check_item.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:dih.dih_check_item.settings.text.label",
+      "default": "<b>Protects furniture</b> from fur, dirt and muddy paws"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_check_item.preset"
+    }
+  ]
+}
+{% endschema %}

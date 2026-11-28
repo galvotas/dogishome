@@ -19,6 +19,9 @@
       {%- if section.settings.heading != blank -%}
         <h2 class="dih-h2">{{ section.settings.heading | escape }}</h2>
       {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="dih-reviews__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
     </div>
     <div class="dih-reviews__body">
       <div class="dih-reviews__summary">
@@ -68,6 +71,13 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+  }
+
+  .dih-reviews__text {
+    max-width: 620px;
+    font: 400 17px/1.55 var(--dih-font-body);
+    color: var(--dih-ink-700);
+    text-wrap: pretty;
   }
 
   .dih-reviews__body {
@@ -163,6 +173,11 @@
       "id": "heading",
       "label": "t:dih.dih_reviews.settings.heading.label",
       "default": "What dog parents say"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:dih.dih_reviews.settings.text.label"
     },
     {
       "type": "text",

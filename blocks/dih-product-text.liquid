@@ -1,0 +1,76 @@
+{%- doc -%}
+  Short text for the product column: an italic subtitle or an intro paragraph
+  with bold key phrases.
+
+  @example
+  {% content_for 'block', type: 'dih-product-text', id: 'subtitle' %}
+{%- enddoc -%}
+<p class="dih-ptext dih-ptext--{{ block.settings.style }}" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+
+{% stylesheet %}
+  .dih-ptext {
+    margin: 0;
+  }
+
+  :is(.dih-product-title, .dih-ptext) + .dih-ptext {
+    margin-top: -10px;
+  }
+
+  .dih-ptext--subtitle {
+    font-family: var(--dih-font-display);
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--dih-ink-900);
+  }
+
+  .dih-ptext--intro {
+    font: 400 16px/1.55 var(--dih-font-body);
+    color: var(--dih-ink-700);
+    text-wrap: pretty;
+  }
+
+  .dih-ptext b,
+  .dih-ptext strong {
+    font-weight: 700;
+    color: var(--dih-ink-900);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_product_text.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:dih.dih_product_text.settings.style.label",
+      "options": [
+        {
+          "value": "subtitle",
+          "label": "t:dih.dih_product_text.settings.style.options.o_subtitle"
+        },
+        {
+          "value": "intro",
+          "label": "t:dih.dih_product_text.settings.style.options.o_intro"
+        }
+      ],
+      "default": "intro"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:dih.dih_product_text.settings.text.label",
+      "default": "More cuddles. Less cleaning."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_product_text.preset",
+      "category": "t:dih.categories.product"
+    }
+  ]
+}
+{% endschema %}

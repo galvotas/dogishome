@@ -262,7 +262,7 @@
       <legend class="dih-visually-hidden">{{ block.settings.heading | escape }}</legend>
       <div class="dih-bundle__head" aria-hidden="true">
         {%- if block.settings.heading != blank -%}
-          <span class="dih-eyebrow">{{ block.settings.heading | escape }}</span>
+          <span class="dih-bundle__heading">{{ block.settings.heading | escape }}</span>
         {%- endif -%}
         {%- if block.settings.aside != blank -%}
           <span class="dih-bundle__aside">{{ block.settings.aside | escape }}</span>
@@ -275,19 +275,21 @@
               when 1
                 assign title = block.settings.title_1
                 assign tag = block.settings.tag_1
+                assign desc = block.settings.desc_1
                 assign off = off_1
               when 2
                 assign title = block.settings.title_2
                 assign tag = block.settings.tag_2
+                assign desc = block.settings.desc_2
                 assign off = off_2
               when 3
                 assign title = block.settings.title_3
                 assign tag = block.settings.tag_3
+                assign desc = block.settings.desc_3
                 assign off = off_3
             endcase
             assign unit = 100 | minus: off | times: initial_variant.price | divided_by: 10000.0 | round | times: 100
-            assign card_save = unit | times: 100.0 | divided_by: before_unit | minus: 100 | abs | round | append: '%'
-            assign card_total_money = unit | times: n | money_without_trailing_zeros
+            assign card_save = before_unit | minus: unit | times: n | money_without_trailing_zeros
           -%}
           <label class="dih-bundle__card">
             <input
@@ -313,13 +315,9 @@
             <span class="dih-bundle__save" ref="cardSave[]">
               {{- 'dih.bundle.save' | t: amount: card_save -}}
             </span>
-            <span class="dih-bundle__sub" ref="cardSub[]">
-              {%- if n > 1 -%}
-                {{- 'dih.bundle.total_amount' | t: amount: card_total_money -}}
-              {%- else -%}
-                {{- 'dih.bundle.single_bed' | t -}}
-              {%- endif -%}
-            </span>
+            {%- if desc != blank -%}
+              <span class="dih-bundle__sub">{{ desc | escape }}</span>
+            {%- endif -%}
           </label>
         {%- endfor -%}
       </div>
@@ -568,13 +566,17 @@
 
   .dih-bundle__head {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .dih-bundle__heading {
+    font: 700 18px/1.25 var(--dih-font-body);
+    color: var(--dih-ink-900);
   }
 
   .dih-bundle__aside {
-    font: 500 13px/1 var(--dih-font-body);
+    font: 500 14px/1.4 var(--dih-font-body);
     color: var(--dih-ink-500);
   }
 
@@ -670,7 +672,7 @@
 
   .dih-bundle__per-price {
     font: 700 24px/1 var(--dih-font-body);
-    color: var(--dih-ink-900);
+    color: var(--dih-danger);
   }
 
   .dih-bundle__per-unit {
@@ -697,6 +699,7 @@
     margin-top: 2px;
     font: 500 12px/1.3 var(--dih-font-body);
     color: var(--dih-ink-500);
+    text-wrap: balance;
   }
 
   .dih-selector {
@@ -1233,13 +1236,13 @@
       "type": "text",
       "id": "heading",
       "label": "t:dih.dih_bundle_picker.settings.heading.label",
-      "default": "Bundle & save"
+      "default": "Protect more spaces. Save more."
     },
     {
       "type": "text",
       "id": "aside",
       "label": "t:dih.dih_bundle_picker.settings.aside.label",
-      "default": "Mix sizes and colors"
+      "default": "Mix and match sizes and colors for every favorite spot."
     },
     {
       "type": "select",
@@ -1274,6 +1277,12 @@
     },
     {
       "type": "text",
+      "id": "desc_1",
+      "label": "t:dih.dih_bundle_picker.settings.desc_1.label",
+      "default": "One favorite spot"
+    },
+    {
+      "type": "text",
       "id": "title_2",
       "label": "t:dih.dih_bundle_picker.settings.title_2.label",
       "default": "2 beds"
@@ -1283,6 +1292,12 @@
       "id": "tag_2",
       "label": "t:dih.dih_bundle_picker.settings.tag_2.label",
       "default": "Most popular"
+    },
+    {
+      "type": "text",
+      "id": "desc_2",
+      "label": "t:dih.dih_bundle_picker.settings.desc_2.label",
+      "default": "Perfect for your couch & car"
     },
     {
       "type": "range",
@@ -1306,6 +1321,12 @@
       "id": "tag_3",
       "label": "t:dih.dih_bundle_picker.settings.tag_3.label",
       "default": "Best value"
+    },
+    {
+      "type": "text",
+      "id": "desc_3",
+      "label": "t:dih.dih_bundle_picker.settings.desc_3.label",
+      "default": "Complete couch, bed & car protection"
     },
     {
       "type": "range",

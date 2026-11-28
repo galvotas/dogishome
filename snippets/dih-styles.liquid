@@ -11,6 +11,7 @@
   assign body_600 = settings.type_body_font | font_modify: 'weight', '600'
   assign body_700 = settings.type_body_font | font_modify: 'weight', '700'
   assign body_800 = settings.type_body_font | font_modify: 'weight', '800'
+  assign display_italic = settings.type_heading_font | font_modify: 'style', 'italic'
 -%}
 {% style %}
   {{ body_500 | font_face: font_display: 'swap' }}
@@ -18,6 +19,7 @@
   {{ body_700 | font_face: font_display: 'swap' }}
   {{ body_800 | font_face: font_display: 'swap' }}
   {{ settings.type_accent_font | font_face: font_display: 'swap' }}
+  {{ display_italic | font_face: font_display: 'swap' }}
 
   :root {
     --dih-cream-50: {{ settings.dih_cream_50 }};
