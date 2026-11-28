@@ -1,9 +1,25 @@
 {%- doc -%}
   Color details for the bundle picker: maps a product option value to a
-  display name, swatch photo and dot color. Read by the parent picker;
-  renders nothing itself. Without it, the picker uses the option value,
-  its swatch and the variant image.
+  display name, swatch photo and dot color. Outputs a data record that the
+  parent picker parses (theme blocks cannot read child settings). Without
+  it, the picker uses the option value, its swatch and the variant image.
 {%- enddoc -%}
+{%- liquid
+  assign sep = '¦'
+  assign tile_url = ''
+  if block.settings.image != blank
+    assign tile_url = block.settings.image | image_url: width: 160
+  endif
+  echo 'dihcolor¦'
+  echo block.settings.option_value | remove: sep | remove: '‖'
+  echo sep
+  echo block.settings.name | remove: sep | remove: '‖'
+  echo sep
+  echo tile_url
+  echo sep
+  echo block.settings.hex
+  echo '‖'
+-%}
 
 {% schema %}
 {

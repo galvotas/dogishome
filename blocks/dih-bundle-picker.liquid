@@ -10,6 +10,11 @@
   @example
   {% content_for 'block', type: 'dih-bundle-picker', id: 'bundle-picker' %}
 {%- enddoc -%}
+{%- comment -%}
+  Child _dih-size / _dih-color blocks render data records ("dihsize¦value¦label¦inches¦cm‖").
+  Theme blocks cannot read child settings directly, so the picker captures and parses them.
+{%- endcomment -%}
+{%- capture detail_data -%}{%- content_for 'blocks' -%}{%- endcapture -%}
 {%- liquid
   assign product = closest.product
   assign size_option = product.options_by_name[block.settings.size_option_name]
@@ -19,8 +24,13 @@
   assign off_1 = 0
   assign off_2 = block.settings.discount_2 | default: 0
   assign off_3 = block.settings.discount_3 | default: 0
-  assign size_details = block.blocks | where: 'type', '_dih-size'
-  assign color_details = block.blocks | where: 'type', '_dih-color'
+  assign detail_records = detail_data | split: '‖'
+  assign size_guide_count = 0
+  for rec in detail_records
+    if rec contains 'dihsize¦'
+      assign size_guide_count = size_guide_count | plus: 1
+    endif
+  endfor
   assign default_size_key = block.settings.default_size | downcase | strip
   assign default_color_key = block.settings.default_color | downcase | strip
   assign best_key = block.settings.bestseller_color | downcase | strip
@@ -39,21 +49,26 @@
   {%- for value in size_option.values -%}
     {%- liquid
       assign key = value.name | downcase | strip
-      assign detail = null
-      for d in size_details
-        assign d_value = d.settings.option_value | downcase | strip
-        assign d_label = d.settings.label | downcase | strip
+      assign short = value.name
+      assign inch = ''
+      assign cm = ''
+      for rec in detail_records
+        unless rec contains 'dihsize¦'
+          continue
+        endunless
+        assign f = rec | split: 'dihsize¦' | last | split: '¦'
+        assign d_value = f[0] | downcase | strip
+        assign d_label = f[1] | downcase | strip
         if d_value == key or d_label == key
-          assign detail = d
+          if f[1] != blank
+            assign short = f[1] | strip
+          endif
+          assign inch = f[2] | default: '' | strip
+          assign cm = f[3] | default: '' | strip
           break
         endif
       endfor
-      assign short = value.name
-      if detail.settings.label != blank
-        assign short = detail.settings.label
-      endif
       assign short_key = short | downcase | strip
-      assign inch = detail.settings.inches | default: ''
       if forloop.first or default_size_key == key or default_size_key == short_key
         if forloop.first or size_matched == false
           assign size_index = forloop.index0
@@ -73,7 +88,7 @@
       </label>
     {%- endcapture -%}
     {%- assign sizes_html = sizes_html | append: size_item -%}
-    {"value":{{ value.name | json }},"short":{{ short | json }},"inch":{{ detail.settings.inches | default: '' | json }},"cm":{{ detail.settings.centimeters | default: '' | json }}}{% unless forloop.last %},{% endunless %}
+    {"value":{{ value.name | json }},"short":{{ short | json }},"inch":{{ inch | json }},"cm":{{ cm | json }}}{% unless forloop.last %},{% endunless %}
   {%- endfor -%}
   ]
 {%- endcapture -%}
@@ -82,26 +97,35 @@
   {%- for value in color_option.values -%}
     {%- liquid
       assign key = value.name | downcase | strip
-      assign detail = null
-      for d in color_details
-        assign d_value = d.settings.option_value | downcase | strip
-        assign d_name = d.settings.name | downcase | strip
+      assign name = value.name
+      assign tile_url = ''
+      assign hex = ''
+      for rec in detail_records
+        unless rec contains 'dihcolor¦'
+          continue
+        endunless
+        assign f = rec | split: 'dihcolor¦' | last | split: '¦'
+        assign d_value = f[0] | downcase | strip
+        assign d_name = f[1] | downcase | strip
         if d_value == key or d_name == key
-          assign detail = d
+          if f[1] != blank
+            assign name = f[1] | strip
+          endif
+          assign tile_url = f[2] | default: '' | strip
+          assign hex = f[3] | default: '' | strip
           break
         endif
       endfor
-      assign name = value.name
-      if detail.settings.name != blank
-        assign name = detail.settings.name
-      endif
       assign name_key = name | downcase | strip
-      assign tile = detail.settings.image | default: value.swatch.image | default: value.variant.featured_media.preview_image
-      assign tile_url = ''
-      if tile != blank
-        assign tile_url = tile | image_url: width: 160
+      if tile_url == blank
+        assign tile = value.swatch.image | default: value.variant.featured_media.preview_image
+        if tile != blank
+          assign tile_url = tile | image_url: width: 160
+        endif
       endif
-      assign hex = detail.settings.hex | default: value.swatch.color | default: '#d2cec8'
+      if hex == blank
+        assign hex = value.swatch.color | default: '#d2cec8'
+      endif
       assign is_best = false
       if best_key != blank
         if best_key == key or best_key == name_key
@@ -337,7 +361,7 @@
               {%- if default_n > 1 %} {{ 'dih.bundle.per_bed_suffix' | t }}{% endif -%}
             </b>
           </span>
-          {%- if block.settings.show_size_guide and size_details.size > 0 -%}
+          {%- if block.settings.show_size_guide and size_guide_count > 0 -%}
             <button
               type="button"
               class="dih-selector__guide"
@@ -475,7 +499,7 @@
   </form>
   <form id="DihBundleState-{{ block.id }}" hidden></form>
 
-  {%- if block.settings.show_size_guide and size_details.size > 0 -%}
+  {%- if block.settings.show_size_guide and size_guide_count > 0 -%}
     <dialog
       class="dih-dialog"
       id="DihSizeGuide-{{ block.id }}"
@@ -501,11 +525,13 @@
               </tr>
             </thead>
             <tbody>
-              {%- for d in size_details -%}
-                <tr {{ d.shopify_attributes }}>
-                  <th scope="row">{{ d.settings.label | default: d.settings.option_value | escape }}</th>
-                  <td>{{ d.settings.inches | escape }}</td>
-                  <td>{{ d.settings.centimeters | escape }}</td>
+              {%- for rec in detail_records -%}
+                {%- unless rec contains 'dihsize¦' -%}{%- continue -%}{%- endunless -%}
+                {%- assign f = rec | split: 'dihsize¦' | last | split: '¦' -%}
+                <tr>
+                  <th scope="row">{{ f[1] | default: f[0] | strip | escape }}</th>
+                  <td>{{ f[2] | strip | escape }}</td>
+                  <td>{{ f[3] | strip | escape }}</td>
                 </tr>
               {%- endfor -%}
             </tbody>

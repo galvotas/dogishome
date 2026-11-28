@@ -1,7 +1,20 @@
 {%- doc -%}
   Size details for the bundle picker: maps a product option value to a short
-  label and dimensions. Read by the parent picker; renders nothing itself.
+  label and dimensions. Outputs a data record that the parent picker parses
+  (theme blocks cannot read child settings); it shows nothing on its own.
 {%- enddoc -%}
+{%- liquid
+  assign sep = '¦'
+  echo 'dihsize¦'
+  echo block.settings.option_value | remove: sep | remove: '‖'
+  echo sep
+  echo block.settings.label | remove: sep | remove: '‖'
+  echo sep
+  echo block.settings.inches | remove: sep | remove: '‖'
+  echo sep
+  echo block.settings.centimeters | remove: sep | remove: '‖'
+  echo '‖'
+-%}
 
 {% schema %}
 {
