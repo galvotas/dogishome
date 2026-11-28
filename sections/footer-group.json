@@ -20,7 +20,9 @@
         "menu_heading": "Help",
         "menu": "",
         "legal_menu": "",
-        "copyright": "© [year] Dog is Home. These statements have not been evaluated by the FDA."
+        "copyright": "© [year] Dog is Home. These statements have not been evaluated by the FDA.",
+        "logo_mark_asset": "dih-logo-mark.png",
+        "logo_wordmark_asset": "dih-logo-wordmark.png"
       }
     }
   },

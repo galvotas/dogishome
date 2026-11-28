@@ -1995,6 +1995,14 @@
         "copyright": {
           "label": "Bottom line",
           "info": "[year] shows the current year."
+        },
+        "logo_mark_asset": {
+          "label": "Theme logo mark file",
+          "info": "Used when no logo mark is picked. A file name in the theme's assets folder."
+        },
+        "logo_wordmark_asset": {
+          "label": "Theme wordmark file",
+          "info": "Used when no wordmark is picked."
         }
       },
       "preset": "Footer (DIH)"
@@ -2008,6 +2016,14 @@
         "logo_wordmark": {
           "label": "Wordmark",
           "info": "Without a wordmark, the shop name is shown."
+        },
+        "logo_mark_asset": {
+          "label": "Theme logo mark file",
+          "info": "Used when no logo mark is picked. A file name in the theme's assets folder."
+        },
+        "logo_wordmark_asset": {
+          "label": "Theme wordmark file",
+          "info": "Used when no wordmark is picked."
         }
       },
       "preset": "Header (DIH)"

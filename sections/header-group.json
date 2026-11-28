@@ -49,7 +49,10 @@
     },
     "header": {
       "type": "dih-header",
-      "settings": {}
+      "settings": {
+        "logo_mark_asset": "dih-logo-mark.png",
+        "logo_wordmark_asset": "dih-logo-wordmark.png"
+      }
     }
   },
   "order": [

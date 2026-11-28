@@ -11,9 +11,13 @@
       <a class="dih-footer__logo" href="{{ routes.root_url }}">
         {%- if section.settings.logo_mark != blank -%}
           {{ section.settings.logo_mark | image_url: height: 120 | image_tag: height: 60, class: 'dih-footer__mark', alt: '' }}
+        {%- elsif section.settings.logo_mark_asset != blank -%}
+          <img src="{{ section.settings.logo_mark_asset | asset_url }}" alt="" height="60" width="72" class="dih-footer__mark" loading="lazy">
         {%- endif -%}
         {%- if section.settings.logo_wordmark != blank -%}
           {{ section.settings.logo_wordmark | image_url: height: 60 | image_tag: height: 30, class: 'dih-footer__wordmark', alt: shop.name }}
+        {%- elsif section.settings.logo_wordmark_asset != blank -%}
+          <img src="{{ section.settings.logo_wordmark_asset | asset_url }}" alt="{{ shop.name | escape }}" height="30" width="164" class="dih-footer__wordmark" loading="lazy">
         {%- else -%}
           <span class="dih-footer__name">{{ shop.name | escape }}</span>
         {%- endif -%}
@@ -140,7 +144,7 @@
     min-width: 0;
   }
 
-  .dih-input {
+  .dih .dih-input {
     height: 50px;
     padding: 0 16px;
     border-radius: var(--dih-radius-md);
@@ -154,11 +158,11 @@
       box-shadow var(--dih-dur-base);
   }
 
-  .dih-input::placeholder {
+  .dih .dih-input::placeholder {
     color: var(--dih-ink-300);
   }
 
-  .dih-input:focus {
+  .dih .dih-input:focus {
     outline: none;
     border-color: var(--dih-golden-500);
     box-shadow: var(--dih-focus-ring);
@@ -235,6 +239,20 @@
       "id": "logo_wordmark",
       "label": "t:dih.dih_footer.settings.logo_wordmark.label",
       "info": "t:dih.dih_footer.settings.logo_wordmark.info"
+    },
+    {
+      "type": "text",
+      "id": "logo_mark_asset",
+      "label": "t:dih.dih_footer.settings.logo_mark_asset.label",
+      "default": "dih-logo-mark.png",
+      "info": "t:dih.dih_footer.settings.logo_mark_asset.info"
+    },
+    {
+      "type": "text",
+      "id": "logo_wordmark_asset",
+      "label": "t:dih.dih_footer.settings.logo_wordmark_asset.label",
+      "default": "dih-logo-wordmark.png",
+      "info": "t:dih.dih_footer.settings.logo_wordmark_asset.info"
     },
     {
       "type": "checkbox",

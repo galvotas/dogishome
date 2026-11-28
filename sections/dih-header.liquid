@@ -11,9 +11,13 @@
     <a class="dih-header__logo" href="{{ routes.root_url }}">
       {%- if section.settings.logo_mark != blank -%}
         {{ section.settings.logo_mark | image_url: height: 96 | image_tag: height: 48, class: 'dih-header__mark', alt: '' }}
+      {%- elsif section.settings.logo_mark_asset != blank -%}
+        <img src="{{ section.settings.logo_mark_asset | asset_url }}" alt="" height="48" width="57" class="dih-header__mark">
       {%- endif -%}
       {%- if section.settings.logo_wordmark != blank -%}
         {{ section.settings.logo_wordmark | image_url: height: 48 | image_tag: height: 24, class: 'dih-header__wordmark', alt: shop.name }}
+      {%- elsif section.settings.logo_wordmark_asset != blank -%}
+        <img src="{{ section.settings.logo_wordmark_asset | asset_url }}" alt="{{ shop.name | escape }}" height="24" width="131" class="dih-header__wordmark">
       {%- else -%}
         <span class="dih-header__name">{{ shop.name | escape }}</span>
       {%- endif -%}
@@ -134,6 +138,20 @@
       "id": "logo_wordmark",
       "label": "t:dih.dih_header.settings.logo_wordmark.label",
       "info": "t:dih.dih_header.settings.logo_wordmark.info"
+    },
+    {
+      "type": "text",
+      "id": "logo_mark_asset",
+      "label": "t:dih.dih_header.settings.logo_mark_asset.label",
+      "default": "dih-logo-mark.png",
+      "info": "t:dih.dih_header.settings.logo_mark_asset.info"
+    },
+    {
+      "type": "text",
+      "id": "logo_wordmark_asset",
+      "label": "t:dih.dih_header.settings.logo_wordmark_asset.label",
+      "default": "dih-logo-wordmark.png",
+      "info": "t:dih.dih_header.settings.logo_wordmark_asset.info"
     }
   ],
   "presets": [
