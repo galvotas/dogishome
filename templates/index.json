@@ -18,10 +18,12 @@
         "button_label": "Shop the sofa bed",
         "button_link": "shopify://products/2026-new-product-super-waterproof-cat-dog-pet-mat-suitable-all-seasons-comfortable-sofa-dog-mat-car-mat-mattress-dog-nest-pad",
         "rating_text": "4.8 from 1,013 reviews",
-        "focal_point": "50% 55%",
+        "focal_point": "",
         "background": "cream-100",
         "padding-block-start": 48,
-        "padding-block-end": 72
+        "padding-block-end": 72,
+        "image_asset": "dih-use-couch.jpg",
+        "image_alt": "Dachshund asleep on a grey sofa bed in a sunny living room"
       }
     },
     "bestseller": {
@@ -81,7 +83,8 @@
         "background": "cream-200",
         "padding-block-start": 88,
         "padding-block-end": 88,
-        "title": "The Clean & Cozy Dog Bed"
+        "title": "The Clean & Cozy Dog Bed",
+        "image_asset": "dih-product-sofa-bed-grey.webp"
       }
     },
     "solution": {

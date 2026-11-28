@@ -1344,6 +1344,10 @@
         },
         "padding_block_end": {
           "label": "Bottom"
+        },
+        "image_asset": {
+          "label": "Theme image file",
+          "info": "Used when no image is picked, before the product's featured image. A file name in the theme's assets folder."
         }
       },
       "name": "Bestseller (DIH)",
@@ -1863,6 +1867,13 @@
         },
         "padding_block_end": {
           "label": "Bottom"
+        },
+        "image_asset": {
+          "label": "Theme image file",
+          "info": "Used when no image is picked. A file name in the theme's assets folder."
+        },
+        "image_alt": {
+          "label": "Theme image alt text"
         }
       },
       "preset": "Hero (DIH)"

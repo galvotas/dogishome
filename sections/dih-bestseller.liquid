@@ -9,7 +9,10 @@
 {% endcomment %}
 {%- liquid
   assign product = section.settings.product
-  assign image = section.settings.image | default: product.featured_media.preview_image
+  assign image = section.settings.image
+  if image == blank and section.settings.image_asset == blank
+    assign image = product.featured_media.preview_image
+  endif
   assign color_option = product.options_by_name[section.settings.color_option_name]
   assign discount = section.settings.bundle_discount | default: 0
   assign from_price = 100 | minus: discount | times: product.price_min | divided_by: 10000.0 | round | times: 100
@@ -31,7 +34,9 @@
 
     <div class="dih-bestseller__card">
       <a class="dih-bestseller__media" href="{{ product_url }}" tabindex="-1" aria-hidden="true">
-        {%- if image != blank -%}
+        {%- if image == blank and section.settings.image_asset != blank -%}
+          <img src="{{ section.settings.image_asset | asset_url }}" alt="" class="dih-bestseller__img" loading="lazy">
+        {%- elsif image != blank -%}
           {{
             image
             | image_url: width: 1200
@@ -287,6 +292,12 @@
       "id": "image",
       "label": "t:dih.dih_bestseller.settings.image.label",
       "info": "t:dih.dih_bestseller.settings.image.info"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "t:dih.dih_bestseller.settings.image_asset.label",
+      "info": "t:dih.dih_bestseller.settings.image_asset.info"
     },
     {
       "type": "text",

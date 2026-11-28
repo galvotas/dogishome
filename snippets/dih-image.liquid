@@ -8,12 +8,14 @@
   @param {string} [class] - Class for the img element
   @param {string} [sizes] - Sizes attribute for responsive images
   @param {string} [loading] - 'lazy' (default) or 'eager'
+  @param {string} [fetchpriority] - 'high' for the page's main image, otherwise 'auto' (default)
 
   @example
   {% render 'dih-image', image: block.settings.image, asset: block.settings.image_asset, alt: block.settings.image_alt, class: 'dih-card__img', sizes: '33vw' %}
 {%- enddoc -%}
 {%- liquid
   assign loading = loading | default: 'lazy'
+  assign fetchpriority = fetchpriority | default: 'auto'
   assign sizes = sizes | default: '100vw'
 -%}
 {%- if image != blank -%}
@@ -24,11 +26,12 @@
       widths: '400, 600, 800, 1000, 1200, 1600',
       sizes: sizes,
       loading: loading,
+      fetchpriority: fetchpriority,
       alt: image.alt,
       class: class
   }}
 {%- elsif asset != blank -%}
-  <img src="{{ asset | asset_url }}" alt="{{ alt | escape }}" class="{{ class }}" loading="{{ loading }}">
+  <img src="{{ asset | asset_url }}" alt="{{ alt | escape }}" class="{{ class }}" loading="{{ loading }}" fetchpriority="{{ fetchpriority }}">
 {%- else -%}
   <div class="dih-ph {{ class }}"><span class="dih-ph__label">{{ 'dih.general.image_placeholder' | t }}</span></div>
 {%- endif -%}
