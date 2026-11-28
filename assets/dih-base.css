@@ -40,6 +40,10 @@
   box-sizing: border-box;
 }
 
+.dih [hidden] {
+  display: none !important;
+}
+
 .dih :where(a) {
   color: var(--dih-golden-600);
   text-decoration: none;
@@ -347,6 +351,7 @@
 
 /* Carousel (scroll-snap track + arrows + dots) */
 .dih-carousel__track {
+  position: relative;
   display: flex;
   gap: var(--dih-carousel-gap, 16px);
   overflow-x: auto;
