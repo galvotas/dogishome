@@ -1,0 +1,52 @@
+{%- doc -%}
+  Rich text paragraph for the DIH story sections, in lead (bold) or body style.
+{%- enddoc -%}
+<div class="{% if block.settings.style == 'lead' %}dih-lead{% else %}dih-body{% endif %} dih-text" {{ block.shopify_attributes }}>
+  {{ block.settings.text }}
+</div>
+
+{% stylesheet %}
+  .dih-text > p {
+    margin: 0;
+  }
+
+  .dih-text > p + p {
+    margin-top: 18px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_text.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:dih.dih_text.settings.style.label",
+      "options": [
+        {
+          "value": "body",
+          "label": "t:dih.dih_text.settings.style.options.o_body"
+        },
+        {
+          "value": "lead",
+          "label": "t:dih.dih_text.settings.style.options.o_lead"
+        }
+      ],
+      "default": "body"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:dih.dih_text.settings.text.label",
+      "default": "<p>We started Dog is Home after years of sharing our sofa with our own dogs.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_text.preset"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,54 @@
+{%- doc -%}
+  Accordion of collapsible rows. Native details elements share a name so
+  only one row is open at a time. Holds _dih-accordion-item blocks.
+
+  @example
+  {% content_for 'block', type: 'dih-accordion', id: 'details' %}
+{%- enddoc -%}
+<div class="dih-accordion{% if block.settings.size == 'large' %} dih-accordion--lg{% endif %}" data-accordion="{{ block.id }}" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:dih.dih_accordion.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_dih-accordion-item"
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "size",
+      "label": "t:dih.dih_accordion.settings.size.label",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:dih.dih_accordion.settings.size.options.o_default"
+        },
+        {
+          "value": "large",
+          "label": "t:dih.dih_accordion.settings.size.options.o_large"
+        }
+      ],
+      "default": "default"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_accordion.preset",
+      "category": "t:dih.categories.product",
+      "blocks": {
+        "a1": {
+          "type": "_dih-accordion-item"
+        }
+      },
+      "block_order": [
+        "a1"
+      ]
+    }
+  ]
+}
+{% endschema %}

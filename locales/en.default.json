@@ -400,5 +400,64 @@
       "default_title": "Default Title",
       "sticky_add_to_cart": "Quick add to cart bar"
     }
+  },
+  "dih": {
+    "general": {
+      "close": "Close",
+      "image_placeholder": "Image coming soon"
+    },
+    "header": {
+      "cart": "Cart",
+      "cart_count": "Cart, {{ count }} items"
+    },
+    "gallery": {
+      "label": "Product images",
+      "slide": "Image {{ number }} of {{ count }}",
+      "previous": "Previous image",
+      "next": "Next image",
+      "show": "Show image {{ number }}",
+      "placeholder": "Product image"
+    },
+    "bundle": {
+      "per_bed": "/bed",
+      "per_bed_suffix": "/ bed",
+      "single_bed": "Single bed",
+      "total_amount": "{{ amount }} total",
+      "save": "Save {{ amount }}",
+      "you_save": "You save {{ amount }}",
+      "bundle_off": "{{ count }}-bed bundle · {{ off }}% off",
+      "bed": "Bed {{ number }}",
+      "beds_count": "{{ count }} beds",
+      "size": "Size",
+      "color": "Color",
+      "inches": "Inches",
+      "centimeters": "Centimeters",
+      "total": "Total",
+      "add_to_cart": "Add to cart",
+      "added_to_cart": "Added to cart",
+      "added_short": "Added",
+      "sold_out": "Sold out",
+      "add_error": "We couldn’t add this to your cart. Please try again.",
+      "price_status": "Total {{ total }}, you save {{ saved }}",
+      "choose_variant": "Size and color"
+    },
+    "reviews": {
+      "label": "Customer reviews",
+      "previous": "Previous reviews",
+      "next": "Next reviews",
+      "go_to": "Go to review {{ number }}",
+      "verified": "Verified",
+      "rated": "Rated {{ rating }} out of 5"
+    },
+    "ugc": {
+      "previous": "Previous photos",
+      "next": "Next photos",
+      "go_to": "Go to photo {{ number }}"
+    },
+    "footer": {
+      "email": "Email address",
+      "subscribed": "Thanks for subscribing!",
+      "legal": "Legal"
+    }
   }
 }

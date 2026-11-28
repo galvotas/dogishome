@@ -1,0 +1,123 @@
+{%- doc -%}
+  Social proof row: rating squares with a review count link, and an optional
+  "loved by" line with avatar dots.
+
+  @example
+  {% content_for 'block', type: 'dih-rating-row', id: 'rating-row' %}
+{%- enddoc -%}
+<div class="dih-rating-row" {{ block.shopify_attributes }}>
+  <a class="dih-rating-row__reviews" href="{{ block.settings.reviews_link | default: '#reviews' }}">
+    {%- render 'dih-stars', rating: block.settings.rating, size: 18 -%}
+    <span class="dih-visually-hidden">{{ 'dih.reviews.rated' | t: rating: block.settings.rating }}</span>
+    <span class="dih-rating-row__count">{{ block.settings.reviews_label | escape }}</span>
+  </a>
+  {%- if block.settings.loved_text != blank -%}
+    <span class="dih-rating-row__divider" aria-hidden="true"></span>
+    <span class="dih-rating-row__loved">
+      <span class="dih-rating-row__avatars" aria-hidden="true"><span></span><span></span><span></span></span>
+      {{- block.settings.loved_text | escape -}}
+    </span>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .dih-rating-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .dih .dih-rating-row__reviews {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dih-ink-900);
+    text-decoration: none;
+  }
+
+  .dih-rating-row__count {
+    font: 600 14px/1 var(--dih-font-body);
+  }
+
+  .dih-rating-row__divider {
+    width: 1px;
+    height: 16px;
+    background: var(--dih-border-default);
+  }
+
+  .dih-rating-row__loved {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 13px/1.2 var(--dih-font-body);
+    color: var(--dih-ink-700);
+  }
+
+  .dih-rating-row__avatars {
+    display: inline-flex;
+  }
+
+  .dih-rating-row__avatars span {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--dih-cream-100);
+    background: var(--dih-golden-300);
+  }
+
+  .dih-rating-row__avatars span + span {
+    margin-inline-start: -7px;
+  }
+
+  .dih-rating-row__avatars span:nth-child(2) {
+    background: var(--dih-cream-300);
+  }
+
+  .dih-rating-row__avatars span:nth-child(3) {
+    background: var(--dih-golden-500);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_rating_row.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "rating",
+      "label": "t:dih.dih_rating_row.settings.rating.label",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "reviews_label",
+      "label": "t:dih.dih_rating_row.settings.reviews_label.label",
+      "default": "1,013 reviews"
+    },
+    {
+      "type": "text",
+      "id": "reviews_link",
+      "label": "t:dih.dih_rating_row.settings.reviews_link.label",
+      "default": "#reviews",
+      "info": "t:dih.dih_rating_row.settings.reviews_link.info"
+    },
+    {
+      "type": "text",
+      "id": "loved_text",
+      "label": "t:dih.dih_rating_row.settings.loved_text.label",
+      "default": "Loved by 10,000+ dog parents"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_rating_row.preset",
+      "category": "t:dih.categories.product"
+    }
+  ]
+}
+{% endschema %}

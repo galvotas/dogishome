@@ -1,0 +1,83 @@
+{%- doc -%}
+  One customer photo card (4:5) with a name badge. Shows a captioned
+  placeholder until a photo is picked.
+{%- enddoc -%}
+<figure class="dih-ugc-card" {{ block.shopify_attributes }}>
+  {%- if block.settings.image != blank -%}
+    {{
+      block.settings.image
+      | image_url: width: 800
+      | image_tag:
+        widths: '300, 400, 600, 800',
+        sizes: '(min-width: 1240px) 288px, (min-width: 721px) calc(25vw - 22px), 72vw',
+        loading: 'lazy',
+        alt: block.settings.image.alt,
+        class: 'dih-ugc-card__img'
+    }}
+  {%- else -%}
+    <div class="dih-ph dih-ph--honey dih-ugc-card__img">
+      {%- if block.settings.caption != blank -%}
+        <span class="dih-ph__label">{{ block.settings.caption | escape }}</span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if block.settings.name != blank -%}
+    <figcaption class="dih-badge dih-badge--white dih-ugc-card__name">{{ block.settings.name | escape }}</figcaption>
+  {%- endif -%}
+</figure>
+
+{% stylesheet %}
+  .dih-ugc-card {
+    position: relative;
+    margin: 0;
+    border-radius: var(--dih-radius-lg);
+    box-shadow: var(--dih-shadow-md);
+    text-align: start;
+  }
+
+  .dih-ugc-card__img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--dih-radius-lg);
+  }
+
+  .dih-ugc-card__name {
+    position: absolute;
+    top: 12px;
+    inset-inline-start: 12px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_ugc_card.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:dih.dih_ugc_card.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:dih.dih_ugc_card.settings.name.label",
+      "default": "Bella · size L"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "t:dih.dih_ugc_card.settings.caption.label",
+      "default": "ugc · golden retriever on sofa",
+      "info": "t:dih.dih_ugc_card.settings.caption.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_ugc_card.preset"
+    }
+  ]
+}
+{% endschema %}

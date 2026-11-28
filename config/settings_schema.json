@@ -70,6 +70,157 @@
     ]
   },
   {
+    "name": "t:dih.brand.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:dih.brand.settings.paragraph_1.content"
+      },
+      {
+        "type": "header",
+        "content": "t:dih.brand.settings.header_2.content"
+      },
+      {
+        "type": "color",
+        "id": "dih_cream_50",
+        "label": "t:dih.brand.settings.dih_cream_50.label",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "dih_cream_100",
+        "label": "t:dih.brand.settings.dih_cream_100.label",
+        "default": "#FAF7F2"
+      },
+      {
+        "type": "color",
+        "id": "dih_cream_200",
+        "label": "t:dih.brand.settings.dih_cream_200.label",
+        "default": "#F2EBE0"
+      },
+      {
+        "type": "color",
+        "id": "dih_cream_300",
+        "label": "t:dih.brand.settings.dih_cream_300.label",
+        "default": "#E4D9C8"
+      },
+      {
+        "type": "header",
+        "content": "t:dih.brand.settings.header_3.content"
+      },
+      {
+        "type": "color",
+        "id": "dih_ink_900",
+        "label": "t:dih.brand.settings.dih_ink_900.label",
+        "default": "#1A1714"
+      },
+      {
+        "type": "color",
+        "id": "dih_ink_700",
+        "label": "t:dih.brand.settings.dih_ink_700.label",
+        "default": "#3B3530"
+      },
+      {
+        "type": "color",
+        "id": "dih_ink_500",
+        "label": "t:dih.brand.settings.dih_ink_500.label",
+        "default": "#6E655C"
+      },
+      {
+        "type": "color",
+        "id": "dih_ink_300",
+        "label": "t:dih.brand.settings.dih_ink_300.label",
+        "default": "#B5ABA0"
+      },
+      {
+        "type": "header",
+        "content": "t:dih.brand.settings.header_4.content"
+      },
+      {
+        "type": "color",
+        "id": "dih_golden_100",
+        "label": "t:dih.brand.settings.dih_golden_100.label",
+        "default": "#F8ECD6"
+      },
+      {
+        "type": "color",
+        "id": "dih_golden_200",
+        "label": "t:dih.brand.settings.dih_golden_200.label",
+        "default": "#F0D9AE"
+      },
+      {
+        "type": "color",
+        "id": "dih_golden_300",
+        "label": "t:dih.brand.settings.dih_golden_300.label",
+        "default": "#E6C185"
+      },
+      {
+        "type": "color",
+        "id": "dih_golden_400",
+        "label": "t:dih.brand.settings.dih_golden_400.label",
+        "default": "#D9A65C"
+      },
+      {
+        "type": "color",
+        "id": "dih_golden_500",
+        "label": "t:dih.brand.settings.dih_golden_500.label",
+        "default": "#C28A3E"
+      },
+      {
+        "type": "color",
+        "id": "dih_golden_600",
+        "label": "t:dih.brand.settings.dih_golden_600.label",
+        "default": "#9A6A27"
+      },
+      {
+        "type": "color",
+        "id": "dih_golden_700",
+        "label": "t:dih.brand.settings.dih_golden_700.label",
+        "default": "#6F4B18"
+      },
+      {
+        "type": "header",
+        "content": "t:dih.brand.settings.header_5.content"
+      },
+      {
+        "type": "color",
+        "id": "dih_success",
+        "label": "t:dih.brand.settings.dih_success.label",
+        "default": "#3E6B4F"
+      },
+      {
+        "type": "color",
+        "id": "dih_success_bg",
+        "label": "t:dih.brand.settings.dih_success_bg.label",
+        "default": "#E2EDE5"
+      },
+      {
+        "type": "color",
+        "id": "dih_danger",
+        "label": "t:dih.brand.settings.dih_danger.label",
+        "default": "#B3362C"
+      },
+      {
+        "type": "color",
+        "id": "dih_border_subtle",
+        "label": "t:dih.brand.settings.dih_border_subtle.label",
+        "default": "#EAE1D3"
+      },
+      {
+        "type": "color",
+        "id": "dih_border_default",
+        "label": "t:dih.brand.settings.dih_border_default.label",
+        "default": "#D8CBB8"
+      },
+      {
+        "type": "color",
+        "id": "dih_rating",
+        "label": "t:dih.brand.settings.dih_rating.label",
+        "default": "#00B67A"
+      }
+    ]
+  },
+  {
     "name": "t:names.typography",
     "settings": [
       {

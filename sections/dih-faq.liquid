@@ -1,0 +1,142 @@
+{% comment %}
+  Section contract.
+  FAQ: centered eyebrow and heading over a one-open-at-a-time accordion.
+  @example
+  <!-- Add "FAQ (Dog is Home)" to a product or home template -->
+{% endcomment %}
+<div
+  class="dih dih-section dih-faq dih-bg--{{ section.settings.background }}"
+  style="--dih-pad-top: {{ section.settings.padding-block-start }}px; --dih-pad-bottom: {{ section.settings.padding-block-end }}px;"
+>
+  <div class="dih-container dih-faq__inner">
+    <div class="dih-faq__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="dih-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="dih-h2">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+    </div>
+    <div class="dih-accordion dih-accordion--lg">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .dih-faq__inner {
+    max-width: 880px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .dih-faq__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_faq.name",
+  "tag": "section",
+  "class": "dih-faq-section",
+  "blocks": [
+    {
+      "type": "_dih-accordion-item"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:dih.dih_faq.settings.eyebrow.label",
+      "default": "Got questions? We've got answers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:dih.dih_faq.settings.heading.label",
+      "default": "Frequently asked questions"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "t:dih.dih_faq.settings.background.label",
+      "options": [
+        {
+          "value": "cream-100",
+          "label": "t:dih.dih_faq.settings.background.options.o_cream_100"
+        },
+        {
+          "value": "cream-200",
+          "label": "t:dih.dih_faq.settings.background.options.o_cream_200"
+        },
+        {
+          "value": "golden-100",
+          "label": "t:dih.dih_faq.settings.background.options.o_golden_100"
+        },
+        {
+          "value": "cream-50",
+          "label": "t:dih.dih_faq.settings.background.options.o_cream_50"
+        }
+      ],
+      "default": "cream-200"
+    },
+    {
+      "type": "header",
+      "content": "t:dih.dih_faq.settings.header_1.content"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:dih.dih_faq.settings.padding_block_start.label",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:dih.dih_faq.settings.padding_block_end.label",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_faq.preset",
+      "blocks": {
+        "q1": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Will it fit my sofa?",
+            "content": "<p>Measure the width and depth of your seat and compare it to our size guide. If you're between sizes, go one size up.</p>",
+            "open": true
+          }
+        },
+        "q2": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Is it fully waterproof?",
+            "content": "<p>Yes. A waterproof inner layer sits between the soft top and the non-slip base, so spills and accidents don't reach your sofa.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ]
+    }
+  ]
+}
+{% endschema %}

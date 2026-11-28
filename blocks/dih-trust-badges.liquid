@@ -1,0 +1,69 @@
+{%- doc -%}
+  Row of trust items (icon + label), centered under the add to cart button.
+
+  @example
+  {% content_for 'block', type: 'dih-trust-badges', id: 'trust' %}
+{%- enddoc -%}
+<ul class="dih-trust" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</ul>
+
+{% stylesheet %}
+  .dih-trust {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 24px;
+    margin: -8px 0 0;
+    padding: 0;
+    list-style: none;
+    font: 600 14px/1.3 var(--dih-font-body);
+    color: var(--dih-ink-900);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_trust_badges.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_dih-trust-item"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_trust_badges.preset",
+      "category": "t:dih.categories.product",
+      "blocks": {
+        "guarantee": {
+          "type": "_dih-trust-item",
+          "settings": {
+            "icon": "rotate-ccw",
+            "text": "90-day money-back guarantee"
+          }
+        },
+        "shipping": {
+          "type": "_dih-trust-item",
+          "settings": {
+            "icon": "truck",
+            "text": "Free and fast shipping"
+          }
+        },
+        "warranty": {
+          "type": "_dih-trust-item",
+          "settings": {
+            "icon": "shield-check",
+            "text": "1-year warranty"
+          }
+        }
+      },
+      "block_order": [
+        "guarantee",
+        "shipping",
+        "warranty"
+      ]
+    }
+  ]
+}
+{% endschema %}

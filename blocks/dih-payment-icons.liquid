@@ -1,0 +1,46 @@
+{%- doc -%}
+  Payment icons for the payment methods enabled in the store.
+
+  @example
+  {% content_for 'block', type: 'dih-payment-icons', id: 'payments' %}
+{%- enddoc -%}
+<ul class="dih-payments" {{ block.shopify_attributes }}>
+  {%- for type in shop.enabled_payment_types -%}
+    <li>{{ type | payment_type_svg_tag: class: 'dih-payments__icon' }}</li>
+  {%- endfor -%}
+</ul>
+
+{% stylesheet %}
+  .dih-payments {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: -8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dih-payments li {
+    display: block;
+  }
+
+  .dih-payments__icon {
+    display: block;
+    width: 38px;
+    height: 24px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_payment_icons.name",
+  "tag": null,
+  "presets": [
+    {
+      "name": "t:dih.dih_payment_icons.preset",
+      "category": "t:dih.categories.product"
+    }
+  ]
+}
+{% endschema %}

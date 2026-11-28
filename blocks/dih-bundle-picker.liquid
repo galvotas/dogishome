@@ -1,0 +1,1375 @@
+{%- doc -%}
+  Bundle & save picker for the Dog is Home sofa bed.
+  Renders the 1/2/3-bed bundle cards, a per-bed size and color selector, the
+  "Your selection" summary, the add to cart button and the size guide dialog.
+  Sizes and colors come from the product's variant options; prices come from
+  each bed's variant price. Bundle discounts are quantity based (set the same
+  percentages as automatic discounts in Shopify). Child `_dih-size` and
+  `_dih-color` blocks add display labels, dimensions and swatch images.
+
+  @example
+  {% content_for 'block', type: 'dih-bundle-picker', id: 'bundle-picker' %}
+{%- enddoc -%}
+{%- liquid
+  assign product = closest.product
+  assign size_option = product.options_by_name[block.settings.size_option_name]
+  assign color_option = product.options_by_name[block.settings.color_option_name]
+  assign default_n = block.settings.default_bundle | plus: 0
+  assign mult = block.settings.compare_multiplier | default: 1.6
+  assign off_1 = 0
+  assign off_2 = block.settings.discount_2 | default: 0
+  assign off_3 = block.settings.discount_3 | default: 0
+  assign size_details = block.blocks | where: 'type', '_dih-size'
+  assign color_details = block.blocks | where: 'type', '_dih-color'
+  assign default_size_key = block.settings.default_size | downcase | strip
+  assign default_color_key = block.settings.default_color | downcase | strip
+  assign best_key = block.settings.bestseller_color | downcase | strip
+
+  assign size_index = 0
+  assign color_index = 0
+  assign size_matched = false
+  assign sizes_html = ''
+  assign colors_html = ''
+  assign color_matched = false
+  assign default_size_value = size_option.values.first
+  assign default_color_value = color_option.values.first
+-%}
+{%- capture sizes_json -%}
+  [
+  {%- for value in size_option.values -%}
+    {%- liquid
+      assign key = value.name | downcase | strip
+      assign detail = null
+      for d in size_details
+        assign d_value = d.settings.option_value | downcase | strip
+        assign d_label = d.settings.label | downcase | strip
+        if d_value == key or d_label == key
+          assign detail = d
+          break
+        endif
+      endfor
+      assign short = value.name
+      if detail.settings.label != blank
+        assign short = detail.settings.label
+      endif
+      assign short_key = short | downcase | strip
+      assign inch = detail.settings.inches | default: ''
+      if forloop.first or default_size_key == key or default_size_key == short_key
+        if forloop.first or size_matched == false
+          assign size_index = forloop.index0
+          assign default_size_value = value
+          assign initial_size_short = short
+          assign initial_size_inch = inch
+        endif
+        if default_size_key == key or default_size_key == short_key
+          assign size_matched = true
+        endif
+      endif
+    -%}
+    {%- capture size_item -%}
+      <label class="dih-size" ref="sizeLabels[]">
+        <input class="dih-visually-hidden" type="radio" name="dih-size-{{ block.id }}" value="{{ forloop.index0 }}" ref="sizeInputs[]" on:change="/onSizeChange" form="DihBundleState-{{ block.id }}" data-i="{{ forloop.index0 }}">
+        <span>{{ short | escape }}</span>
+      </label>
+    {%- endcapture -%}
+    {%- assign sizes_html = sizes_html | append: size_item -%}
+    {"value":{{ value.name | json }},"short":{{ short | json }},"inch":{{ detail.settings.inches | default: '' | json }},"cm":{{ detail.settings.centimeters | default: '' | json }}}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  ]
+{%- endcapture -%}
+{%- capture colors_json -%}
+  [
+  {%- for value in color_option.values -%}
+    {%- liquid
+      assign key = value.name | downcase | strip
+      assign detail = null
+      for d in color_details
+        assign d_value = d.settings.option_value | downcase | strip
+        assign d_name = d.settings.name | downcase | strip
+        if d_value == key or d_name == key
+          assign detail = d
+          break
+        endif
+      endfor
+      assign name = value.name
+      if detail.settings.name != blank
+        assign name = detail.settings.name
+      endif
+      assign name_key = name | downcase | strip
+      assign tile = detail.settings.image | default: value.swatch.image | default: value.variant.featured_media.preview_image
+      assign tile_url = ''
+      if tile != blank
+        assign tile_url = tile | image_url: width: 160
+      endif
+      assign hex = detail.settings.hex | default: value.swatch.color | default: '#d2cec8'
+      assign is_best = false
+      if best_key != blank
+        if best_key == key or best_key == name_key
+          assign is_best = true
+        endif
+      endif
+      assign color_hit = false
+      if default_color_key != blank
+        if default_color_key == key or default_color_key == name_key
+          assign color_hit = true
+        endif
+      endif
+      if forloop.first or color_hit
+        if forloop.first or color_matched == false
+          assign color_index = forloop.index0
+          assign default_color_value = value
+          assign initial_color_name = name
+          assign initial_color_img = tile_url
+          assign initial_color_hex = hex
+          assign initial_color_best = is_best
+        endif
+        if color_hit
+          assign color_matched = true
+        endif
+      endif
+    -%}
+    {%- capture color_item -%}
+      <label class="dih-color" title="{{ name | escape }}" ref="colorLabels[]" style="--dih-swatch: {{ hex }};">
+        <input class="dih-visually-hidden" type="radio" name="dih-color-{{ block.id }}" value="{{ forloop.index0 }}" ref="colorInputs[]" on:change="/onColorChange" form="DihBundleState-{{ block.id }}" data-i="{{ forloop.index0 }}">
+        <span class="dih-visually-hidden">{{ name | escape }}</span>
+        {%- if tile_url != blank -%}
+          <img src="{{ tile_url }}" alt="" width="60" height="60" loading="lazy">
+        {%- endif -%}
+      </label>
+    {%- endcapture -%}
+    {%- assign colors_html = colors_html | append: color_item -%}
+    {"value":{{ value.name | json }},"name":{{ name | json }},"img":{{ tile_url | json }},"hex":{{ hex | json }},"best":{{ is_best }}}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  ]
+{%- endcapture -%}
+{%- liquid
+  assign size_pos = size_option.position | minus: 1
+  assign color_pos = color_option.position | minus: 1
+
+  assign initial_variant = product.selected_or_first_available_variant
+  for v in product.variants
+    if v.options[size_pos] == default_size_value.name and v.options[color_pos] == default_color_value.name
+      assign initial_variant = v
+      break
+    endif
+  endfor
+
+  assign before_unit = initial_variant.price | times: mult | divided_by: 100.0 | round | times: 100
+
+  case default_n
+    when 2
+      assign initial_off = off_2
+    when 3
+      assign initial_off = off_3
+    else
+      assign initial_off = off_1
+  endcase
+  assign initial_unit = 100 | minus: initial_off | times: initial_variant.price | divided_by: 10000.0 | round | times: 100
+  assign initial_total = initial_unit | times: default_n
+  assign initial_compare = before_unit | times: default_n
+  assign initial_saved = initial_compare | minus: initial_total
+  if initial_saved < 5000
+    assign saved_pct = initial_saved | times: 100.0 | divided_by: initial_compare | round
+    assign initial_save_label = saved_pct | append: '%'
+  else
+    assign initial_save_label = initial_saved | money_without_trailing_zeros
+  endif
+  assign ship_date = 'now' | date: '%s' | plus: 86400 | date: '%a, %b %-d'
+  assign ship_line = block.settings.shipping_note | replace: '[date]', ship_date
+  assign multiple_sizes = false
+  if size_option.values.size > 1
+    assign multiple_sizes = true
+  endif
+-%}
+
+<dih-bundle-picker
+  class="dih-bundle"
+  id="DihBundle-{{ block.id }}"
+  data-product-id="{{ product.id }}"
+  {{ block.shopify_attributes }}
+>
+  <script type="application/json" ref="config">
+    {
+      "sizes": {{ sizes_json | strip }},
+      "colors": {{ colors_json | strip }},
+      "sizePos": {{ size_pos }},
+      "colorPos": {{ color_pos }},
+      "defaultSize": {{ size_index }},
+      "defaultColor": {{ color_index }},
+      "defaultBundle": {{ default_n }},
+      "off": [0, {{ off_2 }}, {{ off_3 }}],
+      "multiplier": {{ mult }},
+      "variants": [
+        {%- for v in product.variants -%}
+          {"id":{{ v.id }},"price":{{ v.price }},"available":{{ v.available }},"options":{{ v.options | json }}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "moneyFormat": {{ shop.money_format | strip_html | json }},
+      "currency": {{ cart.currency.iso_code | json }},
+      "locale": {{ request.locale.iso_code | json }},
+      "shippingNote": {{ block.settings.shipping_note | json }},
+      "i18n": {
+        "perBedSuffix": {{ 'dih.bundle.per_bed_suffix' | t | json }},
+        "singleBed": {{ 'dih.bundle.single_bed' | t | json }},
+        "total": {{ 'dih.bundle.total_amount' | t: amount: '[amount]' | json }},
+        "save": {{ 'dih.bundle.save' | t: amount: '[amount]' | json }},
+        "youSave": {{ 'dih.bundle.you_save' | t: amount: '[amount]' | json }},
+        "bundleOff": {{ 'dih.bundle.bundle_off' | t: count: '[count]', off: '[off]' | json }},
+        "beds": {{ 'dih.bundle.beds_count' | t: count: '[count]' | json }},
+        "addToCart": {{ 'dih.bundle.add_to_cart' | t | json }},
+        "added": {{ 'dih.bundle.added_to_cart' | t | json }},
+        "addedShort": {{ 'dih.bundle.added_short' | t | json }},
+        "soldOut": {{ 'dih.bundle.sold_out' | t | json }},
+        "error": {{ 'dih.bundle.add_error' | t | json }},
+        "status": {{ 'dih.bundle.price_status' | t: total: '[total]', saved: '[saved]' | json }}
+      }
+    }
+  </script>
+
+  <form
+    method="post"
+    action="{{ routes.cart_add_url }}"
+    class="dih-bundle__form"
+    id="DihBundleForm-{{ block.id }}"
+    ref="form"
+    on:submit="/handleSubmit"
+  >
+    <fieldset class="dih-bundle__offers">
+      <legend class="dih-visually-hidden">{{ block.settings.heading | escape }}</legend>
+      <div class="dih-bundle__head" aria-hidden="true">
+        {%- if block.settings.heading != blank -%}
+          <span class="dih-eyebrow">{{ block.settings.heading | escape }}</span>
+        {%- endif -%}
+        {%- if block.settings.aside != blank -%}
+          <span class="dih-bundle__aside">{{ block.settings.aside | escape }}</span>
+        {%- endif -%}
+      </div>
+      <div class="dih-bundle__cards">
+        {%- for n in (1..3) -%}
+          {%- liquid
+            case n
+              when 1
+                assign title = block.settings.title_1
+                assign tag = block.settings.tag_1
+                assign off = off_1
+              when 2
+                assign title = block.settings.title_2
+                assign tag = block.settings.tag_2
+                assign off = off_2
+              when 3
+                assign title = block.settings.title_3
+                assign tag = block.settings.tag_3
+                assign off = off_3
+            endcase
+            assign unit = 100 | minus: off | times: initial_variant.price | divided_by: 10000.0 | round | times: 100
+            assign card_save = unit | times: 100.0 | divided_by: before_unit | minus: 100 | abs | round | append: '%'
+            assign card_total_money = unit | times: n | money_without_trailing_zeros
+          -%}
+          <label class="dih-bundle__card">
+            <input
+              class="dih-bundle__radio"
+              type="radio"
+              name="quantity"
+              value="{{ n }}"
+              ref="bundleInputs[]"
+              on:change="/onBundleChange"
+              {% if n == default_n %}
+                checked
+              {% endif %}
+            >
+            {%- if tag != blank -%}
+              <span class="dih-badge dih-badge--ink dih-bundle__tag">{{ tag | escape }}</span>
+            {%- endif -%}
+            <span class="dih-bundle__title">{{ title | escape }}</span>
+            <span class="dih-bundle__per">
+              <span class="dih-bundle__per-price" ref="cardPer[]">{{ unit | money_without_trailing_zeros }}</span>
+              <span class="dih-bundle__per-unit">{{ 'dih.bundle.per_bed' | t }}</span>
+            </span>
+            <s class="dih-bundle__compare" ref="cardCompare[]">{{ before_unit | money_without_trailing_zeros }}</s>
+            <span class="dih-bundle__save" ref="cardSave[]">
+              {{- 'dih.bundle.save' | t: amount: card_save -}}
+            </span>
+            <span class="dih-bundle__sub" ref="cardSub[]">
+              {%- if n > 1 -%}
+                {{- 'dih.bundle.total_amount' | t: amount: card_total_money -}}
+              {%- else -%}
+                {{- 'dih.bundle.single_bed' | t -}}
+              {%- endif -%}
+            </span>
+          </label>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+
+    <div class="dih-selector">
+      <div class="dih-selector__beds" ref="bedsWrap" {% if default_n < 2 %}hidden{% endif %}>
+        {%- if block.settings.beds_hint != blank -%}
+          <span class="dih-selector__hint" id="DihBedsHint-{{ block.id }}">{{ block.settings.beds_hint | escape }}</span>
+        {%- endif -%}
+        <div class="dih-tabs" role="group" aria-labelledby="DihBedsHint-{{ block.id }}">
+          {%- for i in (1..3) -%}
+            <button
+              type="button"
+              class="dih-tab"
+              data-bed="{{ forloop.index0 }}"
+              ref="bedTabs[]"
+              on:click="/onBedTab"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+              {% if i > default_n %}
+                hidden
+              {% endif %}
+            >
+              <span>{{ 'dih.bundle.bed' | t: number: i }}</span>
+              <span class="dih-tab__sub">
+                <span class="dih-tab__dot" ref="bedDots[]" style="background: {{ initial_color_hex }};"></span>
+                <span ref="bedSizes[]">{{ initial_size_short }}</span>
+              </span>
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="dih-selector__group">
+        <div class="dih-selector__row">
+          <span class="dih-selector__label" id="DihSizeLabel-{{ block.id }}">
+            {{- 'dih.bundle.size' | t }}: <b ref="sizeLabel">
+              {%- if initial_size_inch != blank %}{{ initial_size_inch }}{% else %}{{ initial_size_short }}{% endif %} · {{ initial_unit | money_without_trailing_zeros }}
+              {%- if default_n > 1 %} {{ 'dih.bundle.per_bed_suffix' | t }}{% endif -%}
+            </b>
+          </span>
+          {%- if block.settings.show_size_guide and size_details.size > 0 -%}
+            <button
+              type="button"
+              class="dih-selector__guide"
+              on:click="/openGuide"
+              aria-haspopup="dialog"
+              aria-controls="DihSizeGuide-{{ block.id }}"
+            >
+              {%- render 'dih-icon', name: 'ruler' -%}
+              {{- block.settings.size_guide_label | escape -}}
+            </button>
+          {%- endif -%}
+        </div>
+        <div class="dih-sizes" role="radiogroup" aria-labelledby="DihSizeLabel-{{ block.id }}">
+          {%- liquid
+            assign checked_attr = 'data-i="' | append: size_index | append: '"'
+            assign checked_with = checked_attr | append: ' checked'
+            echo sizes_html | replace: checked_attr, checked_with
+          -%}
+        </div>
+      </div>
+
+      <div class="dih-selector__divider" role="presentation"></div>
+
+      <div class="dih-selector__group">
+        <div class="dih-selector__row dih-selector__row--start">
+          <span class="dih-selector__label" id="DihColorLabel-{{ block.id }}">
+            {{- 'dih.bundle.color' | t }}: <b ref="colorLabel">{{ initial_color_name | escape }}</b>
+          </span>
+          {%- if block.settings.bestseller_label != blank -%}
+            <span class="dih-badge" ref="bestBadge" {% unless initial_color_best %}hidden{% endunless %}>
+              {{- block.settings.bestseller_label | escape -}}
+            </span>
+          {%- endif -%}
+        </div>
+        <div class="dih-colors" role="radiogroup" aria-labelledby="DihColorLabel-{{ block.id }}">
+          {%- liquid
+            assign checked_attr = 'data-i="' | append: color_index | append: '"'
+            assign checked_with = checked_attr | append: ' checked'
+            echo colors_html | replace: checked_attr, checked_with
+          -%}
+        </div>
+      </div>
+
+      <div class="dih-summary">
+        <div class="dih-summary__head">
+          <span class="dih-summary__title">{{ block.settings.summary_heading | escape }}</span>
+          <span class="dih-summary__off" ref="offLabel" {% if default_n < 2 %}hidden{% endif %}>
+            {%- render 'dih-icon', name: 'tag' -%}
+            <span ref="offText">{{ 'dih.bundle.bundle_off' | t: count: default_n, off: initial_off }}</span>
+          </span>
+        </div>
+        <div class="dih-summary__rows" ref="summaryRows">
+          <div class="dih-summary__row">
+            {%- if initial_color_img != blank -%}
+              <img class="dih-summary__img" src="{{ initial_color_img }}" alt="" width="40" height="40" loading="lazy">
+            {%- else -%}
+              <span class="dih-summary__img" style="background: {{ initial_color_hex }};"></span>
+            {%- endif -%}
+            <span class="dih-summary__text">
+              <span class="dih-summary__name">
+                {%- if default_n > 1 -%}
+                  {{- 'dih.bundle.beds_count' | t: count: default_n }} · {% endif -%}
+                {{- initial_color_name | escape -}}
+              </span>
+              <span class="dih-summary__detail">{{ initial_size_short }}{% if initial_size_inch != blank %} · {{ initial_size_inch }}{% endif %}</span>
+            </span>
+          </div>
+        </div>
+        <template ref="rowTemplate">
+          <div class="dih-summary__row">
+            <img class="dih-summary__img" src="" alt="" width="40" height="40" loading="lazy">
+            <span class="dih-summary__text">
+              <span class="dih-summary__name"></span>
+              <span class="dih-summary__detail"></span>
+            </span>
+          </div>
+        </template>
+        <div class="dih-summary__divider" role="presentation"></div>
+        <div class="dih-summary__total">
+          <span class="dih-summary__total-label">{{ 'dih.bundle.total' | t }}</span>
+          <span class="dih-summary__prices">
+            <s class="dih-summary__compare" ref="totalCompare">{{ initial_compare | money_without_trailing_zeros }}</s>
+            <span class="dih-summary__amount" ref="totalAmount">{{ initial_total | money_without_trailing_zeros }}</span>
+          </span>
+        </div>
+        <span class="dih-summary__save" ref="totalSave">{{ 'dih.bundle.you_save' | t: amount: initial_save_label }}</span>
+        <span class="dih-visually-hidden" role="status" ref="priceStatus"></span>
+      </div>
+    </div>
+
+    <noscript>
+      <label class="dih-noscript-select">
+        {{ 'dih.bundle.choose_variant' | t }}
+        <select name="id">
+          {%- for v in product.variants -%}
+            <option value="{{ v.id }}" {% if v == initial_variant %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>
+              {{ v.title | escape }} · {{ v.price | money }}
+            </option>
+          {%- endfor -%}
+        </select>
+      </label>
+    </noscript>
+
+    <div class="dih-cta">
+      <button
+        type="submit"
+        name="add"
+        class="dih-btn dih-btn--primary dih-btn--lg dih-btn--block dih-cta__button"
+        ref="submit"
+        {% unless initial_variant.available %}
+          disabled
+        {% endunless %}
+      >
+        <span class="dih-cta__inner">
+          <span class="dih-cta__label">
+            {%- render 'dih-icon', name: 'shopping-bag' -%}
+            <span ref="ctaLabel">
+              {%- if initial_variant.available -%}
+                {{- 'dih.bundle.add_to_cart' | t -}}
+              {%- else -%}
+                {{- 'dih.bundle.sold_out' | t -}}
+              {%- endif -%}
+            </span>
+          </span>
+          {%- if block.settings.shipping_note != blank -%}
+            <span class="dih-cta__ship">
+              {%- render 'dih-icon', name: 'truck' -%}
+              <span ref="shipLine">{{ ship_line | escape }}</span>
+            </span>
+          {%- endif -%}
+        </span>
+      </button>
+      <p class="dih-cta__error" role="alert" ref="cartError" hidden></p>
+    </div>
+  </form>
+  <form id="DihBundleState-{{ block.id }}" hidden></form>
+
+  {%- if block.settings.show_size_guide and size_details.size > 0 -%}
+    <dialog
+      class="dih-dialog"
+      id="DihSizeGuide-{{ block.id }}"
+      ref="guide"
+      aria-labelledby="DihSizeGuideTitle-{{ block.id }}"
+      on:click="/onGuideClick"
+    >
+      <div class="dih-dialog__panel">
+        <button type="button" class="dih-iconbtn dih-dialog__close" on:click="/closeGuide" aria-label="{{ 'dih.general.close' | t }}">
+          {%- render 'dih-icon', name: 'x' -%}
+        </button>
+        <h2 class="dih-dialog__title" id="DihSizeGuideTitle-{{ block.id }}">{{ block.settings.size_guide_title | escape }}</h2>
+        <div class="dih-dialog__body">
+          {%- if block.settings.size_guide_text != blank -%}
+            <div class="dih-size-guide__intro">{{ block.settings.size_guide_text }}</div>
+          {%- endif -%}
+          <table class="dih-size-guide__table">
+            <thead>
+              <tr>
+                <th scope="col">{{ 'dih.bundle.size' | t }}</th>
+                <th scope="col">{{ 'dih.bundle.inches' | t }}</th>
+                <th scope="col">{{ 'dih.bundle.centimeters' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for d in size_details -%}
+                <tr {{ d.shopify_attributes }}>
+                  <th scope="row">{{ d.settings.label | default: d.settings.option_value | escape }}</th>
+                  <td>{{ d.settings.inches | escape }}</td>
+                  <td>{{ d.settings.centimeters | escape }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </dialog>
+  {%- endif -%}
+</dih-bundle-picker>
+
+{% stylesheet %}
+  .dih-bundle {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .dih-bundle__form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .dih-bundle__offers {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dih-bundle__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .dih-bundle__aside {
+    font: 500 13px/1 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+
+  .dih-bundle__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding-top: 12px;
+  }
+
+  .dih-bundle__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    min-width: 0;
+    padding: 20px 8px 14px;
+    text-align: center;
+    border-radius: var(--dih-radius-md);
+    border: 1.5px solid var(--dih-border-default);
+    background: var(--dih-cream-50);
+    cursor: pointer;
+    transition:
+      border-color var(--dih-dur-base),
+      background var(--dih-dur-base);
+  }
+
+  .dih-bundle__card:hover {
+    border-color: var(--dih-ink-500);
+  }
+
+  .dih-bundle__card:has(:checked) {
+    border-color: var(--dih-ink-900);
+    background: var(--dih-golden-100);
+  }
+
+  .dih-bundle__card:has(:focus-visible) {
+    box-shadow: var(--dih-focus-ring);
+  }
+
+  .dih-bundle__radio {
+    appearance: none;
+    position: absolute;
+    top: 12px;
+    inset-inline-start: 12px;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--dih-ink-500);
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .dih-bundle__radio:checked {
+    border-color: var(--dih-ink-900);
+  }
+
+  .dih-bundle__radio:checked::after {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--dih-ink-900);
+  }
+
+  .dih-bundle__radio:focus-visible {
+    outline: none;
+  }
+
+  .dih-bundle__tag {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .dih-bundle__title {
+    margin-top: 6px;
+    font: 700 15px/1.2 var(--dih-font-body);
+  }
+
+  .dih-bundle__per {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    margin-top: 4px;
+  }
+
+  .dih-bundle__per-price {
+    font: 700 24px/1 var(--dih-font-body);
+    color: var(--dih-ink-900);
+  }
+
+  .dih-bundle__per-unit {
+    font: 500 12px/1 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+
+  .dih-bundle__compare {
+    font: 500 13px/1 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+
+  .dih-bundle__save {
+    margin-top: 4px;
+    padding: 5px 10px;
+    border-radius: var(--dih-radius-pill);
+    background: var(--dih-success-bg);
+    color: var(--dih-success);
+    font: 700 12px/1 var(--dih-font-body);
+    white-space: nowrap;
+  }
+
+  .dih-bundle__sub {
+    margin-top: 2px;
+    font: 500 12px/1.3 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+
+  .dih-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+    background: var(--dih-cream-50);
+    border: 1.5px solid var(--dih-border-subtle);
+    border-radius: var(--dih-radius-lg);
+  }
+
+  .dih-selector__beds,
+  .dih-selector__group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dih-selector__beds {
+    gap: 8px;
+  }
+
+  .dih-selector__group {
+    gap: 10px;
+  }
+
+  .dih-selector__beds[hidden] {
+    display: none;
+  }
+
+  .dih-selector__hint {
+    font: 500 13px/1.3 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+
+  .dih-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--dih-radius-md);
+    background: var(--dih-cream-200);
+  }
+
+  .dih-tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: var(--dih-radius-sm);
+    background: transparent;
+    font: 700 14px/1 var(--dih-font-body);
+    color: var(--dih-ink-700);
+    cursor: pointer;
+    transition:
+      background var(--dih-dur-base),
+      color var(--dih-dur-base);
+  }
+
+  .dih-tab:hover {
+    color: var(--dih-ink-900);
+  }
+
+  .dih-tab[aria-pressed='true'] {
+    background: var(--dih-cream-50);
+    color: var(--dih-ink-900);
+    box-shadow: var(--dih-shadow-sm);
+  }
+
+  .dih-tab:focus-visible {
+    outline: none;
+    box-shadow: var(--dih-focus-ring);
+  }
+
+  .dih-tab[hidden] {
+    display: none;
+  }
+
+  .dih-tab__sub {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font: 500 12px/1 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+
+  .dih-tab__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  }
+
+  .dih-selector__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .dih-selector__row--start {
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .dih-selector__label {
+    font: 500 14px/1.3 var(--dih-font-body);
+    color: var(--dih-ink-700);
+  }
+
+  .dih-selector__label b {
+    font-weight: 700;
+    color: var(--dih-ink-900);
+  }
+
+  .dih-selector__guide {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: 600 13px/1 var(--dih-font-body);
+    color: var(--dih-golden-600);
+    cursor: pointer;
+  }
+
+  .dih-selector__guide:hover {
+    text-decoration: underline;
+  }
+
+  .dih-selector__guide:focus-visible {
+    outline: none;
+    box-shadow: var(--dih-focus-ring);
+    border-radius: 4px;
+  }
+
+  .dih-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .dih-size {
+    flex: 1 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: var(--dih-radius-pill);
+    border: 1.5px solid var(--dih-border-default);
+    font: 700 14px/1 var(--dih-font-body);
+    color: var(--dih-ink-900);
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background var(--dih-dur-base),
+      border-color var(--dih-dur-base),
+      transform var(--dih-dur-fast);
+  }
+
+  .dih-size:hover {
+    border-color: var(--dih-ink-900);
+  }
+
+  .dih-size:active {
+    transform: scale(0.98);
+  }
+
+  .dih-size:has(:checked) {
+    background: var(--dih-ink-900);
+    border-color: var(--dih-ink-900);
+    color: var(--dih-cream-50);
+  }
+
+  .dih-size:has(:focus-visible),
+  .dih-color:has(:focus-visible) {
+    outline: none;
+    box-shadow: var(--dih-focus-ring);
+  }
+
+  .dih-size[data-unavailable] span {
+    text-decoration: line-through;
+    opacity: 0.55;
+  }
+
+  .dih-selector__divider,
+  .dih-summary__divider {
+    height: 1px;
+    background: var(--dih-border-subtle);
+  }
+
+  .dih-colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .dih-color {
+    position: relative;
+    display: block;
+    width: 60px;
+    height: 60px;
+    border-radius: var(--dih-radius-md);
+    overflow: hidden;
+    background: var(--dih-swatch);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+    cursor: pointer;
+    transition: box-shadow var(--dih-dur-base);
+  }
+
+  .dih-color img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dih-color:has(:checked) {
+    box-shadow:
+      0 0 0 3px var(--dih-cream-50),
+      0 0 0 4.5px var(--dih-ink-900);
+  }
+
+  .dih-color:has(:checked:focus-visible) {
+    box-shadow:
+      0 0 0 3px var(--dih-cream-50),
+      0 0 0 4.5px var(--dih-ink-900),
+      0 0 0 7.5px rgb(var(--dih-golden-500-rgb) / 0.35);
+  }
+
+  .dih-color[data-unavailable]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top right, transparent calc(50% - 1px), rgb(255 255 255 / 0.9) 50%, transparent calc(50% + 1px));
+  }
+
+  .dih-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 2px -4px -4px;
+    padding: 14px 16px;
+    border-radius: var(--dih-radius-md);
+    background: var(--dih-cream-100);
+  }
+
+  .dih-summary__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .dih-summary__title {
+    font: 700 12px/1 var(--dih-font-body);
+    letter-spacing: var(--dih-ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--dih-ink-500);
+  }
+
+  .dih-summary__off {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 700 13px/1 var(--dih-font-body);
+    color: var(--dih-success);
+  }
+
+  .dih-summary__off[hidden] {
+    display: none;
+  }
+
+  .dih-summary__off .dih-icon {
+    font-size: 15px;
+  }
+
+  .dih-summary__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dih-summary__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .dih-summary__img {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .dih-summary__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .dih-summary__name {
+    font: 700 14px/1.2 var(--dih-font-body);
+  }
+
+  .dih-summary__detail {
+    font: 500 13px/1.25 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+
+  .dih-summary__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .dih-summary__total-label {
+    font: 700 15px/1.2 var(--dih-font-body);
+  }
+
+  .dih-summary__prices {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .dih-summary__compare {
+    font: 500 14px/1 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+
+  .dih-summary__amount {
+    font: 700 18px/1 var(--dih-font-body);
+    color: var(--dih-danger);
+  }
+
+  .dih-summary__save {
+    align-self: flex-end;
+    font: 600 13px/1 var(--dih-font-body);
+    color: var(--dih-success);
+  }
+
+  .dih-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dih-cta__button {
+    height: auto;
+    min-height: 76px;
+    padding: 16px 20px;
+  }
+
+  .dih-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .dih-cta__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dih-cta__ship {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    font: 500 clamp(11px, 3.2vw, 13px)/1.2 var(--dih-font-body);
+    color: var(--dih-cream-300);
+  }
+
+  .dih-cta__ship .dih-icon {
+    font-size: 1.15em;
+  }
+
+  .dih-cta__error {
+    margin: 0;
+    font: 600 14px/1.4 var(--dih-font-body);
+    color: var(--dih-danger);
+    text-align: center;
+  }
+
+  .dih-noscript-select {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font: 600 14px/1.2 var(--dih-font-body);
+  }
+
+  .dih-dialog {
+    width: calc(100% - 48px);
+    max-width: 480px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--dih-radius-lg);
+    background: var(--dih-cream-50);
+    color: var(--dih-ink-900);
+    box-shadow: var(--dih-shadow-lg);
+  }
+
+  .dih-dialog::backdrop {
+    background: rgb(26 23 20 / 0.5);
+  }
+
+  .dih-dialog__panel {
+    position: relative;
+    padding: 32px;
+    font-family: var(--dih-font-body);
+  }
+
+  .dih-dialog__close {
+    --dih-iconbtn-size: 40px;
+    position: absolute;
+    top: 14px;
+    inset-inline-end: 14px;
+  }
+
+  .dih-dialog__title {
+    margin: 0 40px 12px 0;
+    font: 500 28px/1.1 var(--dih-font-display);
+    letter-spacing: -0.01em;
+    color: var(--dih-ink-900);
+  }
+
+  .dih-dialog__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font: 400 16px/1.55 var(--dih-font-body);
+    color: var(--dih-ink-700);
+  }
+
+  .dih-size-guide__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--dih-border-subtle);
+    border-radius: var(--dih-radius-md);
+    overflow: hidden;
+    font: 500 14px/1.3 var(--dih-font-body);
+    color: var(--dih-ink-900);
+    text-align: start;
+  }
+
+  .dih-size-guide__table th,
+  .dih-size-guide__table td {
+    padding: 10px 14px;
+    text-align: start;
+  }
+
+  .dih-size-guide__table thead th {
+    background: var(--dih-cream-200);
+    font-weight: 700;
+  }
+
+  .dih-size-guide__table tbody > tr > * {
+    border-top: 1px solid var(--dih-border-subtle);
+  }
+
+  .dih-size-guide__table tbody th {
+    font-weight: 700;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_bundle_picker.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_dih-size"
+    },
+    {
+      "type": "_dih-color"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:dih.dih_bundle_picker.settings.header_1.content"
+    },
+    {
+      "type": "text",
+      "id": "size_option_name",
+      "label": "t:dih.dih_bundle_picker.settings.size_option_name.label",
+      "default": "Size",
+      "info": "t:dih.dih_bundle_picker.settings.size_option_name.info"
+    },
+    {
+      "type": "text",
+      "id": "color_option_name",
+      "label": "t:dih.dih_bundle_picker.settings.color_option_name.label",
+      "default": "Color"
+    },
+    {
+      "type": "text",
+      "id": "default_size",
+      "label": "t:dih.dih_bundle_picker.settings.default_size.label",
+      "default": "L",
+      "info": "t:dih.dih_bundle_picker.settings.default_size.info"
+    },
+    {
+      "type": "text",
+      "id": "default_color",
+      "label": "t:dih.dih_bundle_picker.settings.default_color.label",
+      "info": "t:dih.dih_bundle_picker.settings.default_color.info"
+    },
+    {
+      "type": "header",
+      "content": "t:dih.dih_bundle_picker.settings.header_2.content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:dih.dih_bundle_picker.settings.heading.label",
+      "default": "Bundle & save"
+    },
+    {
+      "type": "text",
+      "id": "aside",
+      "label": "t:dih.dih_bundle_picker.settings.aside.label",
+      "default": "Mix sizes and colors"
+    },
+    {
+      "type": "select",
+      "id": "default_bundle",
+      "label": "t:dih.dih_bundle_picker.settings.default_bundle.label",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:dih.dih_bundle_picker.settings.default_bundle.options.o_1"
+        },
+        {
+          "value": "2",
+          "label": "t:dih.dih_bundle_picker.settings.default_bundle.options.o_2"
+        },
+        {
+          "value": "3",
+          "label": "t:dih.dih_bundle_picker.settings.default_bundle.options.o_3"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "t:dih.dih_bundle_picker.settings.title_1.label",
+      "default": "1 bed"
+    },
+    {
+      "type": "text",
+      "id": "tag_1",
+      "label": "t:dih.dih_bundle_picker.settings.tag_1.label"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "t:dih.dih_bundle_picker.settings.title_2.label",
+      "default": "2 beds"
+    },
+    {
+      "type": "text",
+      "id": "tag_2",
+      "label": "t:dih.dih_bundle_picker.settings.tag_2.label",
+      "default": "Most popular"
+    },
+    {
+      "type": "range",
+      "id": "discount_2",
+      "label": "t:dih.dih_bundle_picker.settings.discount_2.label",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": 10,
+      "info": "t:dih.dih_bundle_picker.settings.discount_2.info"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "t:dih.dih_bundle_picker.settings.title_3.label",
+      "default": "3 beds"
+    },
+    {
+      "type": "text",
+      "id": "tag_3",
+      "label": "t:dih.dih_bundle_picker.settings.tag_3.label",
+      "default": "Best value"
+    },
+    {
+      "type": "range",
+      "id": "discount_3",
+      "label": "t:dih.dih_bundle_picker.settings.discount_3.label",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": 20,
+      "info": "t:dih.dih_bundle_picker.settings.discount_3.info"
+    },
+    {
+      "type": "number",
+      "id": "compare_multiplier",
+      "label": "t:dih.dih_bundle_picker.settings.compare_multiplier.label",
+      "default": 1.6,
+      "info": "t:dih.dih_bundle_picker.settings.compare_multiplier.info"
+    },
+    {
+      "type": "header",
+      "content": "t:dih.dih_bundle_picker.settings.header_3.content"
+    },
+    {
+      "type": "text",
+      "id": "beds_hint",
+      "label": "t:dih.dih_bundle_picker.settings.beds_hint.label",
+      "default": "Choose a size and color for each bed"
+    },
+    {
+      "type": "text",
+      "id": "bestseller_color",
+      "label": "t:dih.dih_bundle_picker.settings.bestseller_color.label",
+      "default": "Charcoal grey",
+      "info": "t:dih.dih_bundle_picker.settings.bestseller_color.info"
+    },
+    {
+      "type": "text",
+      "id": "bestseller_label",
+      "label": "t:dih.dih_bundle_picker.settings.bestseller_label.label",
+      "default": "Bestseller"
+    },
+    {
+      "type": "text",
+      "id": "summary_heading",
+      "label": "t:dih.dih_bundle_picker.settings.summary_heading.label",
+      "default": "Your selection"
+    },
+    {
+      "type": "text",
+      "id": "shipping_note",
+      "label": "t:dih.dih_bundle_picker.settings.shipping_note.label",
+      "default": "Your order starts shipping tomorrow, [date]",
+      "info": "t:dih.dih_bundle_picker.settings.shipping_note.info"
+    },
+    {
+      "type": "header",
+      "content": "t:dih.dih_bundle_picker.settings.header_4.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_size_guide",
+      "label": "t:dih.dih_bundle_picker.settings.show_size_guide.label",
+      "default": true,
+      "info": "t:dih.dih_bundle_picker.settings.show_size_guide.info"
+    },
+    {
+      "type": "text",
+      "id": "size_guide_label",
+      "label": "t:dih.dih_bundle_picker.settings.size_guide_label.label",
+      "default": "Size guide"
+    },
+    {
+      "type": "text",
+      "id": "size_guide_title",
+      "label": "t:dih.dih_bundle_picker.settings.size_guide_title.label",
+      "default": "Size guide"
+    },
+    {
+      "type": "richtext",
+      "id": "size_guide_text",
+      "label": "t:dih.dih_bundle_picker.settings.size_guide_text.label",
+      "default": "<p>Measure the width and depth of your sofa seat, then pick the closest size. When in doubt, size up.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_bundle_picker.preset",
+      "category": "t:dih.categories.product"
+    }
+  ]
+}
+{% endschema %}

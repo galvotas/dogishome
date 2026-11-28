@@ -1,0 +1,135 @@
+{%- doc -%}
+  One customer review card: rating squares, title, text, name and date.
+  The parent (mini reviews or reviews section) controls the card style.
+{%- enddoc -%}
+<article class="dih-review" {{ block.shopify_attributes }}>
+  <div class="dih-review__top">
+    {%- render 'dih-stars', rating: block.settings.rating, size: 20 -%}
+    <span class="dih-visually-hidden">{{ 'dih.reviews.rated' | t: rating: block.settings.rating }}</span>
+    {%- if block.settings.verified -%}
+      <span class="dih-review__verified">
+        {%- render 'dih-icon', name: 'circle-check' -%}
+        {{- 'dih.reviews.verified' | t -}}
+      </span>
+    {%- endif -%}
+  </div>
+  {%- if block.settings.title != blank -%}
+    <h3 class="dih-review__title">{{ block.settings.title | escape }}</h3>
+  {%- endif -%}
+  <p class="dih-review__text">{{ block.settings.text | escape }}</p>
+  <p class="dih-review__meta">
+    <b>{{ block.settings.name | escape }}</b>
+    {%- if block.settings.date != blank -%}, {{ block.settings.date | escape }}{%- endif -%}
+  </p>
+</article>
+
+{% stylesheet %}
+  .dih-review {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 20px;
+    background: #fff;
+    border-radius: var(--dih-radius-md);
+    box-shadow: var(--dih-shadow-sm);
+  }
+
+  .dih-review__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .dih-review__verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font: 500 12px/1 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+
+  .dih-review__title {
+    margin: 0;
+    font: 700 16px/1.3 var(--dih-font-body);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--dih-ink-900);
+  }
+
+  .dih-review__text {
+    margin: 0;
+    font: 400 14px/1.55 var(--dih-font-body);
+    color: var(--dih-ink-700);
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .dih-review__meta {
+    margin: auto 0 0;
+    padding-top: 6px;
+    font: 400 13px/1.3 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+
+  .dih-review__meta b {
+    font-weight: 700;
+    color: var(--dih-ink-900);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_review.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "rating",
+      "label": "t:dih.dih_review.settings.rating.label",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:dih.dih_review.settings.title.label",
+      "default": "Finally a cover that stays put"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:dih.dih_review.settings.text.label",
+      "default": "We tried three different sofa covers and this is the first one that doesn't slide off when our lab jumps up. The bolsters are his new headrest."
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:dih.dih_review.settings.name.label",
+      "default": "Sarah K."
+    },
+    {
+      "type": "text",
+      "id": "date",
+      "label": "t:dih.dih_review.settings.date.label",
+      "default": "2 days ago"
+    },
+    {
+      "type": "checkbox",
+      "id": "verified",
+      "label": "t:dih.dih_review.settings.verified.label",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_review.preset"
+    }
+  ]
+}
+{% endschema %}

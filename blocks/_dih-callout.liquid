@@ -1,0 +1,81 @@
+{%- doc -%}
+  Golden callout card with an icon and one line of copy.
+{%- enddoc -%}
+<div class="dih-callout" {{ block.shopify_attributes }}>
+  {%- render 'dih-icon', name: block.settings.icon, class: 'dih-callout__icon' -%}
+  <p class="dih-callout__text">{{ block.settings.text | escape }}</p>
+</div>
+
+{% stylesheet %}
+  .dih-callout {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6px;
+    padding: 16px 20px;
+    border-radius: var(--dih-radius-lg);
+    background: var(--dih-golden-100);
+  }
+
+  .dih-callout__icon {
+    font-size: 24px;
+    color: var(--dih-golden-600);
+  }
+
+  .dih-callout__text {
+    font: 600 15px/1.45 var(--dih-font-body);
+    color: var(--dih-ink-900);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_callout.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:dih.dih_callout.settings.icon.label",
+      "options": [
+        {
+          "value": "heart-handshake",
+          "label": "t:dih.dih_callout.settings.icon.options.o_heart_handshake"
+        },
+        {
+          "value": "heart",
+          "label": "t:dih.dih_callout.settings.icon.options.o_heart"
+        },
+        {
+          "value": "paw-print",
+          "label": "t:dih.dih_callout.settings.icon.options.o_paw_print"
+        },
+        {
+          "value": "sparkles",
+          "label": "t:dih.dih_callout.settings.icon.options.o_sparkles"
+        },
+        {
+          "value": "shield-check",
+          "label": "t:dih.dih_callout.settings.icon.options.o_shield_check"
+        },
+        {
+          "value": "leaf",
+          "label": "t:dih.dih_callout.settings.icon.options.o_leaf"
+        }
+      ],
+      "default": "heart-handshake"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:dih.dih_callout.settings.text.label",
+      "default": "3% of all profit goes to dog shelters in the USA, Canada and Australia."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_callout.preset"
+    }
+  ]
+}
+{% endschema %}

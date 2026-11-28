@@ -1,0 +1,152 @@
+{%- doc -%}
+  Compact review carousel for the product column: arrows beside a two-up
+  track, then a rating summary link. Holds _dih-review blocks.
+
+  @example
+  {% content_for 'block', type: 'dih-mini-reviews', id: 'mini-reviews' %}
+{%- enddoc -%}
+<div class="dih-mini-reviews" {{ block.shopify_attributes }}>
+  <dih-carousel class="dih-mini-reviews__carousel" aria-roledescription="carousel" aria-label="{{ 'dih.reviews.label' | t | escape }}">
+    <button type="button" class="dih-iconbtn dih-iconbtn--filled dih-iconbtn--sm" ref="prev" on:click="/prev" aria-label="{{ 'dih.reviews.previous' | t }}">
+      {%- render 'dih-icon', name: 'chevron-left' -%}
+    </button>
+    <div class="dih-carousel__track dih-mini-reviews__track" ref="track" tabindex="0">
+      {% content_for 'blocks' %}
+    </div>
+    <button type="button" class="dih-iconbtn dih-iconbtn--filled dih-iconbtn--sm" ref="next" on:click="/next" aria-label="{{ 'dih.reviews.next' | t }}">
+      {%- render 'dih-icon', name: 'chevron-right' -%}
+    </button>
+  </dih-carousel>
+  {%- if block.settings.summary_label != blank -%}
+    <a class="dih-mini-reviews__summary" href="{{ block.settings.link | default: '#reviews' }}">
+      <span class="dih-mini-reviews__label">{{ block.settings.summary_label | escape }}</span>
+      {%- render 'dih-stars', rating: 5, size: 18 -%}
+    </a>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .dih-mini-reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .dih-mini-reviews__carousel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dih-mini-reviews__track {
+    --dih-carousel-gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dih-mini-reviews__track:focus-visible {
+    outline: none;
+    box-shadow: var(--dih-focus-ring);
+    border-radius: var(--dih-radius-md);
+  }
+
+  .dih-mini-reviews .dih-review {
+    flex: 0 0 calc((100% - 12px) / 2);
+    min-width: 200px;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid var(--dih-border-subtle);
+    box-shadow: none;
+  }
+
+  .dih-mini-reviews .dih-stars {
+    --dih-star-size: 16px !important;
+  }
+
+  .dih-mini-reviews .dih-review__verified {
+    display: none;
+  }
+
+  .dih-mini-reviews .dih-review__title {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dih-mini-reviews .dih-review__text {
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-line-clamp: 2;
+  }
+
+  .dih-mini-reviews .dih-review__meta {
+    padding-top: 0;
+    font-size: 12px;
+  }
+
+  .dih .dih-mini-reviews__summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--dih-ink-900);
+    text-decoration: none;
+  }
+
+  .dih-mini-reviews__label {
+    font: 700 15px/1 var(--dih-font-body);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_mini_reviews.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_dih-review"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "summary_label",
+      "label": "t:dih.dih_mini_reviews.settings.summary_label.label",
+      "default": "Excellent"
+    },
+    {
+      "type": "text",
+      "id": "link",
+      "label": "t:dih.dih_mini_reviews.settings.link.label",
+      "default": "#reviews"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_mini_reviews.preset",
+      "category": "t:dih.categories.product",
+      "blocks": {
+        "r1": {
+          "type": "_dih-review"
+        },
+        "r2": {
+          "type": "_dih-review",
+          "settings": {
+            "title": "Passed the muddy paws test",
+            "text": "Our beagle came straight in from the rain and curled up on it. I threw it in the wash afterwards and the couch underneath was completely dry.",
+            "name": "Marcus T.",
+            "date": "4 days ago"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2"
+      ]
+    }
+  ]
+}
+{% endschema %}

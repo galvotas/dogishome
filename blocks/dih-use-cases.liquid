@@ -1,0 +1,69 @@
+{%- doc -%}
+  List of use cases (icon, bold label, description). Holds _dih-use-case blocks.
+
+  @example
+  {% content_for 'block', type: 'dih-use-cases', id: 'use-cases' %}
+{%- enddoc -%}
+<ul class="dih-use-cases" {{ block.shopify_attributes }}>
+  {% content_for 'blocks' %}
+</ul>
+
+{% stylesheet %}
+  .dih-use-cases {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_use_cases.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_dih-use-case"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_use_cases.preset",
+      "category": "t:dih.categories.product",
+      "blocks": {
+        "sofa": {
+          "type": "_dih-use-case",
+          "settings": {
+            "icon": "sofa",
+            "label": "On the sofa",
+            "text": "Keeps cushions clean and free of fur"
+          }
+        },
+        "car": {
+          "type": "_dih-use-case",
+          "settings": {
+            "icon": "car",
+            "label": "In the car",
+            "text": "Protects the seats or trunk on every trip"
+          }
+        },
+        "bed": {
+          "type": "_dih-use-case",
+          "settings": {
+            "icon": "bed-double",
+            "label": "On your bed",
+            "text": "A familiar spot at the foot of the bed"
+          }
+        }
+      },
+      "block_order": [
+        "sofa",
+        "car",
+        "bed"
+      ]
+    }
+  ]
+}
+{% endschema %}

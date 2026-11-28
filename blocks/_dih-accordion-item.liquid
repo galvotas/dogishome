@@ -1,0 +1,51 @@
+{%- doc -%}
+  One accordion row (question and rich text answer). Rows in the same parent
+  share a details name, so opening one closes the others.
+{%- enddoc -%}
+<details
+  class="dih-accordion__item"
+  name="dih-accordion-{{ section.id }}"
+  {% if block.settings.open %}
+    open
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  <summary class="dih-accordion__summary">
+    <span>{{ block.settings.heading | escape }}</span>
+    {%- render 'dih-icon', name: 'plus', class: 'dih-accordion__icon-plus' -%}
+    {%- render 'dih-icon', name: 'minus', class: 'dih-accordion__icon-minus' -%}
+  </summary>
+  <div class="dih-accordion__answer">{{ block.settings.content }}</div>
+</details>
+
+{% schema %}
+{
+  "name": "t:dih.dih_accordion_item.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:dih.dih_accordion_item.settings.heading.label",
+      "default": "Product details & care"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "t:dih.dih_accordion_item.settings.content.label",
+      "default": "<p>Quilted soft-touch surface with a waterproof inner layer and non-slip backing.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "open",
+      "label": "t:dih.dih_accordion_item.settings.open.label",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_accordion_item.preset"
+    }
+  ]
+}
+{% endschema %}

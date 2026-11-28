@@ -1,0 +1,145 @@
+{% comment %}
+  Section contract.
+  Dog is Home header: logo mark and wordmark (or the shop name) on the left,
+  cart button with a live count on the right. Makes the header group sticky.
+  @example
+  <!-- In sections/header-group.json after the announcement bar -->
+{% endcomment %}
+<script src="{{ 'dih.js' | asset_url }}" type="module"></script>
+<header class="dih dih-header">
+  <div class="dih-container dih-header__inner">
+    <a class="dih-header__logo" href="{{ routes.root_url }}">
+      {%- if section.settings.logo_mark != blank -%}
+        {{ section.settings.logo_mark | image_url: height: 96 | image_tag: height: 48, class: 'dih-header__mark', alt: '' }}
+      {%- endif -%}
+      {%- if section.settings.logo_wordmark != blank -%}
+        {{ section.settings.logo_wordmark | image_url: height: 48 | image_tag: height: 24, class: 'dih-header__wordmark', alt: shop.name }}
+      {%- else -%}
+        <span class="dih-header__name">{{ shop.name | escape }}</span>
+      {%- endif -%}
+    </a>
+    <dih-cart-button
+      class="dih-header__actions"
+      data-label-empty="{{ 'dih.header.cart' | t | escape }}"
+      data-label-count="{{ 'dih.header.cart_count' | t: count: '[count]' | escape }}"
+    >
+      <a
+        class="dih-iconbtn dih-header__cart"
+        href="{{ routes.cart_url }}"
+        on:click="/open"
+        aria-label="{% if cart.item_count > 0 %}{{ 'dih.header.cart_count' | t: count: cart.item_count | escape }}{% else %}{{ 'dih.header.cart' | t | escape }}{% endif %}"
+      >
+        {%- render 'dih-icon', name: 'shopping-bag' -%}
+        <span class="dih-header__count" ref="count" aria-hidden="true" {% if cart.item_count == 0 %}hidden{% endif %}>
+          {{- cart.item_count -}}
+        </span>
+      </a>
+    </dih-cart-button>
+  </div>
+</header>
+
+{% stylesheet %}
+  #header-group:has(.dih-header) {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .dih-header {
+    background: var(--dih-cream-50);
+    border-bottom: 1.5px solid var(--dih-border-subtle);
+  }
+
+  .dih-header__inner {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .dih .dih-header__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    color: var(--dih-ink-900);
+    text-decoration: none;
+  }
+
+  .dih-header__mark {
+    display: block;
+    width: auto;
+    height: 48px;
+  }
+
+  .dih-header__wordmark {
+    display: block;
+    width: auto;
+    height: 24px;
+  }
+
+  .dih-header__name {
+    font: 500 28px/1 var(--dih-font-display);
+    letter-spacing: var(--dih-ls-display);
+  }
+
+  .dih-header__actions {
+    display: flex;
+    gap: 4px;
+  }
+
+  .dih .dih-header__cart {
+    color: var(--dih-ink-900);
+    text-decoration: none;
+  }
+
+  .dih-header__count {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--dih-radius-pill);
+    background: var(--dih-golden-600);
+    color: #fff;
+    font: 700 11px/18px var(--dih-font-body);
+    text-align: center;
+  }
+
+  .dih-header__count[hidden] {
+    display: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_header.name",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "tag": "div",
+  "class": "dih-header-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo_mark",
+      "label": "t:dih.dih_header.settings.logo_mark.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_wordmark",
+      "label": "t:dih.dih_header.settings.logo_wordmark.label",
+      "info": "t:dih.dih_header.settings.logo_wordmark.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_header.preset"
+    }
+  ]
+}
+{% endschema %}

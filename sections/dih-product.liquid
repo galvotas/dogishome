@@ -1,0 +1,510 @@
+{% comment %}
+  Section contract.
+  Dog is Home main product region: media gallery (product media) on the left,
+  merchant-ordered info blocks on the right (rating, title, use cases, bundle
+  picker, trust items, payment icons, mini reviews, accordion), and an
+  optional sticky add to cart bar driven by the bundle picker.
+  @example
+  <!-- Main section of templates/product.json -->
+{% endcomment %}
+{%- liquid
+  assign media_items = product.media | where: 'media_type', 'image'
+  if media_items.size == 0
+    assign media_items = product.media
+  endif
+  assign picker = section.blocks | where: 'type', 'dih-bundle-picker' | first
+-%}
+<script src="{{ 'dih.js' | asset_url }}" type="module"></script>
+<script src="{{ 'dih-bundle.js' | asset_url }}" type="module"></script>
+
+<div
+  class="dih dih-product dih-bg--{{ section.settings.background }} dih-section"
+  style="--dih-pad-top: {{ section.settings.padding-block-start }}px; --dih-pad-bottom: {{ section.settings.padding-block-end }}px;"
+>
+  <div class="dih-container dih-product__grid">
+    <dih-gallery class="dih-gallery" aria-roledescription="carousel" aria-label="{{ 'dih.gallery.label' | t | escape }}">
+      <div class="dih-gallery__main">
+        {%- if media_items.size > 0 -%}
+          {%- for media in media_items -%}
+            {%- liquid
+              assign image = media.preview_image
+              if forloop.first
+                assign loading = 'eager'
+                assign priority = 'high'
+              else
+                assign loading = 'lazy'
+                assign priority = 'auto'
+              endif
+              assign alt = media.alt | default: product.title
+            -%}
+            <div
+              class="dih-gallery__slide"
+              ref="slides[]"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="{{ 'dih.gallery.slide' | t: number: forloop.index, count: media_items.size | escape }}"
+              {% unless forloop.first %}
+                hidden
+              {% endunless %}
+            >
+              {{
+                image
+                | image_url: width: 1200
+                | image_tag:
+                  widths: '400, 572, 800, 1000, 1200',
+                  sizes: '(min-width: 1240px) 572px, (min-width: 1008px) calc(50vw - 48px), calc(100vw - 48px)',
+                  loading: loading,
+                  fetchpriority: priority,
+                  alt: alt,
+                  class: 'dih-gallery__img'
+              }}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="dih-ph dih-gallery__ph">
+            <span class="dih-ph__label">{{ 'dih.gallery.placeholder' | t }}</span>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.badge_text != blank -%}
+          <span class="dih-badge dih-badge--white dih-gallery__badge">
+            {%- if section.settings.badge_icon != 'none' -%}
+              {%- render 'dih-icon', name: section.settings.badge_icon -%}
+            {%- endif -%}
+            {{- section.settings.badge_text | escape -}}
+          </span>
+        {%- endif -%}
+
+        {%- if media_items.size > 1 -%}
+          <button type="button" class="dih-iconbtn dih-iconbtn--filled dih-gallery__nav dih-gallery__nav--prev" on:click="/prev" aria-label="{{ 'dih.gallery.previous' | t }}">
+            {%- render 'dih-icon', name: 'chevron-left' -%}
+          </button>
+          <button type="button" class="dih-iconbtn dih-iconbtn--filled dih-gallery__nav dih-gallery__nav--next" on:click="/next" aria-label="{{ 'dih.gallery.next' | t }}">
+            {%- render 'dih-icon', name: 'chevron-right' -%}
+          </button>
+        {%- endif -%}
+      </div>
+
+      {%- if media_items.size > 1 -%}
+        <div class="dih-gallery__thumbs">
+          {%- for media in media_items -%}
+            <button
+              type="button"
+              class="dih-gallery__thumb"
+              ref="thumbs[]"
+              data-index="{{ forloop.index0 }}"
+              on:click="/select"
+              aria-label="{{ 'dih.gallery.show' | t: number: forloop.index }}"
+              aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              {{
+                media.preview_image
+                | image_url: width: 200
+                | image_tag: widths: '100, 200', sizes: '90px', loading: 'lazy', alt: ''
+              }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </dih-gallery>
+
+    <div class="dih-product__info">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</div>
+
+{%- if section.settings.show_sticky_bar and picker -%}
+  <dih-sticky-bar class="dih dih-sticky" data-picker="DihBundle-{{ picker.id }}" aria-hidden="true" inert>
+    <div class="dih-container dih-sticky__inner">
+      <div class="dih-sticky__info">
+        <span class="dih-sticky__title">{{ product.title | escape }}</span>
+        <span class="dih-sticky__text" ref="text"></span>
+      </div>
+      <div class="dih-sticky__buy">
+        <span class="dih-sticky__prices">
+          <s class="dih-sticky__compare" ref="compare"></s>
+          <span class="dih-sticky__total" ref="total"></span>
+        </span>
+        <button type="button" class="dih-btn dih-btn--primary dih-btn--md dih-sticky__button" ref="button" on:click="/onAdd">
+          {%- render 'dih-icon', name: 'shopping-bag' -%}
+          <span ref="label">{{ 'dih.bundle.add_to_cart' | t }}</span>
+        </button>
+      </div>
+    </div>
+  </dih-sticky-bar>
+{%- endif -%}
+
+{% stylesheet %}
+  .dih-product__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    gap: 48px;
+    align-items: start;
+  }
+
+  .dih-product__info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .dih-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  @media (min-width: 960px) {
+    .dih-gallery {
+      position: sticky;
+      top: 136px;
+    }
+  }
+
+  .dih-gallery__main {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--dih-radius-xl);
+    overflow: hidden;
+    background: var(--dih-golden-100);
+  }
+
+  .dih-gallery__slide,
+  .dih-gallery__ph {
+    position: absolute;
+    inset: 0;
+  }
+
+  .dih-gallery__slide[hidden] {
+    display: none;
+  }
+
+  .dih-gallery__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dih-gallery__badge {
+    position: absolute;
+    top: 18px;
+    inset-inline-start: 18px;
+  }
+
+  .dih-gallery__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .dih-gallery__nav--prev {
+    inset-inline-start: 14px;
+  }
+
+  .dih-gallery__nav--next {
+    inset-inline-end: 14px;
+  }
+
+  .dih-gallery__thumbs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 50px) / 6);
+    gap: 10px;
+    padding: 3px;
+    margin: -3px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .dih-gallery__thumbs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dih-gallery__thumb {
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: 0;
+    border-radius: var(--dih-radius-md);
+    background: var(--dih-golden-100);
+    overflow: hidden;
+    cursor: pointer;
+    outline: 1.5px solid transparent;
+    outline-offset: 2px;
+    transition: outline-color var(--dih-dur-base);
+  }
+
+  .dih-gallery__thumb[aria-current='true'] {
+    outline-color: var(--dih-ink-900);
+  }
+
+  .dih-gallery__thumb:focus-visible {
+    box-shadow: var(--dih-focus-ring);
+  }
+
+  .dih-gallery__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dih-sticky {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    background: var(--dih-cream-50);
+    border-top: 1.5px solid var(--dih-border-subtle);
+    box-shadow: var(--dih-shadow-lg);
+    transform: translateY(110%);
+    transition: transform var(--dih-dur-slow) var(--dih-ease-out);
+  }
+
+  .dih-sticky[data-visible] {
+    transform: translateY(0);
+  }
+
+  .dih-sticky__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 12px;
+  }
+
+  .dih-sticky__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .dih-sticky__title {
+    font: 500 18px/1.15 var(--dih-font-display);
+    letter-spacing: var(--dih-ls-display);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dih-sticky__text {
+    font: 500 13px/1.25 var(--dih-font-body);
+    color: var(--dih-ink-500);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dih-sticky__buy {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: none;
+  }
+
+  .dih-sticky__prices {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .dih-sticky__compare {
+    font: 500 14px/1 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+
+  .dih-sticky__total {
+    font: 700 18px/1 var(--dih-font-body);
+    color: var(--dih-danger);
+  }
+
+  body.dih-sticky-on .page-wrapper {
+    padding-bottom: 84px;
+  }
+
+  @media (max-width: 720px) {
+    .dih-sticky__title {
+      display: none;
+    }
+
+    .dih-sticky__inner {
+      gap: 12px;
+      padding-block: 10px;
+    }
+
+    .dih-sticky__info {
+      flex: 1;
+    }
+
+    .dih-sticky__text {
+      font-size: 12px;
+    }
+
+    .dih-sticky__prices {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .dih-sticky__compare {
+      font-size: 12px;
+    }
+
+    .dih-sticky__total {
+      font-size: 16px;
+    }
+
+    .dih-sticky__buy {
+      gap: 12px;
+    }
+
+    .dih-sticky__button {
+      height: 44px;
+      padding: 0 18px;
+      font-size: 15px;
+    }
+
+    .dih-sticky__button .dih-icon {
+      display: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .dih-sticky__info {
+      order: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dih-sticky {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_product.name",
+  "tag": "section",
+  "class": "dih-product-section",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "t:dih.dih_product.settings.background.label",
+      "options": [
+        {
+          "value": "cream-100",
+          "label": "t:dih.dih_product.settings.background.options.o_cream_100"
+        },
+        {
+          "value": "cream-200",
+          "label": "t:dih.dih_product.settings.background.options.o_cream_200"
+        },
+        {
+          "value": "cream-50",
+          "label": "t:dih.dih_product.settings.background.options.o_cream_50"
+        },
+        {
+          "value": "golden-100",
+          "label": "t:dih.dih_product.settings.background.options.o_golden_100"
+        }
+      ],
+      "default": "cream-100"
+    },
+    {
+      "type": "header",
+      "content": "t:dih.dih_product.settings.header_1.content"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "t:dih.dih_product.settings.badge_text.label",
+      "default": "100% waterproof"
+    },
+    {
+      "type": "select",
+      "id": "badge_icon",
+      "label": "t:dih.dih_product.settings.badge_icon.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:dih.dih_product.settings.badge_icon.options.o_none"
+        },
+        {
+          "value": "droplets",
+          "label": "t:dih.dih_product.settings.badge_icon.options.o_droplets"
+        },
+        {
+          "value": "shield-check",
+          "label": "t:dih.dih_product.settings.badge_icon.options.o_shield_check"
+        },
+        {
+          "value": "sparkles",
+          "label": "t:dih.dih_product.settings.badge_icon.options.o_sparkles"
+        },
+        {
+          "value": "paw-print",
+          "label": "t:dih.dih_product.settings.badge_icon.options.o_paw_print"
+        },
+        {
+          "value": "leaf",
+          "label": "t:dih.dih_product.settings.badge_icon.options.o_leaf"
+        },
+        {
+          "value": "heart",
+          "label": "t:dih.dih_product.settings.badge_icon.options.o_heart"
+        }
+      ],
+      "default": "droplets"
+    },
+    {
+      "type": "header",
+      "content": "t:dih.dih_product.settings.header_2.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky_bar",
+      "label": "t:dih.dih_product.settings.show_sticky_bar.label",
+      "default": true,
+      "info": "t:dih.dih_product.settings.show_sticky_bar.info"
+    },
+    {
+      "type": "header",
+      "content": "t:dih.dih_product.settings.header_3.content"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:dih.dih_product.settings.padding_block_start.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:dih.dih_product.settings.padding_block_end.label",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ]
+}
+{% endschema %}

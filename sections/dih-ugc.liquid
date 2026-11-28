@@ -1,0 +1,235 @@
+{% comment %}
+  Section contract.
+  "Happy pups, clean sofas": centered heading with a rating link, then a
+  scroll-snap carousel of customer photos (one card per swipe, arrows and dots).
+  @example
+  <!-- Add "Customer photos (Dog is Home)" to a product or home template -->
+{% endcomment %}
+<script src="{{ 'dih.js' | asset_url }}" type="module"></script>
+<div
+  class="dih dih-section dih-ugc dih-bg--{{ section.settings.background }}"
+  style="--dih-pad-top: {{ section.settings.padding-block-start }}px; --dih-pad-bottom: {{ section.settings.padding-block-end }}px;"
+>
+  <div class="dih-container dih-ugc__inner">
+    {%- if section.settings.rating_label != blank -%}
+      <a class="dih-ugc__rating" href="{{ section.settings.rating_link | default: '#reviews' }}">
+        <span class="dih-ugc__rating-label">{{ section.settings.rating_label | escape }}</span>
+        {%- render 'dih-stars', rating: 5, size: 16 -%}
+      </a>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="dih-h2">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p class="dih-ugc__text">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+    <dih-carousel class="dih-ugc__carousel" aria-roledescription="carousel" aria-label="{{ section.settings.heading | escape }}">
+      <div class="dih-carousel__track dih-ugc__track" ref="track" tabindex="0">
+        {% content_for 'blocks' %}
+      </div>
+      <div class="dih-carousel__nav">
+        <button type="button" class="dih-iconbtn dih-iconbtn--filled" ref="prev" on:click="/prev" aria-label="{{ 'dih.ugc.previous' | t }}">
+          {%- render 'dih-icon', name: 'chevron-left' -%}
+        </button>
+        <div class="dih-carousel__dots" ref="dots" data-label="{{ 'dih.ugc.go_to' | t: number: '[n]' | escape }}"></div>
+        <button type="button" class="dih-iconbtn dih-iconbtn--filled" ref="next" on:click="/next" aria-label="{{ 'dih.ugc.next' | t }}">
+          {%- render 'dih-icon', name: 'chevron-right' -%}
+        </button>
+      </div>
+    </dih-carousel>
+  </div>
+</div>
+
+{% stylesheet %}
+  .dih-ugc__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .dih .dih-ugc__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--dih-ink-900);
+    text-decoration: none;
+  }
+
+  .dih-ugc__rating-label {
+    font: 700 14px/1 var(--dih-font-body);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .dih-ugc__text {
+    font: 400 17px/1.5 var(--dih-font-body);
+    color: var(--dih-ink-700);
+  }
+
+  .dih-ugc__carousel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: calc(100% + var(--dih-gutter) * 2);
+    margin: 22px calc(var(--dih-gutter) * -1) 0;
+  }
+
+  .dih-ugc__track {
+    --dih-carousel-gap: 14px;
+    scroll-padding: 0 var(--dih-gutter);
+    padding: 0 var(--dih-gutter) 12px;
+  }
+
+  .dih-ugc__track:focus-visible {
+    outline: none;
+    box-shadow: inset var(--dih-focus-ring);
+  }
+
+  .dih-ugc__track > * {
+    flex: 0 0 calc((100% - 42px) / 4);
+  }
+
+  @media (max-width: 720px) {
+    .dih-ugc__track > * {
+      flex-basis: 72%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_ugc.name",
+  "tag": "section",
+  "class": "dih-ugc-section",
+  "blocks": [
+    {
+      "type": "_dih-ugc-card"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "rating_label",
+      "label": "t:dih.dih_ugc.settings.rating_label.label",
+      "default": "Excellent"
+    },
+    {
+      "type": "text",
+      "id": "rating_link",
+      "label": "t:dih.dih_ugc.settings.rating_link.label",
+      "default": "#reviews"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:dih.dih_ugc.settings.heading.label",
+      "default": "Happy pups, clean sofas"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:dih.dih_ugc.settings.text.label",
+      "default": "See how dogs across the country settle in on their sofa bed."
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "t:dih.dih_ugc.settings.background.label",
+      "options": [
+        {
+          "value": "cream-100",
+          "label": "t:dih.dih_ugc.settings.background.options.o_cream_100"
+        },
+        {
+          "value": "cream-200",
+          "label": "t:dih.dih_ugc.settings.background.options.o_cream_200"
+        },
+        {
+          "value": "golden-100",
+          "label": "t:dih.dih_ugc.settings.background.options.o_golden_100"
+        },
+        {
+          "value": "cream-50",
+          "label": "t:dih.dih_ugc.settings.background.options.o_cream_50"
+        }
+      ],
+      "default": "golden-100"
+    },
+    {
+      "type": "header",
+      "content": "t:dih.dih_ugc.settings.header_1.content"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:dih.dih_ugc.settings.padding_block_start.label",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:dih.dih_ugc.settings.padding_block_end.label",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_ugc.preset",
+      "blocks": {
+        "u1": {
+          "type": "_dih-ugc-card",
+          "settings": {
+            "name": "Bella · size L",
+            "caption": "ugc · golden retriever on sofa"
+          }
+        },
+        "u2": {
+          "type": "_dih-ugc-card",
+          "settings": {
+            "name": "Milo · size XL",
+            "caption": "ugc · beagle curled up"
+          }
+        },
+        "u3": {
+          "type": "_dih-ugc-card",
+          "settings": {
+            "name": "Rosie · size M",
+            "caption": "ugc · owner and dog on couch"
+          }
+        },
+        "u4": {
+          "type": "_dih-ugc-card",
+          "settings": {
+            "name": "Otis · size XXL",
+            "caption": "ugc · two dogs on 3-seat sofa"
+          }
+        },
+        "u5": {
+          "type": "_dih-ugc-card",
+          "settings": {
+            "name": "Nala · size S",
+            "caption": "ugc · small dog on armchair"
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5"
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,52 @@
+{%- doc -%}
+  Outputs the Dog is Home design tokens as CSS custom properties, backed by the
+  "Dog is Home brand" theme settings, plus the extra Figtree weights the DIH
+  sections use. Rendered once from layout/theme.liquid.
+
+  @example
+  {% render 'dih-styles' %}
+{%- enddoc -%}
+{%- liquid
+  assign body_500 = settings.type_body_font | font_modify: 'weight', '500'
+  assign body_600 = settings.type_body_font | font_modify: 'weight', '600'
+  assign body_700 = settings.type_body_font | font_modify: 'weight', '700'
+  assign body_800 = settings.type_body_font | font_modify: 'weight', '800'
+-%}
+{% style %}
+  {{ body_500 | font_face: font_display: 'swap' }}
+  {{ body_600 | font_face: font_display: 'swap' }}
+  {{ body_700 | font_face: font_display: 'swap' }}
+  {{ body_800 | font_face: font_display: 'swap' }}
+  {{ settings.type_accent_font | font_face: font_display: 'swap' }}
+
+  :root {
+    --dih-cream-50: {{ settings.dih_cream_50 }};
+    --dih-cream-100: {{ settings.dih_cream_100 }};
+    --dih-cream-200: {{ settings.dih_cream_200 }};
+    --dih-cream-300: {{ settings.dih_cream_300 }};
+    --dih-ink-900: {{ settings.dih_ink_900 }};
+    --dih-ink-700: {{ settings.dih_ink_700 }};
+    --dih-ink-500: {{ settings.dih_ink_500 }};
+    --dih-ink-300: {{ settings.dih_ink_300 }};
+    --dih-golden-100: {{ settings.dih_golden_100 }};
+    --dih-golden-200: {{ settings.dih_golden_200 }};
+    --dih-golden-300: {{ settings.dih_golden_300 }};
+    --dih-golden-400: {{ settings.dih_golden_400 }};
+    --dih-golden-500: {{ settings.dih_golden_500 }};
+    --dih-golden-600: {{ settings.dih_golden_600 }};
+    --dih-golden-700: {{ settings.dih_golden_700 }};
+    --dih-success: {{ settings.dih_success }};
+    --dih-success-bg: {{ settings.dih_success_bg }};
+    --dih-danger: {{ settings.dih_danger }};
+    --dih-border-subtle: {{ settings.dih_border_subtle }};
+    --dih-border-default: {{ settings.dih_border_default }};
+    --dih-rating: {{ settings.dih_rating }};
+    --dih-ink-900-rgb: {{ settings.dih_ink_900.red }} {{ settings.dih_ink_900.green }} {{ settings.dih_ink_900.blue }};
+    --dih-golden-500-rgb: {{ settings.dih_golden_500.red }} {{ settings.dih_golden_500.green }} {{ settings.dih_golden_500.blue }};
+
+    --dih-font-display: var(--font-heading--family);
+    --dih-font-body: var(--font-body--family);
+    --dih-font-accent: var(--font-accent--family);
+  }
+{% endstyle %}
+{{ 'dih-base.css' | asset_url | stylesheet_tag }}

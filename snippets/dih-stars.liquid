@@ -1,0 +1,23 @@
+{%- doc -%}
+  Renders the square rating stars used across the Dog is Home sections.
+  Decorative: pair it with visible or visually hidden rating text.
+
+  @param {number} [rating] - Whole stars to fill, 0 to 5. Defaults to 5.
+  @param {number} [size] - Square size in px. Defaults to 18.
+
+  @example
+  {% render 'dih-stars', rating: 5, size: 16 %}
+{%- enddoc -%}
+{%- liquid
+  assign rating = rating | default: 5 | at_most: 5
+  assign size = size | default: 18
+  assign partial = false
+  if rating < 5
+    assign partial = true
+  endif
+-%}
+<span class="dih-stars{% if partial %} dih-stars--partial{% endif %}" style="--dih-star-size: {{ size }}px;" aria-hidden="true">
+  {%- for i in (1..5) -%}
+    <span class="dih-stars__star{% if i > rating %} dih-stars__star--empty{% endif %}">★</span>
+  {%- endfor -%}
+</span>

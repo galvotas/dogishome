@@ -1,0 +1,44 @@
+{%- doc -%}
+  Color details for the bundle picker: maps a product option value to a
+  display name, swatch photo and dot color. Read by the parent picker;
+  renders nothing itself. Without it, the picker uses the option value,
+  its swatch and the variant image.
+{%- enddoc -%}
+
+{% schema %}
+{
+  "name": "t:dih.dih_color.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "option_value",
+      "label": "t:dih.dih_color.settings.option_value.label",
+      "info": "t:dih.dih_color.settings.option_value.info"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:dih.dih_color.settings.name.label",
+      "default": "Charcoal grey",
+      "info": "t:dih.dih_color.settings.name.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:dih.dih_color.settings.image.label"
+    },
+    {
+      "type": "color",
+      "id": "hex",
+      "label": "t:dih.dih_color.settings.hex.label",
+      "default": "#77736E"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_color.preset"
+    }
+  ]
+}
+{% endschema %}

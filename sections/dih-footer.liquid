@@ -1,0 +1,288 @@
+{% comment %}
+  Section contract.
+  Dog is Home footer: logo, newsletter signup, a link column from a menu,
+  and a bottom bar with the copyright/FDA line and legal links.
+  @example
+  <!-- In sections/footer-group.json -->
+{% endcomment %}
+<div class="dih dih-footer">
+  <div class="dih-container dih-footer__top">
+    <div class="dih-footer__brand">
+      <a class="dih-footer__logo" href="{{ routes.root_url }}">
+        {%- if section.settings.logo_mark != blank -%}
+          {{ section.settings.logo_mark | image_url: height: 120 | image_tag: height: 60, class: 'dih-footer__mark', alt: '' }}
+        {%- endif -%}
+        {%- if section.settings.logo_wordmark != blank -%}
+          {{ section.settings.logo_wordmark | image_url: height: 60 | image_tag: height: 30, class: 'dih-footer__wordmark', alt: shop.name }}
+        {%- else -%}
+          <span class="dih-footer__name">{{ shop.name | escape }}</span>
+        {%- endif -%}
+      </a>
+      {%- if section.settings.newsletter_text != blank -%}
+        <p class="dih-footer__text">{{ section.settings.newsletter_text | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.show_newsletter -%}
+        {%- form 'customer', id: 'DihNewsletter', class: 'dih-footer__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="dih-footer__note" role="status">{{ 'dih.footer.subscribed' | t }}</p>
+          {%- else -%}
+            <label class="dih-visually-hidden" for="DihNewsletterEmail">{{ 'dih.footer.email' | t }}</label>
+            <input
+              class="dih-input"
+              id="DihNewsletterEmail"
+              type="email"
+              name="contact[email]"
+              autocomplete="email"
+              required
+              placeholder="{{ 'dih.footer.email' | t }}"
+              {% if form.errors %}
+                aria-invalid="true" aria-describedby="DihNewsletterError"
+              {% endif %}
+            >
+            <button type="submit" class="dih-btn dih-btn--secondary dih-btn--md">{{ section.settings.button_label | escape }}</button>
+            {%- if form.errors -%}
+              <p class="dih-footer__note" id="DihNewsletterError" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+    {%- assign help_menu = linklists[section.settings.menu] -%}
+    {%- if help_menu.links.size > 0 -%}
+      <nav class="dih-footer__col" aria-label="{{ section.settings.menu_heading | default: help_menu.title | escape }}">
+        <p class="dih-footer__heading">{{ section.settings.menu_heading | default: help_menu.title | escape }}</p>
+        {%- for link in help_menu.links -%}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
+  <div class="dih-container dih-footer__bottom">
+    {%- assign current_year = 'now' | date: '%Y' -%}
+    <p>{{ section.settings.copyright | escape | replace: '[year]', current_year }}</p>
+    {%- assign legal_menu = linklists[section.settings.legal_menu] -%}
+    <nav class="dih-footer__legal" aria-label="{{ 'dih.footer.legal' | t }}">
+      {%- if legal_menu.links.size > 0 -%}
+        {%- for link in legal_menu.links -%}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for policy in shop.policies -%}
+          <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+        {%- endfor -%}
+      {%- endif -%}
+    </nav>
+  </div>
+</div>
+
+{% stylesheet %}
+  .dih-footer {
+    background: var(--dih-ink-900);
+    color: var(--dih-cream-50);
+  }
+
+  .dih-footer__top {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 40px;
+    padding-block: 64px 40px;
+  }
+
+  .dih-footer__brand {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .dih .dih-footer__logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--dih-cream-50);
+    text-decoration: none;
+  }
+
+  .dih-footer__mark {
+    display: block;
+    width: auto;
+    height: 60px;
+  }
+
+  .dih-footer__wordmark {
+    display: block;
+    width: auto;
+    height: 30px;
+    filter: invert(1) brightness(1.6);
+  }
+
+  .dih-footer__name {
+    font: 500 32px/1 var(--dih-font-display);
+    letter-spacing: var(--dih-ls-display);
+  }
+
+  .dih-footer__text {
+    color: var(--dih-cream-200);
+    font: 400 15px/1.5 var(--dih-font-body);
+  }
+
+  .dih-footer__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 420px;
+  }
+
+  .dih-footer__form .dih-input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dih-input {
+    height: 50px;
+    padding: 0 16px;
+    border-radius: var(--dih-radius-md);
+    border: 1.5px solid var(--dih-border-default);
+    background: var(--dih-cream-50);
+    font: 500 16px/1 var(--dih-font-body);
+    color: var(--dih-ink-900);
+    appearance: none;
+    transition:
+      border-color var(--dih-dur-base),
+      box-shadow var(--dih-dur-base);
+  }
+
+  .dih-input::placeholder {
+    color: var(--dih-ink-300);
+  }
+
+  .dih-input:focus {
+    outline: none;
+    border-color: var(--dih-golden-500);
+    box-shadow: var(--dih-focus-ring);
+  }
+
+  .dih-footer__form .dih-btn {
+    height: 50px;
+  }
+
+  .dih-footer__note {
+    flex-basis: 100%;
+    font: 500 14px/1.4 var(--dih-font-body);
+    color: var(--dih-cream-200);
+  }
+
+  .dih-footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dih-footer__heading {
+    font: 700 13px/1 var(--dih-font-body);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dih-ink-300);
+  }
+
+  .dih .dih-footer__col a {
+    color: var(--dih-cream-200);
+    font: 500 15px/1.3 var(--dih-font-body);
+  }
+
+  .dih-footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-block: 20px 32px;
+    border-top: 1px solid rgb(255 251 244 / 0.15);
+    font: 400 13px/1.4 var(--dih-font-body);
+    color: var(--dih-ink-300);
+  }
+
+  .dih-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .dih .dih-footer__legal a {
+    color: var(--dih-ink-300);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_footer.name",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "tag": "footer",
+  "class": "dih-footer-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo_mark",
+      "label": "t:dih.dih_footer.settings.logo_mark.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_wordmark",
+      "label": "t:dih.dih_footer.settings.logo_wordmark.label",
+      "info": "t:dih.dih_footer.settings.logo_wordmark.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "t:dih.dih_footer.settings.show_newsletter.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": "t:dih.dih_footer.settings.newsletter_text.label",
+      "default": "Care tips, new arrivals and the occasional good boy photo. No spam."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:dih.dih_footer.settings.button_label.label",
+      "default": "Join"
+    },
+    {
+      "type": "text",
+      "id": "menu_heading",
+      "label": "t:dih.dih_footer.settings.menu_heading.label",
+      "default": "Help"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:dih.dih_footer.settings.menu.label"
+    },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "t:dih.dih_footer.settings.legal_menu.label",
+      "info": "t:dih.dih_footer.settings.legal_menu.info"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "t:dih.dih_footer.settings.copyright.label",
+      "default": "© [year] Dog is Home. These statements have not been evaluated by the FDA.",
+      "info": "t:dih.dih_footer.settings.copyright.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_footer.preset"
+    }
+  ]
+}
+{% endschema %}

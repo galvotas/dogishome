@@ -1,0 +1,43 @@
+{%- doc -%}
+  Size details for the bundle picker: maps a product option value to a short
+  label and dimensions. Read by the parent picker; renders nothing itself.
+{%- enddoc -%}
+
+{% schema %}
+{
+  "name": "t:dih.dih_size.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "option_value",
+      "label": "t:dih.dih_size.settings.option_value.label",
+      "info": "t:dih.dih_size.settings.option_value.info"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:dih.dih_size.settings.label.label",
+      "default": "L",
+      "info": "t:dih.dih_size.settings.label.info"
+    },
+    {
+      "type": "text",
+      "id": "inches",
+      "label": "t:dih.dih_size.settings.inches.label",
+      "default": "35 × 47 in"
+    },
+    {
+      "type": "text",
+      "id": "centimeters",
+      "label": "t:dih.dih_size.settings.centimeters.label",
+      "default": "90 × 120 cm"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_size.preset"
+    }
+  ]
+}
+{% endschema %}

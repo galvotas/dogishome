@@ -1,0 +1,157 @@
+{%- doc -%}
+  One use case row: icon, bold label and a short description.
+{%- enddoc -%}
+<li class="dih-use-case" {{ block.shopify_attributes }}>
+  {%- render 'dih-icon', name: block.settings.icon, class: 'dih-use-case__icon' -%}
+  <span class="dih-use-case__text">
+    {%- if block.settings.label != blank -%}<b>{{ block.settings.label | escape }}</b>{%- endif -%}
+    {%- if block.settings.label != blank and block.settings.text != blank %} · {% endif -%}
+    {{- block.settings.text | escape -}}
+  </span>
+</li>
+
+{% stylesheet %}
+  .dih-use-case {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .dih-use-case__icon {
+    font-size: 20px;
+    margin-top: 1px;
+    color: var(--dih-golden-600);
+  }
+
+  .dih-use-case__text {
+    font: 400 16px/1.45 var(--dih-font-body);
+    color: var(--dih-ink-700);
+  }
+
+  .dih-use-case__text b {
+    font-weight: 700;
+    color: var(--dih-ink-900);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_use_case.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:dih.dih_use_case.settings.icon.label",
+      "options": [
+        {
+          "value": "sofa",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_sofa"
+        },
+        {
+          "value": "car",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_car"
+        },
+        {
+          "value": "bed-double",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_bed_double"
+        },
+        {
+          "value": "armchair",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_armchair"
+        },
+        {
+          "value": "house",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_house"
+        },
+        {
+          "value": "square",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_square"
+        },
+        {
+          "value": "truck",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_truck"
+        },
+        {
+          "value": "rotate-ccw",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_rotate_ccw"
+        },
+        {
+          "value": "shield-check",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_shield_check"
+        },
+        {
+          "value": "package-check",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_package_check"
+        },
+        {
+          "value": "heart-handshake",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_heart_handshake"
+        },
+        {
+          "value": "heart",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_heart"
+        },
+        {
+          "value": "droplets",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_droplets"
+        },
+        {
+          "value": "sparkles",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_sparkles"
+        },
+        {
+          "value": "paw-print",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_paw_print"
+        },
+        {
+          "value": "bone",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_bone"
+        },
+        {
+          "value": "leaf",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_leaf"
+        },
+        {
+          "value": "moon",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_moon"
+        },
+        {
+          "value": "repeat",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_repeat"
+        },
+        {
+          "value": "badge-check",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_badge_check"
+        },
+        {
+          "value": "circle-check",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_circle_check"
+        },
+        {
+          "value": "star",
+          "label": "t:dih.dih_use_case.settings.icon.options.o_star"
+        }
+      ],
+      "default": "sofa"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:dih.dih_use_case.settings.label.label",
+      "default": "On the sofa"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:dih.dih_use_case.settings.text.label",
+      "default": "Keeps cushions clean and free of fur"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_use_case.preset"
+    }
+  ]
+}
+{% endschema %}

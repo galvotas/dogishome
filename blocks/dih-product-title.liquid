@@ -1,0 +1,40 @@
+{%- doc -%}
+  Product title (h1) for the Dog is Home product page. Reads the product title.
+
+  @example
+  {% content_for 'block', type: 'dih-product-title', id: 'title' %}
+{%- enddoc -%}
+{%- assign product = closest.product -%}
+<h1 class="dih-product-title" {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>
+
+{% stylesheet %}
+  .dih-product-title {
+    margin: 0;
+    font-family: var(--dih-font-display);
+    font-size: 44px;
+    font-weight: 500;
+    font-style: normal;
+    line-height: 1.05;
+    letter-spacing: var(--dih-ls-display);
+    text-transform: none;
+    text-wrap: balance;
+    color: var(--dih-ink-900);
+  }
+
+  .dih-product-title + .dih-use-cases {
+    margin-top: -6px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_product_title.name",
+  "tag": null,
+  "presets": [
+    {
+      "name": "t:dih.dih_product_title.preset",
+      "category": "t:dih.categories.product"
+    }
+  ]
+}
+{% endschema %}

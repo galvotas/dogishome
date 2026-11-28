@@ -1,0 +1,122 @@
+{%- doc -%}
+  Quote card: italic quote, author avatar, name, role and a success badge.
+{%- enddoc -%}
+<figure class="dih-quote" {{ block.shopify_attributes }}>
+  <blockquote class="dih-quote__text">{{ block.settings.quote | escape }}</blockquote>
+  <figcaption class="dih-quote__author">
+    {%- if block.settings.avatar != blank -%}
+      {{ block.settings.avatar | image_url: width: 72, height: 72, crop: 'center' | image_tag: class: 'dih-quote__avatar', alt: '', loading: 'lazy' }}
+    {%- else -%}
+      <span class="dih-ph dih-quote__avatar" aria-hidden="true"></span>
+    {%- endif -%}
+    <span class="dih-quote__who">
+      <span class="dih-quote__name">{{ block.settings.name | escape }}</span>
+      {%- if block.settings.role != blank -%}
+        <span class="dih-quote__role">{{ block.settings.role | escape }}</span>
+      {%- endif -%}
+    </span>
+    {%- if block.settings.badge != blank -%}
+      <span class="dih-badge dih-badge--success">
+        {%- render 'dih-icon', name: 'badge-check' -%}
+        {{- block.settings.badge | escape -}}
+      </span>
+    {%- endif -%}
+  </figcaption>
+</figure>
+
+{% stylesheet %}
+  .dih-quote {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 6px 0 0;
+    padding: 20px 22px;
+    background: var(--dih-cream-50);
+    border: 1.5px solid var(--dih-border-subtle);
+    border-radius: var(--dih-radius-lg);
+  }
+
+  .dih-quote__text {
+    margin: 0;
+    font-family: var(--dih-font-accent);
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--dih-ink-900);
+  }
+
+  .dih-quote__author {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .dih-quote__avatar {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .dih-quote__who {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .dih-quote__name {
+    font: 700 14px/1.2 var(--dih-font-body);
+  }
+
+  .dih-quote__role {
+    font: 400 13px/1.2 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_quote.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "t:dih.dih_quote.settings.quote.label",
+      "default": "“The raised edges give dogs a place to rest their head, and that alone helps most of them settle faster.”"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar",
+      "label": "t:dih.dih_quote.settings.avatar.label"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:dih.dih_quote.settings.name.label",
+      "default": "Diana Basalayeva, co-founder"
+    },
+    {
+      "type": "text",
+      "id": "role",
+      "label": "t:dih.dih_quote.settings.role.label",
+      "default": "Certified dog groomer"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "t:dih.dih_quote.settings.badge.label",
+      "default": "Certified groomer"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_quote.preset"
+    }
+  ]
+}
+{% endschema %}
