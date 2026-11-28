@@ -6,280 +6,441 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
-      "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
-          "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "text_color": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
-          "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0,0,0,0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
-      ],
-      "name": "t:names.hero",
+    "hero": {
+      "type": "dih-hero",
       "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
-        "media_type_1_mobile": "image",
-        "media_type_2_mobile": "image",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
+        "eyebrow": "Dog is Home",
+        "heading": "A spot of their own, wherever they settle",
+        "text": "Non-slip, waterproof sofa beds that keep your home clean and give your dog a calm place to rest.",
+        "button_label": "Shop the sofa bed",
+        "button_link": "shopify://products/2026-new-product-super-waterproof-cat-dog-pet-mat-suitable-all-seasons-comfortable-sofa-dog-mat-car-mat-mattress-dog-nest-pad",
+        "rating_text": "4.8 from 1,013 reviews",
+        "focal_point": "50% 55%",
+        "background": "cream-100",
+        "padding-block-start": 48,
         "padding-block-end": 72
       }
     },
-    "product_list_fa6P9H": {
-      "type": "product-list",
+    "bestseller": {
+      "type": "dih-bestseller",
       "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
+        "benefit_1": {
+          "type": "_dih-benefit",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "link",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
+            "icon": "anchor",
+            "text": "Stays in place when they jump up"
+          }
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
+        "benefit_2": {
+          "type": "_dih-benefit",
           "settings": {
-            "product_card_gap": 4,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
+            "icon": "droplets",
+            "text": "Waterproof core protects the sofa"
+          }
+        },
+        "benefit_3": {
+          "type": "_dih-benefit",
+          "settings": {
+            "icon": "washing-machine",
+            "text": "Machine washable"
+          }
         }
       },
-      "name": "t:names.product_list",
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3"
+      ],
       "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 8,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "eyebrow": "Our bestseller",
+        "heading": "The bed dogs and sofas agree on",
+        "product": "2026-new-product-super-waterproof-cat-dog-pet-mat-suitable-all-seasons-comfortable-sofa-dog-mat-car-mat-mattress-dog-nest-pad",
+        "fallback_title": "Non-Slip, Waterproof, Calming Dog Sofa Bed",
+        "badge": "Bestseller",
+        "rating_text": "4.8 · 1,013 reviews",
+        "show_colors": true,
+        "color_option_name": "Color",
+        "bundle_discount": 20,
+        "price_prefix": "From",
+        "price_suffix": "/bed in a 3-bed bundle",
+        "button_label": "Shop now",
+        "background": "cream-200",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      }
+    },
+    "ugc": {
+      "type": "dih-ugc",
+      "blocks": {
+        "photo_1": {
+          "type": "_dih-ugc-card",
+          "settings": {
+            "name": "Bella · size L",
+            "caption": "ugc · golden retriever on sofa"
+          }
+        },
+        "photo_2": {
+          "type": "_dih-ugc-card",
+          "settings": {
+            "name": "Milo · size XL",
+            "caption": "ugc · beagle curled up"
+          }
+        },
+        "photo_3": {
+          "type": "_dih-ugc-card",
+          "settings": {
+            "name": "Rosie · size M",
+            "caption": "ugc · owner and dog on couch"
+          }
+        },
+        "photo_4": {
+          "type": "_dih-ugc-card",
+          "settings": {
+            "name": "Otis · size XXL",
+            "caption": "ugc · two dogs on 3-seat sofa"
+          }
+        },
+        "photo_5": {
+          "type": "_dih-ugc-card",
+          "settings": {
+            "name": "Nala · size S",
+            "caption": "ugc · small dog on armchair"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5"
+      ],
+      "settings": {
+        "rating_label": "Excellent",
+        "rating_link": "#reviews",
+        "heading": "Happy pups, clean sofas",
+        "text": "Real dogs, real homes. See where they settle in.",
+        "background": "golden-100",
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "mission": {
+      "type": "dih-media-text",
+      "blocks": {
+        "lead": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "lead",
+            "text": "<p>Every dog deserves a warm, clean place to call their own.</p>"
+          }
+        },
+        "body_1": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "body",
+            "text": "<p>We started Dog is Home after years of sharing our sofa with our own dogs. We wanted a bed that gives them a spot of their own and keeps the house clean, without looking like an old blanket thrown over the couch.</p>"
+          }
+        },
+        "body_2": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "body",
+            "text": "<p>Every order also helps dogs still waiting for a home. We give 3% of all profit to dog shelters across the USA, Canada and Australia.</p>"
+          }
+        },
+        "callout": {
+          "type": "_dih-callout",
+          "settings": {
+            "icon": "heart-handshake",
+            "text": "3% of all profit goes to dog shelters in the USA, Canada and Australia."
+          }
+        }
+      },
+      "block_order": [
+        "lead",
+        "body_1",
+        "body_2",
+        "callout"
+      ],
+      "settings": {
+        "eyebrow": "Our mission",
+        "heading": "Why we started Dog is Home",
+        "image_ratio": "4 / 5",
+        "focal_point": "50% 70%",
+        "image_position": "right",
+        "mobile_image": "below",
+        "background": "cream-100",
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      }
+    },
+    "groomer": {
+      "type": "dih-media-text",
+      "blocks": {
+        "lead": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "lead",
+            "text": "<p>Designed and tested by a certified dog groomer.</p>"
+          }
+        },
+        "body_1": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "body",
+            "text": "<p>As a certified groomer, Diana handles dozens of dogs every week and knows what helps them relax: soft fabric, a raised edge to lean on and a surface that stays clean and fresh.</p>"
+          }
+        },
+        "body_2": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "body",
+            "text": "<p>She tested every fabric, bolster and backing with our own dogs and her grooming clients before we made the first bed.</p>"
+          }
+        },
+        "quote": {
+          "type": "_dih-quote",
+          "settings": {
+            "quote": "“The raised edges give dogs a place to rest their head, and that alone helps most of them settle faster.”",
+            "name": "Diana Basalayeva, co-founder",
+            "role": "Certified dog groomer",
+            "badge": "Certified groomer"
+          }
+        }
+      },
+      "block_order": [
+        "lead",
+        "body_1",
+        "body_2",
+        "quote"
+      ],
+      "settings": {
+        "eyebrow": "Groomer approved",
+        "heading": "Made for the dogs who run the house",
+        "image_ratio": "4 / 3",
+        "focal_point": "",
+        "image_position": "right",
+        "mobile_image": "under_heading",
+        "background": "cream-200",
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      }
+    },
+    "reviews": {
+      "type": "dih-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "Finally a cover that stays put",
+            "text": "We tried three different sofa covers and this is the first one that doesn't slide off when our lab jumps up. The bolsters are his new headrest.",
+            "name": "Sarah K.",
+            "date": "2 days ago",
+            "verified": true
+          }
+        },
+        "review_2": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "Passed the muddy paws test",
+            "text": "Our beagle came straight in from the rain and curled up on it. I threw it in the wash afterwards and the couch underneath was completely dry.",
+            "name": "Marcus T.",
+            "date": "4 days ago",
+            "verified": true
+          }
+        },
+        "review_3": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "Looks like part of the sofa",
+            "text": "I was worried it would look like a dog blanket thrown on the couch. The charcoal matches our sofa and guests don't even notice it.",
+            "name": "Jen R.",
+            "date": "1 week ago",
+            "verified": true
+          }
+        },
+        "review_4": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 4,
+            "title": "Great quality, check your size",
+            "text": "Soft, thick and well stitched. I ordered the XL for a 3-seater and should have gone bigger, so I added a second one and now both cushions are covered.",
+            "name": "Daniel P.",
+            "date": "1 week ago",
+            "verified": true
+          }
+        },
+        "review_5": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "My senior dog loves the edges",
+            "text": "Our 12-year-old shepherd mix leans on the raised sides when he sleeps. He settles much faster than he did on the bare cushion.",
+            "name": "Priya S.",
+            "date": "2 weeks ago",
+            "verified": true
+          }
+        },
+        "review_6": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "Bought three, no regrets",
+            "text": "One for the sofa, one for the armchair and one for the car. The three-bed price made it an easy decision.",
+            "name": "Tom & Alice",
+            "date": "2 weeks ago",
+            "verified": true
+          }
+        },
+        "review_7": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "Washes like new",
+            "text": "Five washes in and the quilting still looks fresh. No pilling, and the non-slip backing still grips the cushions.",
+            "name": "Laura M.",
+            "date": "3 weeks ago",
+            "verified": true
+          }
+        },
+        "review_8": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "Fur comes right off",
+            "text": "Two huskies and a lot of shedding. A quick shake outside or a lint roller and it's clean. Much easier than vacuuming the sofa every day.",
+            "name": "Chris B.",
+            "date": "3 weeks ago",
+            "verified": true
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "review_6",
+        "review_7",
+        "review_8"
+      ],
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "What dog parents say",
+        "summary_label": "Excellent",
+        "rating": 5,
+        "count_prefix": "Based on",
+        "count_text": "1,013 reviews",
+        "count_link": "",
+        "footnote": "Rated 4.8 / 5 based on 1,013 reviews. Showing our 5 star reviews.",
+        "anchor": "reviews",
+        "background": "cream-100",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      }
+    },
+    "faq": {
+      "type": "dih-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Will it fit my sofa?",
+            "content": "<p>Measure the width and depth of your seat and compare it to our size guide. If you're between sizes, go one size up.</p>",
+            "open": true
+          }
+        },
+        "faq_2": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Is it fully waterproof?",
+            "content": "<p>Yes. A waterproof inner layer sits between the soft top and the non-slip base, so spills and accidents don't reach your sofa.</p>",
+            "open": false
+          }
+        },
+        "faq_3": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Can I choose different sizes and colors in a bundle?",
+            "content": "<p>Yes. When you pick 2 or 3 beds, you can choose a size and color for each one.</p>",
+            "open": false
+          }
+        },
+        "faq_4": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "How do I wash it?",
+            "content": "<p>Machine wash cold on a gentle cycle and tumble dry low. Avoid bleach and fabric softener to protect the waterproof layer.</p>",
+            "open": false
+          }
+        },
+        "faq_5": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Will it slide around?",
+            "content": "<p>The non-slip backing grips the sofa cushions, so the bed stays in place when your dog jumps on and off.</p>",
+            "open": false
+          }
+        },
+        "faq_6": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "How much is shipping?",
+            "content": "<p>Shipping is free on every order.</p>",
+            "open": false
+          }
+        },
+        "faq_7": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "When will I receive it?",
+            "content": "<p>Orders ship within 1–2 business days and usually arrive within 5–9 days.</p>",
+            "open": false
+          }
+        },
+        "faq_8": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Do you offer a guarantee?",
+            "content": "<p>Every bed comes with a 90-day money-back guarantee and a 1-year warranty.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8"
+      ],
+      "settings": {
+        "eyebrow": "Got questions? We've got answers",
+        "heading": "Frequently asked questions",
+        "background": "cream-200",
+        "padding-block-start": 96,
+        "padding-block-end": 96
       }
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "hero",
+    "bestseller",
+    "ugc",
+    "mission",
+    "groomer",
+    "reviews",
+    "faq"
   ]
 }

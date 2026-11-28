@@ -1243,6 +1243,158 @@
     "disclosures": "Disclosures"
   },
   "dih": {
+    "dih_bestseller": {
+      "name": "Bestseller (DIH)",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "product": {
+          "label": "Product"
+        },
+        "fallback_title": {
+          "label": "Title without a product"
+        },
+        "image": {
+          "label": "Image",
+          "info": "Defaults to the product's featured image."
+        },
+        "badge": {
+          "label": "Image badge"
+        },
+        "rating_text": {
+          "label": "Rating text"
+        },
+        "show_colors": {
+          "label": "Show color thumbnails"
+        },
+        "color_option_name": {
+          "label": "Color option name"
+        },
+        "bundle_discount": {
+          "label": "Bundle discount for the From price",
+          "info": "The From price is the lowest variant price minus this discount, rounded."
+        },
+        "price_prefix": {
+          "label": "Price prefix"
+        },
+        "price_suffix": {
+          "label": "Price suffix"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "background": {
+          "label": "Background",
+          "options": {
+            "o_cream_100": "Cream",
+            "o_cream_200": "Sand",
+            "o_golden_100": "Golden",
+            "o_cream_50": "White"
+          }
+        },
+        "header_1": {
+          "content": "Padding"
+        },
+        "padding_block_start": {
+          "label": "Top"
+        },
+        "padding_block_end": {
+          "label": "Bottom"
+        }
+      },
+      "preset": "Bestseller (DIH)"
+    },
+    "dih_hero": {
+      "name": "Hero (DIH)",
+      "settings": {
+        "eyebrow": {
+          "label": "Eyebrow"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "rating_text": {
+          "label": "Rating text"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "focal_point": {
+          "label": "Image focal point",
+          "info": "Optional, e.g. 50% 55%. Leave empty to use the focal point set on the image."
+        },
+        "background": {
+          "label": "Background",
+          "options": {
+            "o_cream_100": "Cream",
+            "o_cream_200": "Sand",
+            "o_golden_100": "Golden",
+            "o_cream_50": "White"
+          }
+        },
+        "header_1": {
+          "content": "Padding"
+        },
+        "padding_block_start": {
+          "label": "Top"
+        },
+        "padding_block_end": {
+          "label": "Bottom"
+        }
+      },
+      "preset": "Hero (DIH)"
+    },
+    "dih_benefit": {
+      "name": "Benefit",
+      "settings": {
+        "icon": {
+          "label": "Icon",
+          "options": {
+            "o_sofa": "Sofa",
+            "o_car": "Car",
+            "o_bed_double": "Bed",
+            "o_armchair": "Armchair",
+            "o_house": "House",
+            "o_square": "Square",
+            "o_truck": "Truck",
+            "o_rotate_ccw": "Returns",
+            "o_shield_check": "Shield",
+            "o_package_check": "Package",
+            "o_heart_handshake": "Heart handshake",
+            "o_heart": "Heart",
+            "o_droplets": "Droplets",
+            "o_sparkles": "Sparkles",
+            "o_paw_print": "Paw",
+            "o_bone": "Bone",
+            "o_leaf": "Leaf",
+            "o_moon": "Moon",
+            "o_repeat": "Repeat",
+            "o_badge_check": "Badge check",
+            "o_circle_check": "Check",
+            "o_star": "Star",
+            "o_anchor": "Anchor",
+            "o_washing_machine": "Washing machine"
+          }
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "preset": "Benefit"
+    },
     "dih_announcement": {
       "name": "Announcement (DIH)",
       "settings": {
