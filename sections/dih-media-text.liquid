@@ -21,20 +21,13 @@
       {% content_for 'blocks' %}
     </div>
     <div class="dih-mt__media">
-      {%- if section.settings.image != blank -%}
-        {{
-          section.settings.image
-          | image_url: width: 1400
-          | image_tag:
-            widths: '400, 600, 800, 1000, 1200, 1400',
-            sizes: '(min-width: 1240px) 572px, (min-width: 960px) calc(50vw - 48px), calc(100vw - 48px)',
-            loading: 'lazy',
-            alt: section.settings.image.alt,
-            class: 'dih-mt__img'
-        }}
-      {%- else -%}
-        <div class="dih-ph dih-mt__img"><span class="dih-ph__label">{{ 'dih.general.image_placeholder' | t }}</span></div>
-      {%- endif -%}
+      {%- render 'dih-image',
+        image: section.settings.image,
+        asset: section.settings.image_asset,
+        alt: section.settings.image_alt,
+        class: 'dih-mt__img',
+        sizes: '(min-width: 1240px) 572px, (min-width: 960px) calc(50vw - 48px), calc(100vw - 48px)'
+      -%}
     </div>
   </div>
 </div>
@@ -139,6 +132,17 @@
       "type": "image_picker",
       "id": "image",
       "label": "t:dih.dih_media_text.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "t:dih.dih_media_text.settings.image_asset.label",
+      "info": "t:dih.dih_media_text.settings.image_asset.info"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:dih.dih_media_text.settings.image_alt.label"
     },
     {
       "type": "select",

@@ -2067,6 +2067,13 @@
         },
         "padding_block_end": {
           "label": "Bottom"
+        },
+        "image_asset": {
+          "label": "Theme image file",
+          "info": "Used when no image is picked. A file name in the theme's assets folder."
+        },
+        "image_alt": {
+          "label": "Theme image alt text"
         }
       },
       "preset": "Image with text (DIH)"

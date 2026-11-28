@@ -187,7 +187,9 @@
         "mobile_image": "below",
         "background": "cream-100",
         "padding-block-start": 96,
-        "padding-block-end": 96
+        "padding-block-end": 96,
+        "image_asset": "dih-founders.jpg",
+        "image_alt": "The founders of Dog is Home with their golden retriever"
       }
     },
     "groomer": {
@@ -247,7 +249,9 @@
         "mobile_image": "under_heading",
         "background": "cream-200",
         "padding-block-start": 96,
-        "padding-block-end": 96
+        "padding-block-end": 96,
+        "image_asset": "dih-groomer.jpg",
+        "image_alt": "Our co-founder, a certified groomer, at work in her salon"
       }
     },
     "reviews": {
