@@ -1,14 +1,27 @@
 {%- doc -%}
-  Payment icons for the payment methods enabled in the store.
+  Payment icons. By default it shows a fixed list of payment methods (the design's
+  nine), so the icons render even before checkout methods are switched on. It can
+  also follow the methods enabled in the store instead.
 
   @example
   {% content_for 'block', type: 'dih-payment-icons', id: 'payments' %}
 {%- enddoc -%}
-<ul class="dih-payments" {{ block.shopify_attributes }}>
-  {%- for type in shop.enabled_payment_types -%}
-    <li>{{ type | payment_type_svg_tag: class: 'dih-payments__icon' }}</li>
-  {%- endfor -%}
-</ul>
+{%- liquid
+  if block.settings.source == 'store'
+    assign types = shop.enabled_payment_types
+  else
+    assign types = block.settings.methods | remove: ' ' | split: ','
+  endif
+-%}
+{%- if types.size > 0 -%}
+  <ul class="dih-payments" {{ block.shopify_attributes }}>
+    {%- for type in types -%}
+      {%- if type != blank -%}
+        <li>{{ type | payment_type_svg_tag: class: 'dih-payments__icon' }}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
 
 {% stylesheet %}
   .dih-payments {
@@ -36,6 +49,32 @@
 {
   "name": "t:dih.dih_payment_icons.name",
   "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "t:dih.dih_payment_icons.settings.source.label",
+      "options": [
+        {
+          "value": "list",
+          "label": "t:dih.dih_payment_icons.settings.source.options.o_list"
+        },
+        {
+          "value": "store",
+          "label": "t:dih.dih_payment_icons.settings.source.options.o_store"
+        }
+      ],
+      "default": "list"
+    },
+    {
+      "type": "text",
+      "id": "methods",
+      "label": "t:dih.dih_payment_icons.settings.methods.label",
+      "info": "t:dih.dih_payment_icons.settings.methods.info",
+      "default": "visa, master, american_express, paypal, apple_pay, google_pay, shopify_pay, klarna, afterpay",
+      "visible_if": "{{ block.settings.source == 'list' }}"
+    }
+  ],
   "presets": [
     {
       "name": "t:dih.dih_payment_icons.preset",

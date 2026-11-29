@@ -2407,7 +2407,20 @@
     },
     "dih_payment_icons": {
       "name": "Payment icons",
-      "preset": "Payment icons"
+      "preset": "Payment icons",
+      "settings": {
+        "source": {
+          "label": "Icons to show",
+          "options": {
+            "o_list": "Fixed list",
+            "o_store": "Methods enabled in the store"
+          }
+        },
+        "methods": {
+          "label": "Payment methods",
+          "info": "Comma-separated Shopify payment type names, in display order. For example: visa, master, american_express, paypal, apple_pay, google_pay, shopify_pay, klarna, afterpay."
+        }
+      }
     },
     "dih_rating_row": {
       "name": "Rating row",
