@@ -211,6 +211,43 @@
     color: var(--dih-ink-900);
   }
 
+  .dih-cart-line__gift-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    margin: 4px 0 0;
+    padding: 4px 9px;
+    border-radius: var(--dih-radius-pill);
+    background: var(--dih-golden-100);
+    font: 600 12px/1.2 var(--dih-font-body);
+    color: var(--dih-golden-700);
+  }
+
+  .dih-cart-line__gift-tag .dih-icon {
+    font-size: 13px;
+  }
+
+  /* Removal: cart-items-component adds .removing and drops the row when the animation ends. */
+  .dih-cart-line.removing {
+    overflow: hidden;
+    animation: dih-cart-line-out 240ms ease forwards;
+  }
+
+  @keyframes dih-cart-line-out {
+    from {
+      height: var(--row-height, auto);
+      opacity: 1;
+    }
+
+    to {
+      height: 0;
+      padding-block: 0;
+      border-block-end-width: 0;
+      opacity: 0;
+    }
+  }
+
   .dih-cart-line__remove {
     padding: 0;
     border: 0;
@@ -242,6 +279,10 @@
   .dih-cart-line__price {
     font: 700 15px/1.2 var(--dih-font-body);
     color: var(--dih-danger);
+  }
+
+  .dih-cart-line__price--free {
+    color: var(--dih-success);
   }
 
   .dih-cart-line__compare {

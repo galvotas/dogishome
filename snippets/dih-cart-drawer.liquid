@@ -6,7 +6,8 @@
   Rendered inside cart-items-component (snippets/cart-drawer.liquid), which owns
   quantity changes, removal and section re-rendering. Every cart line keeps a
   ref="cartItemRows[]" row and a quantity selector so line numbers stay aligned
-  with that component; free gift lines are rendered hidden.
+  with that component. A free gift line shows as "Free gift" with no quantity
+  stepper or Remove; it is removed automatically once no beds are left.
 
   Gift lines are lines with the _dih_gift property or a fully discounted price.
   Bed count is the quantity of all other lines. Prices come from the cart, so the
@@ -21,7 +22,6 @@
   assign off_3 = settings.dih_cart_off_3 | default: 0
 
   assign bed_count = 0
-  assign bed_lines = 0
   assign original_total = 0
   assign sale_savings = 0
   assign bundle_savings = 0
@@ -31,7 +31,7 @@
 
   for item in cart.items
     assign is_gift = false
-    if item.properties._dih_gift != blank
+    if item.properties._dih_gift
       assign is_gift = true
     elsif item.final_line_price == 0 and item.original_line_price > 0
       assign is_gift = true
@@ -43,7 +43,6 @@
     endif
 
     assign bed_count = bed_count | plus: item.quantity
-    assign bed_lines = bed_lines | plus: 1
     if first_bed_price == 0
       assign first_bed_price = item.original_price
     endif
@@ -170,7 +169,7 @@
           {%- liquid
             assign line = item.index | plus: 1
             assign is_gift = false
-            if item.properties._dih_gift != blank
+            if item.properties._dih_gift
               assign is_gift = true
             elsif item.final_line_price == 0 and item.original_line_price > 0
               assign is_gift = true
@@ -181,14 +180,11 @@
             assign can_remove = item.instructions.can_remove | default: true, allow_false: true
           -%}
           <li
-            class="dih-cart-line"
+            class="dih-cart-line{% if is_gift %} dih-cart-line--gift{% endif %}"
             id="CartItem-{{ item.key }}"
             ref="cartItemRows[]"
             data-key="{{ item.key }}"
             data-parent-key="{{ item.parent_relationship.parent.key }}"
-            {% if is_gift %}
-              hidden
-            {% endif %}
           >
             <div class="dih-cart-line__media">
               {%- if item.image -%}
@@ -209,7 +205,14 @@
               {%- if options_line != blank -%}
                 <p class="dih-cart-line__options">{{ options_line }}</p>
               {%- endif -%}
-              <div class="dih-cart-line__controls">
+              {%- if is_gift -%}
+                <p class="dih-cart-line__gift-tag">
+                  {%- render 'dih-icon', name: 'gift' -%}
+                  {{- 'dih.cart.gift_tag' | t -}}
+                </p>
+              {%- endif -%}
+              <div class="dih-cart-line__controls"{% if is_gift %} hidden{% endif %}>
+                {%- comment -%} Gift lines keep a hidden selector so line numbers stay aligned with cart-items-component refs. {%- endcomment -%}
                 {% render 'quantity-selector',
                   product: item.product,
                   variant: item.variant,
@@ -218,7 +221,7 @@
                   class: 'dih-cart-qty',
                   can_update_quantity: can_update_quantity
                 %}
-                {%- if bed_lines > 1 and can_remove -%}
+                {%- if cart.items.size > 1 and can_remove and is_gift == false -%}
                   <button
                     type="button"
                     class="dih-cart-line__remove"
@@ -236,10 +239,15 @@
               </div>
             </div>
             <div class="dih-cart-line__prices">
-              <span class="dih-cart-line__price">
-                <span class="visually-hidden">{{ 'dih.cart.price' | t }}</span>
-                {{- item.final_line_price | money_without_trailing_zeros -}}
-              </span>
+              {%- if is_gift and item.final_line_price == 0 -%}
+                <span class="dih-cart-line__price dih-cart-line__price--free">{{ 'dih.cart.free' | t }}</span>
+                {%- assign line_compare = item.original_line_price -%}
+              {%- else -%}
+                <span class="dih-cart-line__price">
+                  <span class="visually-hidden">{{ 'dih.cart.price' | t }}</span>
+                  {{- item.final_line_price | money_without_trailing_zeros -}}
+                </span>
+              {%- endif -%}
               {%- if line_compare > item.final_line_price -%}
                 <s class="dih-cart-line__compare">
                   <span class="visually-hidden">{{ 'dih.cart.was' | t }}</span>

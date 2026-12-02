@@ -476,7 +476,9 @@
       "trust_shipping": "Free shipping",
       "trust_warranty": "1-year warranty",
       "price": "Price",
-      "was": "Was"
+      "was": "Was",
+      "gift_tag": "Free gift",
+      "free": "FREE"
     },
     "reviews": {
       "label": "Customer reviews",

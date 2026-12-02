@@ -1,6 +1,10 @@
+import { StandardEvents } from '@shopify/events';
+
 /**
- * Cart drawer helpers for snippets/dih-cart-drawer.liquid. Both talk to the
- * surrounding <cart-items-component>, which owns cart changes and re-rendering.
+ * Cart drawer helpers for snippets/dih-cart-drawer.liquid. The custom elements
+ * talk to the surrounding <cart-items-component>, which owns cart changes and
+ * re-rendering. The drawer guards below keep the drawer open while lines are
+ * edited and close it once the cart is empty.
  */
 
 /**
@@ -83,3 +87,49 @@ class DihCartGiftCleanup extends HTMLElement {
 
 if (!customElements.get('dih-cart-add')) customElements.define('dih-cart-add', DihCartAdd);
 if (!customElements.get('dih-cart-gift-cleanup')) customElements.define('dih-cart-gift-cleanup', DihCartGiftCleanup);
+
+/** @returns {(HTMLElement & { close?: () => void, isOpen?: boolean }) | null} */
+const cartDrawer = () => document.querySelector('theme-drawer#cart-drawer');
+
+/**
+ * Keeps the drawer open when a click inside it removes its own target.
+ * cart-items-component removes a line during the click's capture phase, so by
+ * the time the drawer's outside-click check runs the button is detached and the
+ * click reads as "outside". A real backdrop click targets the connected dialog,
+ * so a click on a detached element is stopped before that check. This covers
+ * pointer and keyboard clicks alike.
+ */
+function guardDrawerClicks() {
+  const drawer = cartDrawer();
+  if (!drawer || drawer.dataset.dihClickGuard) return;
+  drawer.dataset.dihClickGuard = 'true';
+
+  drawer.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target;
+      if (target instanceof Node && !target.isConnected) event.stopPropagation();
+    },
+    true
+  );
+}
+
+/** Closes the drawer once a cart change leaves the cart empty. */
+function closeWhenEmpty() {
+  document.addEventListener(StandardEvents.cartLinesUpdate, (event) => {
+    /** @type {Promise<any> | undefined} */
+    const promise = /** @type {any} */ (event).promise;
+    promise
+      ?.then((result) => {
+        const count = result?.cart?.totalQuantity ?? result?.detail?.itemCount;
+        if (count === 0) {
+          const drawer = cartDrawer();
+          if (drawer?.hasAttribute('open')) drawer.close?.();
+        }
+      })
+      .catch(() => {});
+  });
+}
+
+guardDrawerClicks();
+closeWhenEmpty();
