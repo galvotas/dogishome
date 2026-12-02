@@ -159,8 +159,19 @@ class DihBundlePicker extends Component {
     /** @type {Map<number, number>} */
     const grouped = new Map();
     for (const v of /** @type {DihVariant[]} */ (variants)) grouped.set(v.id, (grouped.get(v.id) || 0) + 1);
-    /** @type {{ id: number, quantity: number }[]} */
-    const items = [...grouped].map(([id, quantity]) => ({ id, quantity }));
+    // Size dimensions ride along as a hidden line property for the cart drawer.
+    /** @type {Map<number, string>} */
+    const sizeDetail = new Map();
+    for (const bed of beds) {
+      const variant = this.#variantFor(bed);
+      const inch = this.#cfg.sizes[bed.s]?.inch;
+      if (variant && inch) sizeDetail.set(variant.id, inch);
+    }
+    /** @type {{ id: number, quantity: number, properties?: Record<string, string> }[]} */
+    const items = [...grouped].map(([id, quantity]) => {
+      const inch = sizeDetail.get(id);
+      return inch ? { id, quantity, properties: { _dih_size: inch } } : { id, quantity };
+    });
 
     const sectionIds = [...document.querySelectorAll('cart-items-component')]
       .map((el) => (el instanceof HTMLElement ? el.dataset.sectionId : ''))
@@ -178,13 +189,13 @@ class DihBundlePicker extends Component {
       try {
         const current = await fetch(`${Theme.routes.cart_url}.js`, { signal }).then((r) => r.json());
         const hasGift = current.items?.some((/** @type {{ variant_id: number }} */ item) => item.variant_id === giftId);
-        if (!hasGift) items.push({ id: giftId, quantity: 1 });
+        if (!hasGift) items.push({ id: giftId, quantity: 1, properties: { _dih_gift: 'true' } });
       } catch (error) {
         if (/** @type {Error} */ (error).name === 'AbortError') {
           st.busy = false;
           return;
         }
-        items.push({ id: giftId, quantity: 1 });
+        items.push({ id: giftId, quantity: 1, properties: { _dih_gift: 'true' } });
       }
     }
 

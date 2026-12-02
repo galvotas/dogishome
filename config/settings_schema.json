@@ -221,6 +221,62 @@
     ]
   },
   {
+    "name": "t:dih.cart_settings.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:dih.cart_settings.settings.paragraph_1.content"
+      },
+      {
+        "type": "range",
+        "id": "dih_cart_off_2",
+        "label": "t:dih.cart_settings.settings.dih_cart_off_2.label",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "%",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "dih_cart_off_3",
+        "label": "t:dih.cart_settings.settings.dih_cart_off_3.label",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "%",
+        "default": 20
+      },
+      {
+        "type": "text",
+        "id": "dih_cart_sale_label",
+        "label": "t:dih.cart_settings.settings.dih_cart_sale_label.label",
+        "info": "t:dih.cart_settings.settings.dih_cart_sale_label.info",
+        "default": "Black Friday"
+      },
+      {
+        "type": "text",
+        "id": "dih_cart_gifts_label",
+        "label": "t:dih.cart_settings.settings.dih_cart_gifts_label.label",
+        "default": "Free gifts"
+      },
+      {
+        "type": "number",
+        "id": "dih_cart_gifts_value",
+        "label": "t:dih.cart_settings.settings.dih_cart_gifts_value.label",
+        "info": "t:dih.cart_settings.settings.dih_cart_gifts_value.info",
+        "default": 38
+      },
+      {
+        "type": "text",
+        "id": "dih_cart_payment_icons",
+        "label": "t:dih.cart_settings.settings.dih_cart_payment_icons.label",
+        "info": "t:dih.cart_settings.settings.dih_cart_payment_icons.info",
+        "default": "visa, master, american_express, paypal, apple_pay, google_pay, shopify_pay, klarna, afterpay"
+      }
+    ]
+  },
+  {
     "name": "t:names.typography",
     "settings": [
       {

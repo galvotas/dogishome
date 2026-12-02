@@ -1243,6 +1243,35 @@
     "disclosures": "Disclosures"
   },
   "dih": {
+    "cart_settings": {
+      "name": "Dog is Home cart",
+      "settings": {
+        "paragraph_1": {
+          "content": "Settings for the cart drawer: bundle tiers, the savings pills and the payment icons."
+        },
+        "dih_cart_off_2": {
+          "label": "Bundle discount at 2 beds"
+        },
+        "dih_cart_off_3": {
+          "label": "Bundle discount at 3+ beds"
+        },
+        "dih_cart_sale_label": {
+          "label": "Sale savings label",
+          "info": "Names the compare-at price savings, for example Black Friday."
+        },
+        "dih_cart_gifts_label": {
+          "label": "Free gifts label"
+        },
+        "dih_cart_gifts_value": {
+          "label": "Free gifts value",
+          "info": "Whole amount in the store currency. Set to 0 to hide the pill."
+        },
+        "dih_cart_payment_icons": {
+          "label": "Payment icons",
+          "info": "Comma-separated Shopify payment type names, in display order."
+        }
+      }
+    },
     "dih_benefits": {
       "name": "Benefits (DIH)",
       "settings": {

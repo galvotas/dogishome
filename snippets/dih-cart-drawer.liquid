@@ -1,0 +1,353 @@
+{%- doc -%}
+  Dog is Home cart drawer contents for a cart with items: sticky header with the
+  bed count and bundle tier bar, the bed lines, the "add one more" nudge, and a
+  sticky footer with savings, checkout, trust items and payment icons.
+
+  Rendered inside cart-items-component (snippets/cart-drawer.liquid), which owns
+  quantity changes, removal and section re-rendering. Every cart line keeps a
+  ref="cartItemRows[]" row and a quantity selector so line numbers stay aligned
+  with that component; free gift lines are rendered hidden.
+
+  Gift lines are lines with the _dih_gift property or a fully discounted price.
+  Bed count is the quantity of all other lines. Prices come from the cart, so the
+  bundle discounts shown are the ones Shopify applied. Theme settings in the
+  "Dog is Home cart" group supply the tier percentages and pill labels.
+
+  @example
+  {% render 'dih-cart-drawer' %}
+{%- enddoc -%}
+{%- liquid
+  assign off_2 = settings.dih_cart_off_2 | default: 0
+  assign off_3 = settings.dih_cart_off_3 | default: 0
+
+  assign bed_count = 0
+  assign bed_lines = 0
+  assign original_total = 0
+  assign sale_savings = 0
+  assign bundle_savings = 0
+  assign first_bed_price = 0
+  assign last_bed = null
+  assign gift_line = 0
+
+  for item in cart.items
+    assign is_gift = false
+    if item.properties._dih_gift != blank
+      assign is_gift = true
+    elsif item.final_line_price == 0 and item.original_line_price > 0
+      assign is_gift = true
+    endif
+
+    if is_gift
+      assign gift_line = item.index | plus: 1
+      continue
+    endif
+
+    assign bed_count = bed_count | plus: item.quantity
+    assign bed_lines = bed_lines | plus: 1
+    if first_bed_price == 0
+      assign first_bed_price = item.original_price
+    endif
+    assign last_bed = item
+
+    assign unit_compare = item.variant.compare_at_price | default: 0
+    if unit_compare < item.original_price
+      assign unit_compare = item.original_price
+    endif
+    assign line_compare = unit_compare | times: item.quantity
+    assign original_total = original_total | plus: line_compare
+    assign line_sale = unit_compare | minus: item.original_price | times: item.quantity
+    assign sale_savings = sale_savings | plus: line_sale
+    assign line_bundle = item.original_line_price | minus: item.final_line_price
+    assign bundle_savings = bundle_savings | plus: line_bundle
+  endfor
+
+  assign total_savings = original_total | minus: cart.total_price
+  if total_savings < 0
+    assign total_savings = 0
+  endif
+  assign savings_percent = 0
+  if original_total > 0
+    assign savings_percent = total_savings | times: 100.0 | divided_by: original_total | round
+  endif
+
+  # Nudge: price per bed after one more bed, against the price per bed now.
+  if bed_count == 1
+    assign next_off = off_2
+    assign current_off = 0
+  else
+    assign next_off = off_3
+    assign current_off = off_2
+  endif
+  if last_bed
+    assign nudge_base = last_bed.original_price
+    assign nudge_new = 100 | minus: next_off | times: nudge_base | divided_by: 10000.0 | round | times: 100
+    assign nudge_old = 100 | minus: current_off | times: nudge_base | divided_by: 10000.0 | round | times: 100
+    assign nudge_line = last_bed.index | plus: 1
+    assign nudge_quantity = last_bed.quantity | plus: 1
+  endif
+
+  assign gifts_value = settings.dih_cart_gifts_value | default: 0 | times: 100
+
+  # Money strings for translation arguments (filters cannot run inside t: arguments).
+  assign total_savings_money = total_savings | money_without_trailing_zeros
+  assign sale_savings_money = sale_savings | money_without_trailing_zeros
+  assign bundle_savings_money = bundle_savings | money_without_trailing_zeros
+  assign gifts_value_money = gifts_value | money_without_trailing_zeros
+  if last_bed
+    assign nudge_new_money = nudge_new | money_without_trailing_zeros
+    assign nudge_old_money = nudge_old | money_without_trailing_zeros
+  endif
+  assign payment_types = settings.dih_cart_payment_icons | remove: ' ' | split: ','
+-%}
+
+{%- if bed_count == 0 -%}
+  {%- comment -%} Only a free gift is left: show the empty state and remove the gift. {%- endcomment -%}
+  <div class="dih-cart dih-cart--empty">
+    <div class="dih-cart__head">
+      <div class="dih-cart__title-row">
+        <h2 class="dih-cart__title" id="cart-drawer-heading">{{ 'content.your_cart_is_empty' | t }}</h2>
+        <button
+          type="button"
+          class="dih-cart__close"
+          on:click="#cart-drawer/close"
+          aria-label="{{ 'dih.cart.close' | t }}"
+        >
+          {%- render 'dih-icon', name: 'x' -%}
+        </button>
+      </div>
+    </div>
+    {%- for item in cart.items -%}
+      <div hidden ref="cartItemRows[]" data-key="{{ item.key }}">
+        {% render 'quantity-selector', product: item.product, variant: item.variant, in_cart_quantity: item.quantity, line_index: item.index %}
+      </div>
+    {%- endfor -%}
+    {%- if gift_line > 0 -%}
+      <dih-cart-gift-cleanup data-line="{{ gift_line }}"></dih-cart-gift-cleanup>
+    {%- endif -%}
+  </div>
+{%- else -%}
+  <form
+    action="{{ routes.cart_url }}"
+    class="dih-cart cart-form"
+    id="cart-form"
+    method="post"
+    on:submit="/holdCheckoutForQuantitySave"
+  >
+    <span class="visually-hidden" ref="cartItemCount" aria-hidden="true">{{- cart.item_count -}}</span>
+
+    <div class="dih-cart__head">
+      <div class="dih-cart__title-row">
+        <h2 class="dih-cart__title" id="cart-drawer-heading">{{ 'dih.cart.title' | t: count: bed_count }}</h2>
+        <button
+          type="button"
+          class="dih-cart__close"
+          on:click="#cart-drawer/close"
+          aria-label="{{ 'dih.cart.close' | t }}"
+        >
+          {%- render 'dih-icon', name: 'x' -%}
+        </button>
+      </div>
+      <ol class="dih-cart__tiers" aria-label="{{ 'dih.cart.tiers_label' | t }}">
+        {%- assign tier_1_price = first_bed_price | money_without_trailing_zeros -%}
+        <li class="dih-cart__tier"{% if bed_count >= 1 %} data-reached{% endif %}>
+          {{- 'dih.cart.tier_1' | t: price: tier_1_price -}}
+          {%- if bed_count >= 1 %}<span class="visually-hidden">, {{ 'dih.cart.tier_reached' | t }}</span>{% endif -%}
+        </li>
+        <li class="dih-cart__tier"{% if bed_count >= 2 %} data-reached{% endif %}>
+          {{- 'dih.cart.tier_2' | t: off: off_2 -}}
+          {%- if bed_count >= 2 %}<span class="visually-hidden">, {{ 'dih.cart.tier_reached' | t }}</span>{% endif -%}
+        </li>
+        <li class="dih-cart__tier"{% if bed_count >= 3 %} data-reached{% endif %}>
+          {{- 'dih.cart.tier_3' | t: off: off_3 -}}
+          {%- if bed_count >= 3 %}<span class="visually-hidden">, {{ 'dih.cart.tier_reached' | t }}</span>{% endif -%}
+        </li>
+      </ol>
+    </div>
+
+    <div class="dih-cart__body">
+      <ul class="dih-cart__lines">
+        {%- for item in cart.items -%}
+          {%- liquid
+            assign line = item.index | plus: 1
+            assign is_gift = false
+            if item.properties._dih_gift != blank
+              assign is_gift = true
+            elsif item.final_line_price == 0 and item.original_line_price > 0
+              assign is_gift = true
+            endif
+            assign unit_compare = item.variant.compare_at_price | default: 0
+            assign line_compare = unit_compare | times: item.quantity
+            assign can_update_quantity = item.instructions.can_update_quantity | default: true, allow_false: true
+            assign can_remove = item.instructions.can_remove | default: true, allow_false: true
+          -%}
+          <li
+            class="dih-cart-line"
+            id="CartItem-{{ item.key }}"
+            ref="cartItemRows[]"
+            data-key="{{ item.key }}"
+            data-parent-key="{{ item.parent_relationship.parent.key }}"
+            {% if is_gift %}
+              hidden
+            {% endif %}
+          >
+            <div class="dih-cart-line__media">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 128, height: 128, crop: 'center' | image_tag: width: 64, height: 64, alt: item.image.alt, loading: 'lazy', class: 'dih-cart-line__img' }}
+              {%- endif -%}
+            </div>
+            <div class="dih-cart-line__info">
+              <a class="dih-cart-line__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+              {%- capture options_line -%}
+                {%- unless item.product.has_only_default_variant -%}
+                  {%- for option in item.options_with_values -%}
+                    {%- unless forloop.first %} · {% endunless -%}
+                    {{- option.value | escape -}}
+                  {%- endfor -%}
+                {%- endunless -%}
+                {%- if item.properties._dih_size != blank %} · {{ item.properties._dih_size | escape }}{% endif -%}
+              {%- endcapture -%}
+              {%- if options_line != blank -%}
+                <p class="dih-cart-line__options">{{ options_line }}</p>
+              {%- endif -%}
+              <div class="dih-cart-line__controls">
+                {% render 'quantity-selector',
+                  product: item.product,
+                  variant: item.variant,
+                  in_cart_quantity: item.quantity,
+                  line_index: item.index,
+                  class: 'dih-cart-qty',
+                  can_update_quantity: can_update_quantity
+                %}
+                {%- if bed_lines > 1 and can_remove -%}
+                  <button
+                    type="button"
+                    class="dih-cart-line__remove"
+                    on:click="/onLineItemRemove/{{ line }}"
+                    aria-label="{{ 'dih.cart.remove_label' | t: title: item.title | escape }}"
+                  >
+                    {{- 'dih.cart.remove' | t -}}
+                  </button>
+                {%- endif -%}
+              </div>
+              <div class="cart-items__error hidden" ref="cartItemErrorContainer-{{ line }}">
+                <div class="cart-item__error" role="alert">
+                  <small class="cart-item__error-text" ref="cartItemError-{{ line }}"></small>
+                </div>
+              </div>
+            </div>
+            <div class="dih-cart-line__prices">
+              <span class="dih-cart-line__price">
+                <span class="visually-hidden">{{ 'dih.cart.price' | t }}</span>
+                {{- item.final_line_price | money_without_trailing_zeros -}}
+              </span>
+              {%- if line_compare > item.final_line_price -%}
+                <s class="dih-cart-line__compare">
+                  <span class="visually-hidden">{{ 'dih.cart.was' | t }}</span>
+                  {{- line_compare | money_without_trailing_zeros -}}
+                </s>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {%- if bed_count >= 3 -%}
+        <p class="dih-cart__best">
+          {%- render 'dih-icon', name: 'circle-check' -%}
+          {{- 'dih.cart.best_price' | t: off: off_3 -}}
+        </p>
+      {%- elsif last_bed and next_off > current_off -%}
+        <div class="dih-cart__nudge">
+          <span class="dih-cart__nudge-icon">{%- render 'dih-icon', name: 'tag' -%}</span>
+          <div class="dih-cart__nudge-text">
+            <p class="dih-cart__nudge-title">{{ 'dih.cart.nudge_title' | t: off: next_off }}</p>
+            <p class="dih-cart__nudge-sub">
+              {{- 'dih.cart.nudge_text' | t: new_price: nudge_new_money, old_price: nudge_old_money -}}
+            </p>
+          </div>
+          <dih-cart-add>
+            <button
+              type="button"
+              class="dih-cart__nudge-add"
+              data-line="{{ nudge_line }}"
+              data-quantity="{{ nudge_quantity }}"
+              aria-label="{{ 'dih.cart.nudge_add_label' | t: title: last_bed.title | escape }}"
+            >
+              {%- render 'dih-icon', name: 'plus' -%}
+              {{- 'dih.cart.nudge_add' | t -}}
+            </button>
+          </dih-cart-add>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="dih-cart__foot">
+      {%- if total_savings > 0 -%}
+        <div class="dih-cart__save-row">
+          <span class="dih-cart__save">
+            {{- 'dih.cart.you_save' | t: amount: total_savings_money, percent: savings_percent -}}
+          </span>
+          <s class="dih-cart__original">
+            <span class="visually-hidden">{{ 'dih.cart.original_total' | t }}</span>
+            {{- original_total | money_without_trailing_zeros -}}
+          </s>
+        </div>
+      {%- endif -%}
+      {%- if sale_savings > 0 or bundle_savings > 0 or gifts_value > 0 -%}
+        <ul class="dih-cart__pills">
+          {%- if sale_savings > 0 and settings.dih_cart_sale_label != blank -%}
+            <li class="dih-cart__pill">
+              {{- 'dih.cart.sale_pill' | t: label: settings.dih_cart_sale_label, amount: sale_savings_money -}}
+            </li>
+          {%- endif -%}
+          {%- if bundle_savings > 0 and bed_count >= 2 -%}
+            <li class="dih-cart__pill">
+              {%- if bed_count >= 3 -%}
+                {{- 'dih.cart.bundle_3_pill' | t: amount: bundle_savings_money -}}
+              {%- else -%}
+                {{- 'dih.cart.bundle_2_pill' | t: amount: bundle_savings_money -}}
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+          {%- if gifts_value > 0 -%}
+            <li class="dih-cart__pill dih-cart__pill--gift">
+              {%- render 'dih-icon', name: 'gift' -%}
+              {{- 'dih.cart.gifts_pill' | t: label: settings.dih_cart_gifts_label, amount: gifts_value_money -}}
+            </li>
+          {%- endif -%}
+        </ul>
+      {%- endif -%}
+
+      <button
+        type="submit"
+        name="checkout"
+        class="dih-cart__checkout"
+        {% if cart.checkout_disabled? %}
+          disabled
+        {% endif %}
+      >
+        <span class="dih-cart__checkout-label">
+          {%- render 'dih-icon', name: 'lock' -%}
+          {{- 'dih.cart.checkout' | t -}}
+        </span>
+        <span class="dih-cart__checkout-total">{{ cart.total_price | money_without_trailing_zeros }}</span>
+      </button>
+
+      <ul class="dih-cart__trust">
+        <li>{%- render 'dih-icon', name: 'rotate-ccw' -%}{{ 'dih.cart.trust_returns' | t }}</li>
+        <li>{%- render 'dih-icon', name: 'truck' -%}{{ 'dih.cart.trust_shipping' | t }}</li>
+        <li>{%- render 'dih-icon', name: 'shield-check' -%}{{ 'dih.cart.trust_warranty' | t }}</li>
+      </ul>
+
+      {%- if payment_types.size > 0 -%}
+        <ul class="dih-cart__payments">
+          {%- for type in payment_types -%}
+            {%- if type != blank -%}
+              <li>{{ type | payment_type_svg_tag: class: 'dih-cart__payment-icon' }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </form>
+{%- endif -%}
