@@ -44,24 +44,6 @@
             "desc_3": "Complete couch, bed & car protection"
           },
           "blocks": {
-            "size_s": {
-              "type": "_dih-size",
-              "settings": {
-                "option_value": "75x75cm 1pcs",
-                "label": "S",
-                "inches": "30 × 30 in",
-                "centimeters": "75 × 75 cm"
-              }
-            },
-            "size_long": {
-              "type": "_dih-size",
-              "settings": {
-                "option_value": "75x210cm 1pcs",
-                "label": "Long",
-                "inches": "30 × 83 in",
-                "centimeters": "75 × 210 cm"
-              }
-            },
             "size_m": {
               "type": "_dih-size",
               "settings": {
@@ -139,8 +121,6 @@
             }
           },
           "block_order": [
-            "size_s",
-            "size_long",
             "size_m",
             "size_l",
             "size_xl",
