@@ -446,6 +446,10 @@
       "choose_variant": "Size and color",
       "gift_free": "Free"
     },
+    "welcome": {
+      "total_value": "Total value {{ amount }}",
+      "free": "FREE"
+    },
     "reviews": {
       "label": "Customer reviews",
       "previous": "Previous reviews",

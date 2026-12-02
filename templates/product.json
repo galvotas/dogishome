@@ -371,6 +371,43 @@
             "check_4",
             "check_5"
           ]
+        },
+        "welcome_pack": {
+          "type": "dih-welcome-pack",
+          "settings": {
+            "heading": "Claim your free welcome pack"
+          },
+          "blocks": {
+            "item_1": {
+              "type": "_dih-welcome-item",
+              "settings": {
+                "icon": "spray-can",
+                "name": "Dog Calming Spray",
+                "value": 20
+              }
+            },
+            "item_2": {
+              "type": "_dih-welcome-item",
+              "settings": {
+                "icon": "truck",
+                "name": "Free USA shipping",
+                "value": 8
+              }
+            },
+            "item_3": {
+              "type": "_dih-welcome-item",
+              "settings": {
+                "icon": "book-open",
+                "name": "Calm Dog Guide",
+                "value": 10
+              }
+            }
+          },
+          "block_order": [
+            "item_1",
+            "item_2",
+            "item_3"
+          ]
         }
       },
       "block_order": [
@@ -379,6 +416,7 @@
         "subtitle",
         "intro",
         "bullets",
+        "welcome_pack",
         "bundle_picker",
         "trust",
         "payments",

@@ -2545,6 +2545,41 @@
           "label": "Rating stars"
         }
       }
+    },
+    "dih_welcome_item": {
+      "name": "Welcome pack item",
+      "settings": {
+        "icon": {
+          "label": "Icon",
+          "options": {
+            "o_spray_can": "Spray",
+            "o_truck": "Truck",
+            "o_book_open": "Book",
+            "o_gift": "Gift",
+            "o_bone": "Bone",
+            "o_heart": "Heart",
+            "o_paw_print": "Paw",
+            "o_shield_check": "Shield"
+          }
+        },
+        "name": {
+          "label": "Name"
+        },
+        "value": {
+          "label": "Value",
+          "info": "Whole amount in the store currency. Shown crossed out and added to the pack's total value."
+        }
+      },
+      "preset": "Welcome pack item"
+    },
+    "dih_welcome_pack": {
+      "name": "Welcome pack",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        }
+      },
+      "preset": "Welcome pack"
     }
   }
 }

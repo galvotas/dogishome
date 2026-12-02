@@ -1,0 +1,134 @@
+{%- doc -%}
+  One welcome pack tile: icon circle, gift name, "FREE" and the crossed-out value.
+  Renders data-dih-value so the parent dih-welcome-pack can add up the total.
+{%- enddoc -%}
+{%- assign value = block.settings.value | default: 0 -%}
+<li class="dih-welcome-item" data-dih-value="{{ value }}" {{ block.shopify_attributes }}>
+  <span class="dih-welcome-item__icon">
+    {%- render 'dih-icon', name: block.settings.icon -%}
+  </span>
+  <span class="dih-welcome-item__name" title="{{ block.settings.name | escape }}">{{ block.settings.name | escape }}</span>
+  <span class="dih-welcome-item__price">
+    <span class="dih-welcome-item__free">{{ 'dih.welcome.free' | t }}</span>
+    {%- if value > 0 -%}
+      <s class="dih-welcome-item__value">{{ value | times: 100 | money_without_trailing_zeros }}</s>
+    {%- endif -%}
+  </span>
+</li>
+
+{% stylesheet %}
+  .dih-welcome-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px 10px;
+    border-radius: 12px;
+    background: var(--dih-cream-100);
+    text-align: center;
+  }
+
+  .dih-welcome-item__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--dih-golden-100);
+    font-size: 20px;
+    color: var(--dih-golden-600);
+  }
+
+  .dih-welcome-item__name {
+    max-width: 100%;
+    overflow: hidden;
+    font: 600 12px/1.25 var(--dih-font-body);
+    color: var(--dih-ink-900);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dih-welcome-item__price {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+
+  .dih-welcome-item__free {
+    font: 700 12px/1 var(--dih-font-body);
+    color: var(--dih-success);
+  }
+
+  .dih-welcome-item__value {
+    font: 500 11px/1 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_welcome_item.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:dih.dih_welcome_item.settings.icon.label",
+      "options": [
+        {
+          "value": "spray-can",
+          "label": "t:dih.dih_welcome_item.settings.icon.options.o_spray_can"
+        },
+        {
+          "value": "truck",
+          "label": "t:dih.dih_welcome_item.settings.icon.options.o_truck"
+        },
+        {
+          "value": "book-open",
+          "label": "t:dih.dih_welcome_item.settings.icon.options.o_book_open"
+        },
+        {
+          "value": "gift",
+          "label": "t:dih.dih_welcome_item.settings.icon.options.o_gift"
+        },
+        {
+          "value": "bone",
+          "label": "t:dih.dih_welcome_item.settings.icon.options.o_bone"
+        },
+        {
+          "value": "heart",
+          "label": "t:dih.dih_welcome_item.settings.icon.options.o_heart"
+        },
+        {
+          "value": "paw-print",
+          "label": "t:dih.dih_welcome_item.settings.icon.options.o_paw_print"
+        },
+        {
+          "value": "shield-check",
+          "label": "t:dih.dih_welcome_item.settings.icon.options.o_shield_check"
+        }
+      ],
+      "default": "gift"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:dih.dih_welcome_item.settings.name.label",
+      "default": "Free gift"
+    },
+    {
+      "type": "number",
+      "id": "value",
+      "label": "t:dih.dih_welcome_item.settings.value.label",
+      "info": "t:dih.dih_welcome_item.settings.value.info",
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_welcome_item.preset"
+    }
+  ]
+}
+{% endschema %}

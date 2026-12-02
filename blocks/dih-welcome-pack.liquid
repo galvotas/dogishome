@@ -1,0 +1,146 @@
+{%- doc -%}
+  "Claim your free welcome pack" card for the product buy box: a gift header with
+  the pack's total value and one tile per _dih-welcome-item block. The total is
+  the sum of the items' values, read from the data-dih-value attribute each item
+  renders, because a theme block cannot read its children's settings.
+
+  @example
+  {% content_for 'block', type: 'dih-welcome-pack', id: 'welcome_pack' %}
+{%- enddoc -%}
+{%- capture items_html -%}{%- content_for 'blocks' -%}{%- endcapture -%}
+{%- liquid
+  assign total = 0
+  assign parts = items_html | split: 'data-dih-value="'
+  for part in parts offset: 1
+    assign value = part | split: '"' | first | plus: 0
+    assign total = total | plus: value
+  endfor
+  assign total_money = total | times: 100 | money_without_trailing_zeros
+-%}
+<section
+  class="dih-welcome"
+  aria-label="{{ block.settings.heading | strip_html | escape }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="dih-welcome__header">
+    <span class="dih-welcome__title">
+      {%- render 'dih-icon', name: 'gift', class: 'dih-welcome__title-icon' -%}
+      {{- block.settings.heading | escape -}}
+    </span>
+    {%- if total > 0 -%}
+      <span class="dih-welcome__total">
+        {{- 'dih.welcome.total_value' | t: amount: total_money -}}
+      </span>
+    {%- endif -%}
+  </div>
+  <ul class="dih-welcome__items">
+    {{ items_html }}
+  </ul>
+</section>
+
+{% stylesheet %}
+  .dih-welcome {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-block: -4px;
+    padding: 14px;
+    border: 1.5px solid var(--dih-golden-300);
+    border-radius: 18px;
+    background: var(--dih-cream-50);
+    min-width: 0;
+  }
+
+  .dih-welcome__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .dih-welcome__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 16px/1.25 var(--dih-font-body);
+    color: var(--dih-ink-900);
+  }
+
+  .dih-welcome__title-icon {
+    flex: none;
+    font-size: 18px;
+    color: var(--dih-golden-600);
+  }
+
+  .dih-welcome__total {
+    font: 600 14px/1.25 var(--dih-font-body);
+    color: var(--dih-success);
+  }
+
+  .dih-welcome__items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_welcome_pack.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:dih.dih_welcome_pack.settings.heading.label",
+      "default": "Claim your free welcome pack"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_dih-welcome-item"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_welcome_pack.preset",
+      "category": "t:dih.categories.product",
+      "blocks": {
+        "item_1": {
+          "type": "_dih-welcome-item",
+          "settings": {
+            "icon": "spray-can",
+            "name": "Dog Calming Spray",
+            "value": 20
+          }
+        },
+        "item_2": {
+          "type": "_dih-welcome-item",
+          "settings": {
+            "icon": "truck",
+            "name": "Free USA shipping",
+            "value": 8
+          }
+        },
+        "item_3": {
+          "type": "_dih-welcome-item",
+          "settings": {
+            "icon": "book-open",
+            "name": "Calm Dog Guide",
+            "value": 10
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    }
+  ]
+}
+{% endschema %}
