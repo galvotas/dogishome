@@ -248,6 +248,12 @@
         "default": 20
       },
       {
+        "type": "product",
+        "id": "dih_cart_gift_product",
+        "label": "t:dih.cart_settings.settings.dih_cart_gift_product.label",
+        "info": "t:dih.cart_settings.settings.dih_cart_gift_product.info"
+      },
+      {
         "type": "text",
         "id": "dih_cart_sale_label",
         "label": "t:dih.cart_settings.settings.dih_cart_sale_label.label",

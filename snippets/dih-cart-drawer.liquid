@@ -9,7 +9,8 @@
   with that component. A free gift line shows as "Free gift" with no quantity
   stepper or Remove; it is removed automatically once no beds are left.
 
-  Gift lines are lines with the _dih_gift property or a fully discounted price.
+  Gift lines are lines with the _dih_gift property, lines of the "Free gift
+  product" theme setting, or fully discounted lines. They never count as beds.
   Bed count is the quantity of all other lines. Prices come from the cart, so the
   bundle discounts shown are the ones Shopify applied. Theme settings in the
   "Dog is Home cart" group supply the tier percentages and pill labels.
@@ -19,6 +20,7 @@
 {%- enddoc -%}
 {%- liquid
   assign off_2 = settings.dih_cart_off_2 | default: 0
+  assign gift_product_id = settings.dih_cart_gift_product.id | default: 0
   assign off_3 = settings.dih_cart_off_3 | default: 0
 
   assign bed_count = 0
@@ -32,6 +34,8 @@
   for item in cart.items
     assign is_gift = false
     if item.properties._dih_gift
+      assign is_gift = true
+    elsif gift_product_id != 0 and item.product_id == gift_product_id
       assign is_gift = true
     elsif item.final_line_price == 0 and item.original_line_price > 0
       assign is_gift = true
@@ -171,6 +175,8 @@
             assign is_gift = false
             if item.properties._dih_gift
               assign is_gift = true
+            elsif gift_product_id != 0 and item.product_id == gift_product_id
+              assign is_gift = true
             elsif item.final_line_price == 0 and item.original_line_price > 0
               assign is_gift = true
             endif
@@ -221,7 +227,7 @@
                   class: 'dih-cart-qty',
                   can_update_quantity: can_update_quantity
                 %}
-                {%- if cart.items.size > 1 and can_remove and is_gift == false -%}
+                {%- if can_remove and is_gift == false -%}
                   <button
                     type="button"
                     class="dih-cart-line__remove"

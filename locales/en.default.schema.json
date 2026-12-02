@@ -1255,6 +1255,10 @@
         "dih_cart_off_3": {
           "label": "Bundle discount at 3+ beds"
         },
+        "dih_cart_gift_product": {
+          "label": "Free gift product",
+          "info": "Shown in the cart as a free gift: not counted as a bed, no quantity buttons or Remove, and removed automatically when no beds are left."
+        },
         "dih_cart_sale_label": {
           "label": "Sale savings label",
           "info": "Names the compare-at price savings, for example Black Friday."
