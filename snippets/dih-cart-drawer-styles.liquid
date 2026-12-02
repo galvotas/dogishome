@@ -293,13 +293,19 @@
   /* Nudge */
   .dih-cart__nudge {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 12px;
     margin: 16px 20px 0;
     padding: 12px;
     border: 1.5px solid var(--dih-golden-300);
     border-radius: var(--dih-radius-md);
     background: var(--dih-golden-100);
+  }
+
+  .dih-cart__nudge-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
   .dih-cart__nudge-icon {
@@ -354,6 +360,103 @@
   .dih-cart__nudge-add:focus-visible {
     outline: 2px solid var(--dih-ink-900);
     outline-offset: 2px;
+  }
+
+  .dih-cart__nudge-add[aria-expanded='true'] .dih-icon {
+    transform: rotate(45deg);
+  }
+
+  /* Add-one-more picker */
+  .dih-cart__add-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--dih-golden-300);
+  }
+
+  .dih-cart__add-option {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .dih-cart__add-legend {
+    margin-block-end: 8px;
+    padding: 0;
+    font: 500 13px/1.3 var(--dih-font-body);
+    color: var(--dih-ink-700);
+  }
+
+  .dih-cart__add-legend span {
+    font-weight: 700;
+    color: var(--dih-ink-900);
+  }
+
+  .dih-cart__add-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .dih-cart__add-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--dih-border-default);
+    border-radius: var(--dih-radius-pill);
+    background: var(--dih-cream-50);
+    font: 500 13px/1.2 var(--dih-font-body);
+    color: var(--dih-ink-900);
+    cursor: pointer;
+  }
+
+  .dih-cart__add-pill:has(input:checked) {
+    border-color: var(--dih-ink-900);
+    background: var(--dih-ink-900);
+    color: var(--dih-cream-50);
+  }
+
+  .dih-cart__add-pill:has(input:focus-visible) {
+    outline: 2px solid var(--dih-ink-900);
+    outline-offset: 2px;
+  }
+
+  .dih-cart__add-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgb(var(--dih-ink-900-rgb) / 0.15);
+  }
+
+  .dih-cart__add-submit {
+    height: 40px;
+    border: 0;
+    border-radius: var(--dih-radius-pill);
+    background: var(--dih-ink-900);
+    color: var(--dih-cream-50);
+    font: 600 14px/1 var(--dih-font-body);
+    cursor: pointer;
+  }
+
+  .dih-cart__add-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .dih-cart__add-submit:focus-visible {
+    outline: 2px solid var(--dih-ink-900);
+    outline-offset: 2px;
+  }
+
+  .dih-cart__add-error {
+    margin: 0;
+    font: 500 12px/1.3 var(--dih-font-body);
+    color: var(--dih-danger);
   }
 
   .dih-cart__best {

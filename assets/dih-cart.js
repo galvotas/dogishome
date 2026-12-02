@@ -1,4 +1,4 @@
-import { StandardEvents } from '@shopify/events';
+import { StandardEvents, CartLinesUpdateEvent } from '@shopify/events';
 
 /**
  * Cart drawer helpers for snippets/dih-cart-drawer.liquid. The custom elements
@@ -18,35 +18,157 @@ const cartItemsFor = (element) =>
   /** @type {CartItemsElement | null} */ (element.closest('cart-items-component'));
 
 /**
- * "+ Add" in the add-one-more nudge: raises the quantity of the last bed line by one.
- * The button carries the line number and the new quantity.
+ * The add-one-more nudge. "+ Add" opens a small picker set to the last bed's
+ * options; "Add bed" adds one bed of the chosen variant through /cart/add.js and
+ * announces it with CartLinesUpdateEvent, so cart-items-component re-renders
+ * the drawer. A size the cart already holds keeps its dimensions property.
  */
 class DihCartAdd extends HTMLElement {
+  /** @type {{ sizeIndex: number, sizeDetails: Record<string, string>, variants: { id: number, available: boolean, options: string[] }[], i18n: Record<string, string> } | null} */
+  #config = null;
+  /** @type {AbortController | undefined} */
+  #controller;
+  #busy = false;
+
   connectedCallback() {
-    this.addEventListener('click', this.#onClick);
+    this.#controller?.abort();
+    this.#controller = new AbortController();
+    const { signal } = this.#controller;
+    this.addEventListener('click', this.#onClick, { signal });
+    this.addEventListener('change', this.#onChange, { signal });
   }
 
   disconnectedCallback() {
-    this.removeEventListener('click', this.#onClick);
+    this.#controller?.abort();
+  }
+
+  get #cfg() {
+    if (!this.#config) {
+      try {
+        this.#config = JSON.parse(this.querySelector('[data-dih-cart-add-config]')?.textContent || 'null');
+      } catch {
+        this.#config = null;
+      }
+    }
+    return this.#config;
   }
 
   /** @param {MouseEvent} event */
-  #onClick = async (event) => {
-    const button = event.target instanceof Element ? event.target.closest('button') : null;
-    if (!(button instanceof HTMLButtonElement) || button.disabled) return;
-
-    const line = Number(button.dataset.line);
-    const quantity = Number(button.dataset.quantity);
-    const cartItems = cartItemsFor(this);
-    if (!line || !quantity || typeof cartItems?.updateQuantity !== 'function') return;
-
-    button.disabled = true;
-    try {
-      await cartItems.updateQuantity({ line, quantity, action: 'change' });
-    } finally {
-      if (button.isConnected) button.disabled = false;
-    }
+  #onClick = (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('[data-dih-cart-add-toggle]')) this.#toggle();
+    else if (target?.closest('[data-dih-cart-add-submit]')) this.#add();
   };
+
+  #onChange = () => {
+    // Re-read the config after a morph replaced it.
+    this.#config = null;
+    for (const fieldset of this.querySelectorAll('fieldset')) {
+      const checked = fieldset.querySelector('input:checked');
+      const label = fieldset.querySelector('[data-dih-cart-add-value]');
+      if (checked instanceof HTMLInputElement && label) label.textContent = checked.value;
+    }
+    this.#updateSubmit();
+  };
+
+  #toggle() {
+    const toggle = this.querySelector('[data-dih-cart-add-toggle]');
+    const panel = this.querySelector('.dih-cart__add-panel');
+    if (!(toggle instanceof HTMLElement) || !(panel instanceof HTMLElement)) return;
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    if (open) {
+      this.#config = null;
+      this.#updateSubmit();
+      panel.querySelector('input:checked')?.focus?.({ preventScroll: true });
+      panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }
+
+  #selectedVariant() {
+    const cfg = this.#cfg;
+    if (!cfg) return null;
+    /** @type {string[]} */
+    const options = [];
+    for (const input of this.querySelectorAll('input[data-dih-cart-add-option]:checked')) {
+      if (input instanceof HTMLInputElement) options[Number(input.dataset.dihCartAddOption)] = input.value;
+    }
+    return cfg.variants.find((v) => v.options.every((value, i) => value === options[i])) || null;
+  }
+
+  #updateSubmit() {
+    const button = this.querySelector('[data-dih-cart-add-submit]');
+    if (!(button instanceof HTMLButtonElement)) return;
+    const variant = this.#selectedVariant();
+    const available = Boolean(variant?.available);
+    button.disabled = !available || this.#busy;
+    button.textContent = available ? this.#cfg?.i18n.add || '' : this.#cfg?.i18n.unavailable || '';
+  }
+
+  async #add() {
+    const cfg = this.#cfg;
+    const variant = this.#selectedVariant();
+    if (!cfg || !variant?.available || this.#busy) return;
+
+    const error = this.querySelector('[data-dih-cart-add-error]');
+    if (error instanceof HTMLElement) error.hidden = true;
+
+    /** @type {{ id: number, quantity: number, properties?: Record<string, string> }} */
+    const item = { id: variant.id, quantity: 1 };
+    const size = cfg.sizeIndex >= 0 ? variant.options[cfg.sizeIndex] : undefined;
+    const detail = size ? cfg.sizeDetails[size] : undefined;
+    if (detail) item.properties = { _dih_size: detail };
+
+    const sectionIds = [...document.querySelectorAll('cart-items-component')]
+      .map((el) => (el instanceof HTMLElement ? el.dataset.sectionId : ''))
+      .filter(Boolean);
+
+    this.#busy = true;
+    this.#updateSubmit();
+    const deferred = CartLinesUpdateEvent.createPromise();
+    this.dispatchEvent(
+      new CartLinesUpdateEvent({
+        action: 'add',
+        context: 'cart',
+        lines: [{ merchandiseId: String(variant.id), quantity: 1 }],
+        promise: deferred.promise,
+      })
+    );
+
+    try {
+      const response = await fetch(`${Theme.routes.cart_add_url}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: [item], sections: sectionIds.join(',') }),
+      });
+      const data = await response.json();
+      const cart = await fetch(`${Theme.routes.cart_url}.js`).then((r) => r.json());
+      if (!response.ok || data.status) {
+        deferred.resolve({ cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart), detail: { didError: true, source: 'dih-cart-add' } });
+        this.#showError(data.description || data.message || cfg.i18n.error);
+        return;
+      }
+      deferred.resolve({
+        cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart),
+        detail: { items: data.items, sections: data.sections, source: 'dih-cart-add' },
+      });
+    } catch (err) {
+      deferred.reject(err);
+      this.#showError(cfg.i18n.error);
+    } finally {
+      this.#busy = false;
+      if (this.isConnected) this.#updateSubmit();
+    }
+  }
+
+  /** @param {string} message */
+  #showError(message) {
+    const error = this.querySelector('[data-dih-cart-add-error]');
+    if (!(error instanceof HTMLElement)) return;
+    error.textContent = message;
+    error.hidden = false;
+  }
 }
 
 /**

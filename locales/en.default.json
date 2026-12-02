@@ -463,7 +463,6 @@
       "nudge_title": "Add 1 more bed and save {{ off }}% extra",
       "nudge_text": "Pay {{ new_price }}/bed instead of {{ old_price }}",
       "nudge_add": "Add",
-      "nudge_add_label": "Add 1 more {{ title }}",
       "best_price": "Best price unlocked: {{ off }}% off every bed",
       "you_save": "You save {{ amount }} ({{ percent }}% off)",
       "original_total": "Original total",
@@ -477,6 +476,8 @@
       "trust_warranty": "1-year warranty",
       "price": "Price",
       "was": "Was",
+      "add_bed": "Add bed",
+      "add_unavailable": "Not available",
       "gift_tag": "Free gift",
       "free": "FREE"
     },

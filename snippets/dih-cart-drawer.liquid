@@ -85,8 +85,6 @@
     assign nudge_base = last_bed.original_price
     assign nudge_new = 100 | minus: next_off | times: nudge_base | divided_by: 10000.0 | round | times: 100
     assign nudge_old = 100 | minus: current_off | times: nudge_base | divided_by: 10000.0 | round | times: 100
-    assign nudge_line = last_bed.index | plus: 1
-    assign nudge_quantity = last_bed.quantity | plus: 1
   endif
 
   assign gifts_value = settings.dih_cart_gifts_value | default: 0 | times: 100
@@ -271,27 +269,103 @@
           {{- 'dih.cart.best_price' | t: off: off_3 -}}
         </p>
       {%- elsif last_bed and next_off > current_off -%}
-        <div class="dih-cart__nudge">
-          <span class="dih-cart__nudge-icon">{%- render 'dih-icon', name: 'tag' -%}</span>
-          <div class="dih-cart__nudge-text">
-            <p class="dih-cart__nudge-title">{{ 'dih.cart.nudge_title' | t: off: next_off }}</p>
-            <p class="dih-cart__nudge-sub">
-              {{- 'dih.cart.nudge_text' | t: new_price: nudge_new_money, old_price: nudge_old_money -}}
-            </p>
-          </div>
-          <dih-cart-add>
+        {%- liquid
+          # "+ Add" opens a small picker for one more bed of the same product,
+          # set to the last bed's options. Size dimensions come from bed lines
+          # that carry the _dih_size property, keyed by their size option value.
+          assign add_product = last_bed.product
+          assign add_id = 'DihCartAdd-' | append: last_bed.key | handleize
+          assign size_index = -1
+          for option in add_product.options_with_values
+            assign option_key = option.name | downcase
+            if option_key contains 'size'
+              assign size_index = forloop.index0
+            endif
+          endfor
+        -%}
+        <dih-cart-add class="dih-cart__nudge">
+          <script type="application/json" data-dih-cart-add-config>
+            {
+              "sizeIndex": {{ size_index }},
+              "sizeDetails": {
+                {%- assign first_detail = true -%}
+                {%- for item in cart.items -%}
+                  {%- if item.product_id == add_product.id and item.properties._dih_size and size_index >= 0 -%}
+                    {%- unless first_detail %},{% endunless -%}
+                    {{- item.variant.options[size_index] | json }}:{{ item.properties._dih_size | json -}}
+                    {%- assign first_detail = false -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              },
+              "variants": [
+                {%- for v in add_product.variants -%}
+                  {"id":{{ v.id }},"available":{{ v.available }},"options":{{ v.options | json }}}{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              ],
+              "i18n": {
+                "add": {{ 'dih.cart.add_bed' | t | json }},
+                "unavailable": {{ 'dih.cart.add_unavailable' | t | json }},
+                "error": {{ 'dih.bundle.add_error' | t | json }}
+              }
+            }
+          </script>
+          <div class="dih-cart__nudge-row">
+            <span class="dih-cart__nudge-icon">{%- render 'dih-icon', name: 'tag' -%}</span>
+            <div class="dih-cart__nudge-text">
+              <p class="dih-cart__nudge-title">{{ 'dih.cart.nudge_title' | t: off: next_off }}</p>
+              <p class="dih-cart__nudge-sub">
+                {{- 'dih.cart.nudge_text' | t: new_price: nudge_new_money, old_price: nudge_old_money -}}
+              </p>
+            </div>
             <button
               type="button"
               class="dih-cart__nudge-add"
-              data-line="{{ nudge_line }}"
-              data-quantity="{{ nudge_quantity }}"
-              aria-label="{{ 'dih.cart.nudge_add_label' | t: title: last_bed.title | escape }}"
+              aria-expanded="false"
+              aria-controls="{{ add_id }}"
+              data-dih-cart-add-toggle
             >
               {%- render 'dih-icon', name: 'plus' -%}
               {{- 'dih.cart.nudge_add' | t -}}
             </button>
-          </dih-cart-add>
-        </div>
+          </div>
+          <div class="dih-cart__add-panel" id="{{ add_id }}" hidden>
+            {%- for option in add_product.options_with_values -%}
+              {%- assign option_index = forloop.index0 -%}
+              {%- assign option_number = forloop.index -%}
+              {%- assign current_value = last_bed.variant.options[option_index] -%}
+              <fieldset class="dih-cart__add-option">
+                <legend class="dih-cart__add-legend">
+                  {{- option.name | escape }}: <span data-dih-cart-add-value>{{ current_value | escape }}</span>
+                </legend>
+                <div class="dih-cart__add-values">
+                  {%- for value in option.values -%}
+                    <label class="dih-cart__add-pill">
+                      <input
+                        class="dih-visually-hidden"
+                        type="radio"
+                        name="{{ add_id }}-{{ option_number }}"
+                        value="{{ value | escape }}"
+                        form="{{ add_id }}-none"
+                        data-dih-cart-add-option="{{ option_index }}"
+                        {% if value == current_value %}
+                          checked
+                        {% endif %}
+                      >
+                      {%- if value.swatch.color -%}
+                        <span class="dih-cart__add-dot" style="background: {{ value.swatch.color }};" aria-hidden="true"></span>
+                      {%- endif -%}
+                      <span>{{ value | escape }}</span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+            <button type="button" class="dih-cart__add-submit" data-dih-cart-add-submit>
+              {{- 'dih.cart.add_bed' | t -}}
+            </button>
+            <p class="dih-cart__add-error" role="alert" data-dih-cart-add-error hidden></p>
+          </div>
+        </dih-cart-add>
       {%- endif -%}
     </div>
 
