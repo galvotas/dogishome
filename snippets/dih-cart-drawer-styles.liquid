@@ -426,6 +426,41 @@
     outline-offset: 2px;
   }
 
+  .dih-cart__add-tile {
+    position: relative;
+    display: block;
+    flex: none;
+    padding: 2px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .dih-cart__add-tile-img {
+    display: block;
+    width: 46px;
+    height: 46px;
+    border-radius: 9px;
+    object-fit: cover;
+  }
+
+  .dih-cart__add-tile-img--empty {
+    background: var(--dih-cream-200);
+  }
+
+  .dih-cart__add-tile:has(input:checked) {
+    border-color: var(--dih-ink-900);
+  }
+
+  .dih-cart__add-tile:has(input:focus-visible) {
+    outline: 2px solid var(--dih-ink-900);
+    outline-offset: 2px;
+  }
+
+  .dih-cart__add-values--tiles {
+    gap: 2px;
+  }
+
   .dih-cart__add-dot {
     width: 12px;
     height: 12px;
@@ -623,6 +658,11 @@
 
     .dih-cart__payment-icon {
       height: 19px;
+    }
+
+    .dih-cart__add-tile-img {
+      width: 40px;
+      height: 40px;
     }
   }
 

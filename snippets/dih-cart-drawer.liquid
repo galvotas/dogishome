@@ -337,24 +337,57 @@
                 <legend class="dih-cart__add-legend">
                   {{- option.name | escape }}: <span data-dih-cart-add-value>{{ current_value | escape }}</span>
                 </legend>
-                <div class="dih-cart__add-values">
+                {%- liquid
+                  # Options whose values have photos (swatch image or variant image) show
+                  # photo tiles, like the product page color picker; others show buttons.
+                  assign has_tiles = false
+                  for value in option.values
+                    assign tile = value.swatch.image | default: value.variant.featured_media.preview_image
+                    if tile != blank
+                      assign has_tiles = true
+                      break
+                    endif
+                  endfor
+                -%}
+                <div class="dih-cart__add-values{% if has_tiles %} dih-cart__add-values--tiles{% endif %}">
                   {%- for value in option.values -%}
-                    <label class="dih-cart__add-pill">
+                    {%- liquid
+                      assign value_name = value.name | default: value
+                      assign tile = null
+                      if has_tiles
+                        assign tile = value.swatch.image | default: value.variant.featured_media.preview_image
+                      endif
+                    -%}
+                    <label
+                      class="{% if has_tiles %}dih-cart__add-tile{% else %}dih-cart__add-pill{% endif %}"
+                      {% if has_tiles %}
+                        title="{{ value_name | escape }}"
+                      {% endif %}
+                    >
                       <input
                         class="dih-visually-hidden"
                         type="radio"
                         name="{{ add_id }}-{{ option_number }}"
-                        value="{{ value | escape }}"
+                        value="{{ value_name | escape }}"
                         form="{{ add_id }}-none"
                         data-dih-cart-add-option="{{ option_index }}"
-                        {% if value == current_value %}
+                        {% if value_name == current_value %}
                           checked
                         {% endif %}
                       >
-                      {%- if value.swatch.color -%}
-                        <span class="dih-cart__add-dot" style="background: {{ value.swatch.color }};" aria-hidden="true"></span>
+                      {%- if has_tiles -%}
+                        {%- if tile -%}
+                          {{ tile | image_url: width: 112, height: 112, crop: 'center' | image_tag: width: 46, height: 46, alt: '', loading: 'lazy', class: 'dih-cart__add-tile-img' }}
+                        {%- else -%}
+                          <span class="dih-cart__add-tile-img dih-cart__add-tile-img--empty" style="{% if value.swatch.color %}background: {{ value.swatch.color }};{% endif %}"></span>
+                        {%- endif -%}
+                        <span class="dih-visually-hidden">{{ value_name | escape }}</span>
+                      {%- else -%}
+                        {%- if value.swatch.color -%}
+                          <span class="dih-cart__add-dot" style="background: {{ value.swatch.color }};" aria-hidden="true"></span>
+                        {%- endif -%}
+                        <span>{{ value_name | escape }}</span>
                       {%- endif -%}
-                      <span>{{ value | escape }}</span>
                     </label>
                   {%- endfor -%}
                 </div>
