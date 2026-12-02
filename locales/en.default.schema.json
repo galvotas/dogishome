@@ -1784,20 +1784,6 @@
         },
         "size_guide_text": {
           "label": "Dialog text"
-        },
-        "header_5": {
-          "content": "Free gift"
-        },
-        "gift_product": {
-          "label": "Gift product",
-          "info": "Added to the cart for free with every order from this picker. Also create an automatic Buy X get Y discount in Shopify so checkout charges $0 for it."
-        },
-        "gift_variant": {
-          "label": "Gift variant",
-          "info": "Variant title, for example 50ml. Leave empty to use the first available variant."
-        },
-        "gift_label": {
-          "label": "Gift label"
         }
       },
       "name": "Bundle picker",
@@ -2580,6 +2566,23 @@
         }
       },
       "preset": "Welcome pack"
+    },
+    "dih_gift": {
+      "name": "Free gift",
+      "settings": {
+        "product": {
+          "label": "Gift product",
+          "info": "Added to the cart for free with every order from this picker. Also create an automatic Buy X get Y discount in Shopify so checkout charges $0 for it."
+        },
+        "variant": {
+          "label": "Gift variant",
+          "info": "Variant title, for example 50ml. Leave empty to use the first available variant."
+        },
+        "label": {
+          "label": "Label"
+        }
+      },
+      "preset": "Free gift"
     }
   }
 }

@@ -1,0 +1,110 @@
+{%- doc -%}
+  Free gift for the bundle picker. Renders the gift row for the "Your selection"
+  summary as a data record that the parent picker places and reads the gift
+  variant ID from (data-gift-id). The product setting lives here, not on the
+  picker, so it does not replace the picker's closest.product.
+  Shows nothing when no product is picked or the gift variant is unavailable.
+{%- enddoc -%}
+{%- liquid
+  assign gift = block.settings.product
+  assign gift_variant = null
+  if gift != blank
+    assign gift_variant = gift.selected_or_first_available_variant
+    assign key = block.settings.variant | downcase | strip
+    if key != blank
+      for v in gift.variants
+        assign v_key = v.title | downcase | strip
+        if v_key == key
+          assign gift_variant = v
+          break
+        endif
+      endfor
+    endif
+    unless gift_variant.available
+      assign gift_variant = null
+    endunless
+  endif
+-%}
+{%- if gift_variant -%}
+  {%- capture row -%}
+    <div class="dih-summary__row dih-gift" data-gift-id="{{ gift_variant.id }}" {{ block.shopify_attributes }}>
+      {%- assign gift_image = gift_variant.featured_media.preview_image | default: gift.featured_media.preview_image -%}
+      {%- if gift_image -%}
+        {{ gift_image | image_url: width: 80, height: 80, crop: 'center' | image_tag: class: 'dih-summary__img', width: 40, height: 40, alt: '', loading: 'lazy' }}
+      {%- else -%}
+        <span class="dih-summary__img dih-gift__icon">{%- render 'dih-icon', name: 'gift' -%}</span>
+      {%- endif -%}
+      <span class="dih-summary__text">
+        <span class="dih-summary__name">{{ gift.title | escape }}</span>
+        {%- if block.settings.label != blank -%}
+          <span class="dih-summary__detail">{{ block.settings.label | escape }}</span>
+        {%- endif -%}
+      </span>
+      <span class="dih-gift__price">
+        {%- if gift_variant.price > 0 -%}
+          <s>{{ gift_variant.price | money }}</s>
+        {%- endif -%}
+        <span class="dih-gift__free">{{ 'dih.bundle.gift_free' | t }}</span>
+      </span>
+    </div>
+  {%- endcapture -%}
+  {%- echo 'dihgift¦' -%}
+  {{- row | remove: '¦' | remove: '‖' -}}
+  {%- echo '‖' -%}
+{%- endif -%}
+
+{% stylesheet %}
+  .dih-gift__icon {
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    color: var(--dih-golden-600);
+    background: var(--dih-golden-100);
+  }
+
+  .dih-gift__price {
+    flex: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font: 500 13px/1 var(--dih-font-body);
+    color: var(--dih-ink-500);
+  }
+
+  .dih-gift__free {
+    font: 700 14px/1 var(--dih-font-body);
+    color: var(--dih-success);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:dih.dih_gift.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:dih.dih_gift.settings.product.label",
+      "info": "t:dih.dih_gift.settings.product.info"
+    },
+    {
+      "type": "text",
+      "id": "variant",
+      "label": "t:dih.dih_gift.settings.variant.label",
+      "info": "t:dih.dih_gift.settings.variant.info"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:dih.dih_gift.settings.label.label",
+      "default": "Free gift with your order"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:dih.dih_gift.preset"
+    }
+  ]
+}
+{% endschema %}

@@ -205,25 +205,18 @@
     assign multiple_sizes = true
   endif
 
-  # Free gift: the picked product's named variant, or its first available one.
-  assign gift_product = block.settings.gift_product
-  assign gift_variant = null
-  if gift_product != blank
-    assign gift_variant = gift_product.selected_or_first_available_variant
-    assign gift_key = block.settings.gift_variant | downcase | strip
-    if gift_key != blank
-      for v in gift_product.variants
-        assign v_key = v.title | downcase | strip
-        if v_key == gift_key
-          assign gift_variant = v
-          break
-        endif
-      endfor
+  # Free gift row, rendered by an optional _dih-gift child block. It lives in a
+  # child block because a product setting on this block would replace
+  # closest.product (the product being sold) with the gift product.
+  assign gift_html = ''
+  assign gift_id = 'null'
+  for rec in detail_records
+    if rec contains 'dihgift¦'
+      assign gift_html = rec | split: 'dihgift¦' | last
+      assign gift_id = gift_html | split: 'data-gift-id="' | last | split: '"' | first
+      break
     endif
-    unless gift_variant.available
-      assign gift_variant = null
-    endunless
-  endif
+  endfor
 -%}
 
 <dih-bundle-picker
@@ -252,7 +245,7 @@
       "currency": {{ cart.currency.iso_code | json }},
       "locale": {{ request.locale.iso_code | json }},
       "shippingNote": {{ block.settings.shipping_note | json }},
-      "giftId": {% if gift_variant %}{{ gift_variant.id }}{% else %}null{% endif %},
+      "giftId": {{ gift_id }},
       "i18n": {
         "perBedSuffix": {{ 'dih.bundle.per_bed_suffix' | t | json }},
         "singleBed": {{ 'dih.bundle.single_bed' | t | json }},
@@ -458,26 +451,7 @@
             </span>
           </div>
         </template>
-        {%- if gift_variant -%}
-          <div class="dih-summary__row dih-summary__gift">
-            {%- assign gift_image = gift_variant.featured_media.preview_image | default: gift_product.featured_media.preview_image -%}
-            {%- if gift_image -%}
-              {{ gift_image | image_url: width: 80, height: 80, crop: 'center' | image_tag: class: 'dih-summary__img', width: 40, height: 40, alt: '', loading: 'lazy' }}
-            {%- else -%}
-              <span class="dih-summary__img dih-summary__gift-icon">{%- render 'dih-icon', name: 'gift' -%}</span>
-            {%- endif -%}
-            <span class="dih-summary__text">
-              <span class="dih-summary__name">{{ gift_product.title | escape }}</span>
-              <span class="dih-summary__detail">{{ block.settings.gift_label | escape }}</span>
-            </span>
-            <span class="dih-summary__gift-price">
-              {%- if gift_variant.price > 0 -%}
-                <s>{{ gift_variant.price | money }}</s>
-              {%- endif -%}
-              <span class="dih-summary__gift-free">{{ 'dih.bundle.gift_free' | t }}</span>
-            </span>
-          </div>
-        {%- endif -%}
+        {{- gift_html -}}
         <div class="dih-summary__divider" role="presentation"></div>
         <div class="dih-summary__total">
           <span class="dih-summary__total-label">{{ 'dih.bundle.total' | t }}</span>
@@ -1063,28 +1037,6 @@
     color: var(--dih-ink-500);
   }
 
-  .dih-summary__gift-icon {
-    display: grid;
-    place-items: center;
-    font-size: 20px;
-    color: var(--dih-golden-600);
-    background: var(--dih-golden-100);
-  }
-
-  .dih-summary__gift-price {
-    flex: none;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-    font: 500 13px/1 var(--dih-font-body);
-    color: var(--dih-ink-500);
-  }
-
-  .dih-summary__gift-free {
-    font: 700 14px/1 var(--dih-font-body);
-    color: var(--dih-success);
-  }
-
   .dih-summary__total {
     display: flex;
     align-items: baseline;
@@ -1258,6 +1210,9 @@
     },
     {
       "type": "_dih-color"
+    },
+    {
+      "type": "_dih-gift"
     }
   ],
   "settings": [
@@ -1473,30 +1428,6 @@
       "id": "size_guide_text",
       "label": "t:dih.dih_bundle_picker.settings.size_guide_text.label",
       "default": "<p>Measure the width and depth of your sofa seat, then pick the closest size. When in doubt, size up.</p>"
-    },
-    {
-      "type": "header",
-      "content": "t:dih.dih_bundle_picker.settings.header_5.content"
-    },
-    {
-      "type": "product",
-      "id": "gift_product",
-      "label": "t:dih.dih_bundle_picker.settings.gift_product.label",
-      "info": "t:dih.dih_bundle_picker.settings.gift_product.info"
-    },
-    {
-      "type": "text",
-      "id": "gift_variant",
-      "label": "t:dih.dih_bundle_picker.settings.gift_variant.label",
-      "info": "t:dih.dih_bundle_picker.settings.gift_variant.info",
-      "visible_if": "{{ block.settings.gift_product != blank }}"
-    },
-    {
-      "type": "text",
-      "id": "gift_label",
-      "label": "t:dih.dih_bundle_picker.settings.gift_label.label",
-      "default": "Free gift with your order",
-      "visible_if": "{{ block.settings.gift_product != blank }}"
     }
   ],
   "presets": [

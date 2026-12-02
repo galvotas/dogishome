@@ -41,10 +41,7 @@
             "aside": "Mix and match sizes and colors for every favorite spot.",
             "desc_1": "One favorite spot",
             "desc_2": "Perfect for your couch & car",
-            "desc_3": "Complete couch, bed & car protection",
-            "gift_product": "yegbong-pet-prohibition-spray-calming-spray-for-cats-dogs-relieve-estrus-anxiety-safe-gentle-formula-pet-forbidden-liquid-50ml",
-            "gift_variant": "50ml",
-            "gift_label": "Free gift with your order"
+            "desc_3": "Complete couch, bed & car protection"
           },
           "blocks": {
             "size_m": {
@@ -121,6 +118,14 @@
                 "name": "Mustard",
                 "hex": "#C9A23A"
               }
+            },
+            "gift": {
+              "type": "_dih-gift",
+              "settings": {
+                "product": "yegbong-pet-prohibition-spray-calming-spray-for-cats-dogs-relieve-estrus-anxiety-safe-gentle-formula-pet-forbidden-liquid-50ml",
+                "variant": "50ml",
+                "label": "Free gift with your order"
+              }
             }
           },
           "block_order": [
@@ -132,7 +137,8 @@
             "color_light",
             "color_cherry",
             "color_midnight",
-            "color_mustard"
+            "color_mustard",
+            "gift"
           ]
         },
         "trust": {
