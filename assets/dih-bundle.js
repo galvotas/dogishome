@@ -12,7 +12,7 @@ import { formatMoney } from '@theme/money-formatting';
  *   sizes: DihSize[], colors: DihColor[], variants: DihVariant[],
  *   sizePos: number, colorPos: number, defaultSize: number, defaultColor: number,
  *   defaultBundle: number, off: number[], multiplier: number,
- *   moneyFormat: string, currency: string, locale: string, shippingNote: string,
+ *   moneyFormat: string, currency: string, locale: string, shippingNote: string, giftId: number | null,
  *   i18n: Record<string, string>
  * }} DihBundleConfig
  */
@@ -159,6 +159,7 @@ class DihBundlePicker extends Component {
     /** @type {Map<number, number>} */
     const grouped = new Map();
     for (const v of /** @type {DihVariant[]} */ (variants)) grouped.set(v.id, (grouped.get(v.id) || 0) + 1);
+    /** @type {{ id: number, quantity: number }[]} */
     const items = [...grouped].map(([id, quantity]) => ({ id, quantity }));
 
     const sectionIds = [...document.querySelectorAll('cart-items-component')]
@@ -170,6 +171,22 @@ class DihBundlePicker extends Component {
     this.#request?.abort();
     this.#request = new AbortController();
     const { signal } = this.#request;
+
+    // One free gift per order: add it only when the cart does not already hold it.
+    const giftId = this.#cfg.giftId;
+    if (giftId) {
+      try {
+        const current = await fetch(`${Theme.routes.cart_url}.js`, { signal }).then((r) => r.json());
+        const hasGift = current.items?.some((/** @type {{ variant_id: number }} */ item) => item.variant_id === giftId);
+        if (!hasGift) items.push({ id: giftId, quantity: 1 });
+      } catch (error) {
+        if (/** @type {Error} */ (error).name === 'AbortError') {
+          st.busy = false;
+          return;
+        }
+        items.push({ id: giftId, quantity: 1 });
+      }
+    }
 
     const deferred = CartLinesUpdateEvent.createPromise();
     this.dispatchEvent(

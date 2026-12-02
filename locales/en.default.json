@@ -443,7 +443,8 @@
       "sold_out": "Sold out",
       "add_error": "We couldn’t add this to your cart. Please try again.",
       "price_status": "Total {{ total }}, you save {{ saved }}",
-      "choose_variant": "Size and color"
+      "choose_variant": "Size and color",
+      "gift_free": "Free"
     },
     "reviews": {
       "label": "Customer reviews",
