@@ -338,12 +338,20 @@
                   {{- option.name | escape }}: <span data-dih-cart-add-value>{{ current_value | escape }}</span>
                 </legend>
                 {%- liquid
-                  # Options whose values have photos (swatch image or variant image) show
-                  # photo tiles, like the product page color picker; others show buttons.
+                  # The color option shows photo tiles like the product page color picker
+                  # (swatch image, else the variant photo). Other options, such as size,
+                  # keep text buttons unless their values have their own swatch images.
                   assign has_tiles = false
+                  assign option_key = option.name | downcase
+                  assign is_color = false
+                  if option_key contains 'color' or option_key contains 'colour'
+                    assign is_color = true
+                  endif
                   for value in option.values
-                    assign tile = value.swatch.image | default: value.variant.featured_media.preview_image
-                    if tile != blank
+                    if value.swatch.image
+                      assign has_tiles = true
+                      break
+                    elsif is_color and value.variant.featured_media.preview_image
                       assign has_tiles = true
                       break
                     endif
@@ -355,7 +363,10 @@
                       assign value_name = value.name | default: value
                       assign tile = null
                       if has_tiles
-                        assign tile = value.swatch.image | default: value.variant.featured_media.preview_image
+                        assign tile = value.swatch.image
+                        if tile == blank and is_color
+                          assign tile = value.variant.featured_media.preview_image
+                        endif
                       endif
                     -%}
                     <label
