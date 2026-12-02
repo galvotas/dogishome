@@ -2613,6 +2613,9 @@
         },
         "label": {
           "label": "Label"
+        },
+        "show_row": {
+          "label": "Show in the selection summary"
         }
       },
       "preset": "Free gift"

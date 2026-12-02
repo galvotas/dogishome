@@ -3,8 +3,8 @@ import { StandardEvents } from '@shopify/events';
 /**
  * Cart drawer helpers for snippets/dih-cart-drawer.liquid. The custom elements
  * talk to the surrounding <cart-items-component>, which owns cart changes and
- * re-rendering. The drawer guards below keep the drawer open while lines are
- * edited and close it once the cart is empty.
+ * re-rendering. The drawer helpers below keep the drawer open while lines are
+ * edited, close it once the cart is empty, and close it on a click outside it.
  */
 
 /**
@@ -131,5 +131,38 @@ function closeWhenEmpty() {
   });
 }
 
+/**
+ * Closes the open drawer when the shopper clicks anywhere outside it. On wide
+ * screens Horizon shows the drawer beside the page without a backdrop, so it
+ * would otherwise stay open. Runs in the capture phase, before the clicked
+ * control acts, so a click that opens the drawer (add to cart, the cart icon)
+ * sees it still closed. Clicks on the drawer's own backdrop (the dialog itself)
+ * are left to theme-drawer, and clicks inside other open dialogs are ignored.
+ */
+function closeOnOutsideClick() {
+  document.addEventListener(
+    'click',
+    (event) => {
+      const drawer = cartDrawer();
+      if (!drawer?.hasAttribute('open')) return;
+
+      const target = event.target;
+      // A detached target was removed by the drawer's own controls (see guardDrawerClicks).
+      if (!(target instanceof Element) || !target.isConnected) return;
+
+      const panel = drawer.querySelector('dialog');
+      if (!panel || panel.contains(target)) return;
+      const otherDialog = target.closest('dialog[open]');
+      if (otherDialog && otherDialog !== panel) return;
+      // The cart icon keeps its own open/toggle behavior.
+      if (target.closest('[aria-controls="cart-drawer"], dih-cart-button')) return;
+
+      drawer.close?.();
+    },
+    true
+  );
+}
+
 guardDrawerClicks();
 closeWhenEmpty();
+closeOnOutsideClick();

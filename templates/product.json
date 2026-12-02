@@ -124,7 +124,8 @@
               "settings": {
                 "product": "yegbong-pet-prohibition-spray-calming-spray-for-cats-dogs-relieve-estrus-anxiety-safe-gentle-formula-pet-forbidden-liquid-50ml",
                 "variant": "50ml",
-                "label": "Free gift with your order"
+                "label": "Free gift with your order",
+                "show_row": false
               }
             }
           },

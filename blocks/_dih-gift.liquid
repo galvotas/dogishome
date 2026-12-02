@@ -4,6 +4,8 @@
   variant ID from (data-gift-id). The product setting lives here, not on the
   picker, so it does not replace the picker's closest.product.
   Shows nothing when no product is picked or the gift variant is unavailable.
+  With "Show in the selection summary" off, the gift is still added to the cart
+  but its row is not shown.
 {%- enddoc -%}
 {%- liquid
   assign gift = block.settings.product
@@ -25,7 +27,15 @@
     endunless
   endif
 -%}
-{%- if gift_variant -%}
+{%- if gift_variant and block.settings.show_row == false -%}
+  {%- comment -%} Not shown in the summary; the parent still reads the gift variant ID from it. {%- endcomment -%}
+  {%- capture row -%}
+    <span class="dih-gift" data-gift-id="{{ gift_variant.id }}" hidden {{ block.shopify_attributes }}></span>
+  {%- endcapture -%}
+  {%- echo 'dihgift¦' -%}
+  {{- row | remove: '¦' | remove: '‖' -}}
+  {%- echo '‖' -%}
+{%- elsif gift_variant -%}
   {%- capture row -%}
     <div class="dih-summary__row dih-gift" data-gift-id="{{ gift_variant.id }}" {{ block.shopify_attributes }}>
       {%- assign gift_image = gift_variant.featured_media.preview_image | default: gift.featured_media.preview_image -%}
@@ -99,6 +109,12 @@
       "id": "label",
       "label": "t:dih.dih_gift.settings.label.label",
       "default": "Free gift with your order"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_row",
+      "label": "t:dih.dih_gift.settings.show_row.label",
+      "default": true
     }
   ],
   "presets": [
