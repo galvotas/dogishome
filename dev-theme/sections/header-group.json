@@ -1,0 +1,47 @@
+{
+  "type": "header",
+  "name": "t:names.header",
+  "sections": {
+    "announcement": {
+      "type": "dih-announcement",
+      "blocks": {
+        "message_1": {
+          "type": "message",
+          "settings": {
+            "text": "🎄 Christmas Sale: Free shipping +",
+            "highlight": false,
+            "join_previous": false
+          }
+        },
+        "message_2": {
+          "type": "message",
+          "settings": {
+            "text": "up to 53% off",
+            "highlight": true,
+            "join_previous": true
+          }
+        }
+      },
+      "block_order": [
+        "message_1",
+        "message_2"
+      ],
+      "settings": {
+        "link": "",
+        "show_countdown": false,
+        "countdown_label": "Ends in"
+      }
+    },
+    "header": {
+      "type": "dih-header",
+      "settings": {
+        "logo_mark_asset": "dih-logo-mark.png",
+        "logo_wordmark_asset": "dih-logo-wordmark.png"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}
