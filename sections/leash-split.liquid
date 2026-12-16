@@ -1,0 +1,241 @@
+{% comment %}
+  Section contract.
+  Text beside one large image. On screens under 900px the image sits right under the
+  heading and subheading. Blocks add a benefit list, paragraphs, a quote, a signature
+  with badge, or a highlighted callout, in the merchant's chosen order.
+  Used on the leash product page for benefits, the groomer story and the mission.
+  @example
+  <!-- Add "Leash split" and add benefit, text, quote, signature or callout blocks. -->
+{% endcomment %}
+
+{% render 'leash-styles' %}
+
+{%- liquid
+  assign benefit_blocks = section.blocks | where: 'type', 'benefit'
+  assign ratio = section.settings.ratio | replace: ':', ' / '
+-%}
+
+<div class="leash leash-split-section{% if section.settings.background == 'cream-200' %} leash--cream-200{% endif %}">
+  <div class="leash__container">
+    <div
+      class="leash-split{% if section.settings.media_position == 'right' %} leash-split--media-right{% endif %}"
+      style="--leash-ratio: {{ ratio }};"
+    >
+      <div class="leash-split__head">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="leash__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="leash__h2">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.lead != blank -%}
+          <p class="{% if section.settings.lead_style == 'bold' %}leash-split__lead{% else %}leash-split__text{% endif %}">
+            {{- section.settings.lead | escape -}}
+          </p>
+        {%- endif -%}
+      </div>
+
+      <div class="leash-split__media">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1400
+            | image_tag:
+              widths: '400, 600, 800, 1000, 1200, 1400',
+              sizes: '(min-width: 900px) 50vw, 100vw',
+              loading: 'lazy',
+              alt: section.settings.alt,
+              class: 'leash__img',
+              style: section.settings.image_focus
+          }}
+        {%- elsif section.settings.fallback_asset != blank -%}
+          <img
+            class="leash__img"
+            src="{{ section.settings.fallback_asset | asset_url }}"
+            alt="{{ section.settings.alt | escape }}"
+            width="1200"
+            height="1200"
+            loading="lazy"
+            {% if section.settings.image_focus != blank %}style="{{ section.settings.image_focus | escape }}"{% endif %}
+          >
+        {%- endif -%}
+      </div>
+
+      <div class="leash-split__body">
+        {%- if benefit_blocks.size > 0 -%}
+          <ul class="leash-benefits__list">
+            {%- for block in benefit_blocks -%}
+              <li class="leash-benefits__item" {{ block.shopify_attributes }}>
+                <span class="leash-benefits__icon">{% render 'leash-icon', icon: block.settings.icon %}</span>
+                <div>
+                  <span class="leash-benefits__title">{{ block.settings.title | escape }}</span>
+                  <p class="leash-benefits__text">{{ block.settings.text | escape }}</p>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'text' -%}
+              <div class="leash-split__text" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+            {%- when 'quote' -%}
+              <p class="leash-split__quote" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+            {%- when 'signature' -%}
+              <div class="leash-story__sign" {{ block.shopify_attributes }}>
+                <div>
+                  <span class="leash-story__sign-name">{{ block.settings.name | escape }}</span>
+                  {%- if block.settings.role != blank -%}
+                    <span class="leash-story__sign-role">{{ block.settings.role | escape }}</span>
+                  {%- endif -%}
+                </div>
+                {%- if block.settings.badge != blank -%}
+                  <span class="leash__pill leash__pill--success">
+                    {%- render 'leash-icon', icon: 'badge-check' -%}
+                    {{- block.settings.badge | escape -}}
+                  </span>
+                {%- endif -%}
+              </div>
+            {%- when 'callout' -%}
+              <div class="leash-story__callout" {{ block.shopify_attributes }}>
+                {% render 'leash-icon', icon: 'heart-handshake' %}
+                <div>
+                  <span class="leash-story__callout-title">{{ block.settings.title | escape }}</span>
+                  {%- if block.settings.text != blank -%}
+                    <p class="leash-story__callout-text">{{ block.settings.text | escape }}</p>
+                  {%- endif -%}
+                </div>
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .leash-story__sign .leash__pill svg {
+    width: 14px;
+    height: 14px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Leash split",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "cream-100", "label": "Light cream" },
+        { "value": "cream-200", "label": "Darker cream" }
+      ],
+      "default": "cream-200"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "Image position on desktop",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Image shape",
+      "options": [
+        { "value": "1:1", "label": "Square" },
+        { "value": "4:3", "label": "Landscape 4:3" },
+        { "value": "4:5", "label": "Portrait 4:5" }
+      ],
+      "default": "1:1"
+    },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "text",
+      "id": "fallback_asset",
+      "label": "Fallback image file",
+      "info": "Theme asset shown until you pick an image, e.g. leash-gray.jpg"
+    },
+    { "type": "text", "id": "alt", "label": "Image description" },
+    {
+      "type": "text",
+      "id": "image_focus",
+      "label": "Image crop (CSS)",
+      "info": "Optional, e.g. object-position: 50% 70%"
+    },
+    { "type": "text", "id": "eyebrow", "label": "Small label above heading" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "lead", "label": "Subheading" },
+    {
+      "type": "select",
+      "id": "lead_style",
+      "label": "Subheading style",
+      "options": [
+        { "value": "regular", "label": "Regular" },
+        { "value": "bold", "label": "Bold" }
+      ],
+      "default": "regular"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "hand", "label": "Hand" },
+            { "value": "activity", "label": "Bungee / activity" },
+            { "value": "grip", "label": "Handle / grip" },
+            { "value": "package", "label": "Bag" },
+            { "value": "moon", "label": "Night" },
+            { "value": "shield-check", "label": "Shield" },
+            { "value": "truck", "label": "Truck" }
+          ],
+          "default": "hand"
+        },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Paragraph",
+      "settings": [{ "type": "richtext", "id": "text", "label": "Text" }]
+    },
+    {
+      "type": "quote",
+      "name": "Quote line",
+      "settings": [{ "type": "textarea", "id": "text", "label": "Text" }]
+    },
+    {
+      "type": "signature",
+      "name": "Signature",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "role", "label": "Role" },
+        { "type": "text", "id": "badge", "label": "Badge" }
+      ]
+    },
+    {
+      "type": "callout",
+      "name": "Callout",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Leash split" }]
+}
+{% endschema %}

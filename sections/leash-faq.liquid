@@ -1,0 +1,75 @@
+{% comment %}
+  Section contract.
+  FAQ accordion built on native details/summary, one Question block per item.
+  The first question can start open.
+  @example
+  <!-- Add "Leash FAQ" and add Question blocks. -->
+{% endcomment %}
+
+{% render 'leash-styles' %}
+
+<div class="leash leash-faq{% if section.settings.background == 'cream-200' %} leash--cream-200{% endif %}">
+  <div class="leash__container leash-faq__container">
+    <div class="leash__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="leash__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+      <h2 class="leash__h2">{{ section.settings.heading | escape }}</h2>
+    </div>
+
+    <div class="leash-faq__list">
+      {%- for block in section.blocks -%}
+        <details
+          class="leash-faq__item"
+          {% if forloop.first and section.settings.open_first %}open{% endif %}
+          {{ block.shopify_attributes }}
+        >
+          <summary>
+            {{ block.settings.question | escape }}
+            {% render 'leash-icon', icon: 'plus', class: 'leash-faq__plus' %}
+            {% render 'leash-icon', icon: 'minus', class: 'leash-faq__minus' %}
+          </summary>
+          <div class="leash-faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .leash-faq__container {
+    max-width: 880px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Leash FAQ",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "cream-100", "label": "Light cream" },
+        { "value": "cream-200", "label": "Darker cream" }
+      ],
+      "default": "cream-100"
+    },
+    { "type": "text", "id": "eyebrow", "label": "Small label above heading", "default": "FAQ" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Everything you need to know" },
+    { "type": "checkbox", "id": "open_first", "label": "Open the first question", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Leash FAQ", "blocks": [{ "type": "question" }, { "type": "question" }] }]
+}
+{% endschema %}

@@ -1,0 +1,1280 @@
+{% comment %}
+  Section contract.
+  Main product area for the leash product template (templates/product.leash.json):
+  gallery, rating row, title, donation badge, intro, bullets, bundle picker with a
+  color per leash, add to cart, trust info, payment icons, mini reviews and details.
+  Bundle prices shown here are display only: the cart charges them only when a
+  matching quantity discount exists in Shopify (see the tier settings).
+  @example
+  <!-- Assign the "leash" product template to a product; this section renders as "main". -->
+{% endcomment %}
+
+{% render 'leash-styles' %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Figtree:wght@400;500;600;700&display=swap"
+>
+<script type="module" src="{{ 'leash-product.js' | asset_url }}"></script>
+
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign base_price = current_variant.price
+  assign compare_each = current_variant.compare_at_price
+  if compare_each == null or compare_each <= base_price
+    assign compare_each = base_price
+  endif
+  assign off_2 = section.settings.tier_2_off | times: 100 | round
+  assign off_3 = section.settings.tier_3_off | times: 100 | round
+  assign default_bundle = section.settings.default_bundle | plus: 0
+  assign rating_count = section.settings.rating_count
+  assign review_blocks = section.blocks | where: 'type', 'review'
+  assign bullet_blocks = section.blocks | where: 'type', 'bullet'
+  assign detail_blocks = section.blocks | where: 'type', 'detail'
+%}
+
+<div class="leash leash-main" data-section-id="{{ section.id }}">
+  <div class="leash-main__grid">
+    <div class="leash-main__head">
+      <div class="leash-main__rating">
+        <a class="leash-main__rating-link" href="#leash-reviews">
+          <span class="leash__stars" aria-hidden="true">
+            {%- for i in (1..5) -%}<span class="leash__star leash-main__star">★</span>{%- endfor -%}
+          </span>
+          <span class="leash-main__rating-count">
+            {{- 'leash.reviews_count' | t: number: rating_count -}}
+          </span>
+        </a>
+        {%- if section.settings.parents_long != blank -%}
+          <span class="leash-main__rating-divider" aria-hidden="true"></span>
+          <span class="leash-main__parents">
+            <span class="leash-main__avatars" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span class="leash-main__parents-long">{{ section.settings.parents_long | escape }}</span>
+            <span class="leash-main__parents-short" aria-hidden="true">
+              {{- section.settings.parents_short | default: section.settings.parents_long | escape -}}
+            </span>
+          </span>
+        {%- endif -%}
+      </div>
+
+      <h1 class="leash-main__title">{{ product.title | escape }}</h1>
+
+      {%- if section.settings.badge_long != blank -%}
+        <p class="leash-main__badge">
+          {% render 'leash-icon', icon: 'heart-handshake' %}
+          <span class="leash-main__badge-long">{{ section.settings.badge_long | escape }}</span>
+          <span class="leash-main__badge-short" aria-hidden="true">
+            {{- section.settings.badge_short | default: section.settings.badge_long | escape -}}
+          </span>
+        </p>
+      {%- endif -%}
+    </div>
+
+    <leash-carousel-component class="leash-main__gallery" data-mode="gallery">
+      <div class="leash-main__stage">
+        <ul class="leash-main__slides" ref="track" aria-label="{{ 'leash.gallery_label' | t }}">
+          {%- for media in product.media -%}
+            {%- if media.media_type != 'image' -%}{%- continue -%}{%- endif -%}
+            <li class="leash-main__slide" ref="slides[]">
+              {%- liquid
+                assign loading = 'lazy'
+                assign priority = 'auto'
+                if forloop.first
+                  assign loading = 'eager'
+                  assign priority = 'high'
+                endif
+              -%}
+              {{
+                media.preview_image
+                | image_url: width: 1400
+                | image_tag:
+                  widths: '400, 600, 800, 1000, 1200, 1400',
+                  sizes: '(min-width: 960px) 50vw, 100vw',
+                  loading: loading,
+                  fetchpriority: priority,
+                  alt: media.alt | default: product.title,
+                  class: 'leash-main__slide-img'
+              }}
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="leash-main__arrow leash-main__arrow--prev">
+          <button type="button" class="leash__icon-btn" ref="prev" on:click="/prev" aria-label="{{ 'leash.previous_image' | t }}">
+            {% render 'leash-icon', icon: 'chevron-left' %}
+          </button>
+        </div>
+        <div class="leash-main__arrow leash-main__arrow--next">
+          <button type="button" class="leash__icon-btn" ref="next" on:click="/next" aria-label="{{ 'leash.next_image' | t }}">
+            {% render 'leash-icon', icon: 'chevron-right' %}
+          </button>
+        </div>
+      </div>
+      <div class="leash-main__thumbs">
+        {%- assign image_index = 0 -%}
+        {%- for media in product.media -%}
+          {%- if media.media_type != 'image' -%}{%- continue -%}{%- endif -%}
+          <button
+            type="button"
+            class="leash-main__thumb"
+            ref="dots[]"
+            data-index="{{ image_index }}"
+            on:click="/goToDot"
+            aria-label="{{ 'leash.show_image' | t: number: forloop.index }}"
+            {% if image_index == 0 %}aria-current="true"{% endif %}
+          >
+            {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', class: 'leash-main__thumb-img' }}
+          </button>
+          {%- assign image_index = image_index | plus: 1 -%}
+        {%- endfor -%}
+      </div>
+    </leash-carousel-component>
+
+    <div class="leash-main__info">
+      {%- if section.settings.intro != blank -%}
+        <div class="leash-main__intro">{{ section.settings.intro }}</div>
+      {%- endif -%}
+
+      {%- if bullet_blocks.size > 0 -%}
+        <ul class="leash-main__bullets">
+          {%- for block in bullet_blocks -%}
+            <li class="leash-main__bullet" {{ block.shopify_attributes }}>
+              {% render 'leash-icon', icon: 'check', class: 'leash-main__bullet-icon' %}
+              <span>
+                {%- if block.settings.title != blank -%}<strong>{{ block.settings.title | escape }}</strong>{% endif %}
+                {{ block.settings.text | escape -}}
+              </span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <leash-bundle-component class="leash-bundle" data-section-id="{{ section.id }}" data-product-id="{{ product.id }}">
+        <form
+          action="{{ routes.cart_add_url }}"
+          method="post"
+          ref="form"
+          on:submit="/onSubmit"
+          on:change="/onChange"
+          class="leash-bundle__form"
+        >
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+          <fieldset class="leash-bundle__options">
+            <legend class="leash__visually-hidden">{{ 'leash.choose_bundle' | t }}</legend>
+            {%- for n in (1..3) -%}
+              {%- liquid
+                case n
+                  when 1
+                    assign off = 0
+                    assign title = section.settings.tier_1_title
+                    assign desc = section.settings.tier_1_text
+                    assign tag = section.settings.tier_1_tag
+                  when 2
+                    assign off = off_2
+                    assign title = section.settings.tier_2_title
+                    assign desc = section.settings.tier_2_text
+                    assign tag = section.settings.tier_2_tag
+                  else
+                    assign off = off_3
+                    assign title = section.settings.tier_3_title
+                    assign desc = section.settings.tier_3_text
+                    assign tag = section.settings.tier_3_tag
+                endcase
+                assign per = base_price | minus: off
+                assign save_each = compare_each | minus: per
+                assign save_total = save_each | times: n
+                assign save_money = save_total | money
+              -%}
+              <div class="leash-bundle__option">
+                {%- if tag != blank -%}
+                  <span class="leash-bundle__tag">{{ tag | escape }}</span>
+                {%- endif -%}
+                <label class="leash-bundle__header">
+                  <input
+                    class="leash-bundle__radio"
+                    type="radio"
+                    name="quantity"
+                    value="{{ n }}"
+                    {% if n == default_bundle %}checked{% endif %}
+                  >
+                  <span class="leash-bundle__summary">
+                    <span class="leash-bundle__title-row">
+                      <span class="leash-bundle__title">{{ title | escape }}</span>
+                      {%- if save_total > 0 -%}
+                        <span class="leash__pill leash__pill--success">
+                          {{- 'leash.save' | t: amount: save_money -}}
+                        </span>
+                      {%- endif -%}
+                    </span>
+                    {%- if desc != blank -%}
+                      <span class="leash-bundle__desc">{{ desc | escape }}</span>
+                    {%- endif -%}
+                  </span>
+                  <span class="leash-bundle__prices">
+                    <span class="leash-bundle__price">
+                      {{- per | money -}}
+                      <span class="leash-bundle__unit">{{ 'leash.per_leash' | t }}</span>
+                    </span>
+                    {%- if compare_each > per -%}
+                      <s class="leash-bundle__compare">
+                        <span class="leash__visually-hidden">{{ 'leash.regular_price' | t }}</span>
+                        {{- compare_each | money -}}
+                      </s>
+                    {%- endif -%}
+                  </span>
+                </label>
+
+                <div class="leash-bundle__leashes">
+                  {%- for i in (1..n) -%}
+                    {%- liquid
+                      if n == 1
+                        assign row_label = 'leash.color' | t
+                      else
+                        assign row_label = 'leash.leash_number' | t: number: i
+                      endif
+                    -%}
+                    <fieldset class="leash-bundle__leash">
+                      <legend class="leash-bundle__leash-label">
+                        {{ row_label }}:
+                        <strong data-color-name>{{ current_variant.title | downcase | capitalize }}</strong>
+                      </legend>
+                      <div class="leash-bundle__swatches">
+                        {%- for variant in product.variants -%}
+                          {%- liquid
+                            assign color_name = variant.title | downcase | capitalize
+                            assign color_key = variant.title | handleize
+                            assign input_id = section.id | append: '-b' | append: n | append: '-l' | append: i | append: '-' | append: variant.id
+                          -%}
+                          <input
+                            class="leash-bundle__swatch-input"
+                            type="radio"
+                            id="{{ input_id }}"
+                            name="leash-{{ n }}-{{ i }}"
+                            value="{{ variant.id }}"
+                            data-color="{{ color_name | escape }}"
+                            {% if variant.id == current_variant.id %}checked{% endif %}
+                            {% unless variant.available %}disabled{% endunless %}
+                          >
+                          <label class="leash-bundle__swatch" for="{{ input_id }}" title="{{ color_name | escape }}">
+                            <span class="leash__visually-hidden">{{ color_name | escape }}</span>
+                            {%- case color_key -%}
+                              {%- when 'black', 'gray', 'grey', 'blue', 'pink' -%}
+                                {%- assign swatch_key = color_key | replace: 'grey', 'gray' -%}
+                                {%- assign swatch_file = 'leash-swatch-' | append: swatch_key | append: '.jpg' -%}
+                                <img src="{{ swatch_file | asset_url }}" alt="" width="160" height="160" loading="lazy">
+                              {%- else -%}
+                                {%- if variant.featured_image -%}
+                                  {{ variant.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+                                {%- endif -%}
+                            {%- endcase -%}
+                          </label>
+                        {%- endfor -%}
+                      </div>
+                    </fieldset>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </fieldset>
+
+          <button type="submit" class="leash-bundle__submit" ref="submit" {% unless product.available %}disabled{% endunless %}>
+            <span class="leash-bundle__submit-main">
+              {% render 'leash-icon', icon: 'shopping-bag' %}
+              <span ref="submitLabel" data-default="{{ 'leash.add_to_cart' | t | escape }}" data-added="{{ 'leash.added_to_cart' | t | escape }}" data-adding="{{ 'leash.adding' | t | escape }}">
+                {%- if product.available -%}{{ 'leash.add_to_cart' | t }}{%- else -%}{{ 'leash.sold_out' | t }}{%- endif -%}
+              </span>
+            </span>
+            <span class="leash-bundle__ship">
+              {% render 'leash-icon', icon: 'truck' %}
+              <span ref="shipLine" data-template="{{ 'leash.ships_tomorrow' | t: date: '__DATE__' | escape }}">
+                {{- section.settings.ship_fallback | escape -}}
+              </span>
+            </span>
+          </button>
+          <p class="leash-bundle__status" ref="status" role="status" aria-live="polite"></p>
+        </form>
+      </leash-bundle-component>
+
+      <ul class="leash-main__trust">
+        {%- for i in (1..3) -%}
+          {%- liquid
+            assign key = 'trust_' | append: i
+            assign text = section.settings[key]
+            case i
+              when 1
+                assign icon = 'rotate-ccw'
+              when 2
+                assign icon = 'truck'
+              else
+                assign icon = 'shield-check'
+            endcase
+          -%}
+          {%- if text != blank -%}
+            <li>{% render 'leash-icon', icon: icon %}{{ text | escape }}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      {%- if shop.enabled_payment_types.size > 0 -%}
+        <ul class="leash-main__payments" aria-label="{{ 'leash.payment_methods' | t }}">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if review_blocks.size > 0 -%}
+        <leash-carousel-component class="leash-main__mini">
+          <div class="leash-main__mini-row">
+            <button type="button" class="leash__icon-btn leash-main__mini-btn" ref="prev" on:click="/prev" aria-label="{{ 'leash.previous_review' | t }}">
+              {% render 'leash-icon', icon: 'chevron-left' %}
+            </button>
+            <ul class="leash-track leash-main__mini-track" ref="track" aria-label="{{ 'leash.reviews_label' | t }}">
+              {%- for block in review_blocks -%}
+                <li class="leash-main__mini-card" ref="slides[]" {{ block.shopify_attributes }}>
+                  <span class="leash__stars" role="img" aria-label="{{ 'leash.rating' | t: rating: block.settings.rating }}">
+                    {%- for i in (1..5) -%}
+                      <span class="leash__star{% if i > block.settings.rating %} leash__star--off{% endif %}" aria-hidden="true">★</span>
+                    {%- endfor -%}
+                  </span>
+                  <p class="leash-main__mini-text">{{ block.settings.text | escape }}</p>
+                  <span class="leash-main__mini-name">{{ block.settings.name | escape }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+            <button type="button" class="leash__icon-btn leash-main__mini-btn" ref="next" on:click="/next" aria-label="{{ 'leash.next_review' | t }}">
+              {% render 'leash-icon', icon: 'chevron-right' %}
+            </button>
+          </div>
+          <a class="leash-main__excellent" href="#leash-reviews">
+            <span>{{ section.settings.rating_label | escape }}</span>
+            <span class="leash__stars" aria-hidden="true">
+              {%- for i in (1..5) -%}<span class="leash__star">★</span>{%- endfor -%}
+            </span>
+          </a>
+        </leash-carousel-component>
+      {%- endif -%}
+
+      {%- if detail_blocks.size > 0 -%}
+        <div class="leash-faq__list leash-main__details">
+          {%- for block in detail_blocks -%}
+            <details class="leash-faq__item" {{ block.shopify_attributes }}>
+              <summary>
+                {{ block.settings.title | escape }}
+                {% render 'leash-icon', icon: 'plus', class: 'leash-faq__plus' %}
+                {% render 'leash-icon', icon: 'minus', class: 'leash-faq__minus' %}
+              </summary>
+              <div class="leash-faq__answer">{{ block.settings.content }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .leash-main__grid {
+    max-width: var(--leash-container);
+    margin-inline: auto;
+    padding: 32px var(--leash-gutter) 80px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'gallery head' 'gallery info';
+    grid-template-rows: auto 1fr;
+    column-gap: 48px;
+    row-gap: 20px;
+    align-items: start;
+  }
+
+  .leash-main__head {
+    grid-area: head;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .leash-main__gallery {
+    grid-area: gallery;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .leash-main__info {
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  @media (min-width: 960px) {
+    .leash-main__gallery {
+      position: sticky;
+      top: calc(var(--header-height, 96px) + 20px);
+    }
+  }
+
+  @media (max-width: 899px) {
+    .leash-main__grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'head' 'gallery' 'info';
+      grid-template-rows: auto;
+      row-gap: 20px;
+      padding-block-start: 20px;
+    }
+  }
+
+  .leash-main__rating {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .leash-main__rating-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--leash-ink-900);
+    text-decoration: none;
+  }
+
+  .leash-main__rating-count {
+    font: 600 14px/1 var(--leash-font-body);
+  }
+
+  .leash-main__rating-divider {
+    width: 1px;
+    height: 16px;
+    background: var(--leash-border-default);
+  }
+
+  .leash-main__parents {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 13px/1.2 var(--leash-font-body);
+    color: var(--leash-ink-500);
+  }
+
+  .leash-main__avatars {
+    display: inline-flex;
+  }
+
+  .leash-main__avatars span {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--leash-cream-100);
+    background: var(--leash-golden-300);
+  }
+
+  .leash-main__avatars span + span {
+    margin-inline-start: -7px;
+    background: var(--leash-cream-300);
+  }
+
+  .leash-main__avatars span:last-child {
+    background: #c28a3e;
+  }
+
+  .leash-main__parents-short {
+    display: none;
+  }
+
+  .leash-main__title {
+    margin: 0;
+    font: 500 44px/1.05 var(--leash-font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .leash-main__badge {
+    align-self: flex-start;
+    max-width: 100%;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: var(--leash-golden-100);
+    font: 600 clamp(10.5px, 3.3vw, 13px) / 1.3 var(--leash-font-body);
+    white-space: nowrap;
+  }
+
+  .leash-main__badge svg {
+    width: 1.2em;
+    height: 1.2em;
+    flex: none;
+    color: var(--leash-golden-600);
+  }
+
+  .leash-main__badge-short {
+    display: none;
+  }
+
+  @media (max-width: 560px) {
+    .leash-main__rating {
+      gap: 8px;
+      --leash-star-size: 15px;
+    }
+
+    .leash-main__rating-count {
+      font-size: 13px;
+    }
+
+    .leash-main__parents {
+      font-size: 12px;
+    }
+
+    .leash-main__avatars,
+    .leash-main__parents-long {
+      display: none;
+    }
+
+    .leash-main__parents-short {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .leash-main__badge-long {
+      display: none;
+    }
+
+    .leash-main__badge-short {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .leash-main__rating {
+      --leash-star-size: 14px;
+    }
+
+    .leash-main__rating-count {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .leash-main__title {
+      font-size: 36px;
+      line-height: 1.08;
+    }
+  }
+
+  .leash-main__stage {
+    position: relative;
+  }
+
+  .leash-main__slides {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: var(--leash-radius-xl);
+    background: #fff;
+  }
+
+  .leash-main__slides::-webkit-scrollbar {
+    display: none;
+  }
+
+  .leash-main__slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+
+  .leash-main__slide-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .leash-main__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .leash-main__arrow--prev {
+    inset-inline-start: 14px;
+  }
+
+  .leash-main__arrow--next {
+    inset-inline-end: 14px;
+  }
+
+  .leash-main__thumbs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .leash-main__thumb {
+    padding: 0;
+    border: 0;
+    border-radius: var(--leash-radius-md);
+    background: #fff;
+    outline: 1.5px solid transparent;
+    outline-offset: 2px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .leash-main__thumb[aria-current='true'] {
+    outline-color: var(--leash-ink-900);
+  }
+
+  .leash-main__thumb-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .leash-main__intro {
+    font: 400 16px/1.55 var(--leash-font-body);
+    color: var(--leash-ink-500);
+    text-wrap: pretty;
+  }
+
+  .leash-main__intro p {
+    margin: 0;
+  }
+
+  .leash-main__intro strong {
+    font-weight: 700;
+    color: var(--leash-ink-900);
+  }
+
+  .leash-main__bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .leash-main__bullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font: 400 15px/1.45 var(--leash-font-body);
+    color: var(--leash-ink-500);
+  }
+
+  .leash-main__bullet strong {
+    font-weight: 700;
+    color: var(--leash-ink-900);
+  }
+
+  .leash-main__bullet-icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    margin-block-start: 2px;
+    color: var(--leash-golden-600);
+  }
+
+  .leash-bundle__form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .leash-bundle__options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 12px 0 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .leash-bundle__option {
+    position: relative;
+    border: 1.5px solid var(--leash-border-default);
+    border-radius: var(--leash-radius-lg);
+    background: var(--leash-cream-50);
+    transition: border-color 200ms var(--leash-ease), box-shadow 200ms var(--leash-ease);
+  }
+
+  .leash-bundle__option:has(.leash-bundle__radio:checked) {
+    border-color: var(--leash-ink-900);
+    box-shadow: 0 0 0 1px var(--leash-ink-900);
+  }
+
+  .leash-bundle__option:has(.leash-bundle__radio:focus-visible) {
+    box-shadow: 0 0 0 1px var(--leash-ink-900), 0 0 0 4px rgb(194 138 62 / 0.35);
+  }
+
+  .leash-bundle__tag {
+    position: absolute;
+    top: -13px;
+    inset-inline-end: 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--leash-ink-900);
+    color: var(--leash-cream-50);
+    font: 700 12px/1 var(--leash-font-body);
+    white-space: nowrap;
+  }
+
+  .leash-bundle__header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    cursor: pointer;
+  }
+
+  .leash-bundle__radio {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    margin: 0;
+    border: 1.5px solid var(--leash-ink-500);
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .leash-bundle__radio:checked {
+    border-color: var(--leash-ink-900);
+  }
+
+  .leash-bundle__radio:checked::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--leash-ink-900);
+  }
+
+  .leash-bundle__summary {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .leash-bundle__title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .leash-bundle__title {
+    font: 700 16px/1.2 var(--leash-font-body);
+  }
+
+  .leash-bundle__desc {
+    font: 500 13px/1.3 var(--leash-font-body);
+    color: var(--leash-ink-500);
+  }
+
+  .leash-bundle__prices {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+  }
+
+  .leash-bundle__price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    font: 700 22px/1 var(--leash-font-body);
+    color: var(--leash-danger);
+  }
+
+  .leash-bundle__unit {
+    font: 500 12px/1 var(--leash-font-body);
+    color: var(--leash-ink-500);
+  }
+
+  .leash-bundle__compare {
+    font: 500 13px/1 var(--leash-font-body);
+    color: var(--leash-ink-500);
+  }
+
+  .leash-bundle__leashes {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    margin-inline: 50px 16px;
+    padding: 12px 0 18px;
+    border-block-start: 1px solid var(--leash-border-subtle);
+  }
+
+  .leash-bundle__option:has(.leash-bundle__radio:checked) .leash-bundle__leashes {
+    display: flex;
+  }
+
+  .leash-bundle__leash {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .leash-bundle__leash-label {
+    float: inline-start;
+    padding: 0;
+    font: 500 14px/1.3 var(--leash-font-body);
+    color: var(--leash-ink-500);
+  }
+
+  .leash-bundle__leash-label strong {
+    font-weight: 700;
+    color: var(--leash-ink-900);
+  }
+
+  .leash-bundle__swatches {
+    display: flex;
+    gap: 10px;
+    margin-inline-start: auto;
+  }
+
+  .leash-bundle__swatch-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .leash-bundle__swatch {
+    width: 34px;
+    height: 34px;
+    display: block;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--leash-border-default);
+    cursor: pointer;
+    transition: box-shadow 200ms var(--leash-ease);
+  }
+
+  .leash-bundle__swatch img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .leash-bundle__swatch-input:checked + .leash-bundle__swatch {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px var(--leash-ink-900);
+  }
+
+  .leash-bundle__swatch-input:focus-visible + .leash-bundle__swatch {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px rgb(194 138 62 / 0.6);
+  }
+
+  .leash-bundle__swatch-input:disabled + .leash-bundle__swatch {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .leash-bundle__submit {
+    width: 100%;
+    min-height: 76px;
+    margin-block-start: 8px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--leash-ink-900);
+    color: var(--leash-cream-50);
+    cursor: pointer;
+    transition: transform 120ms var(--leash-ease);
+  }
+
+  .leash-bundle__submit:active {
+    transform: scale(0.98);
+  }
+
+  .leash-bundle__submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .leash-bundle__submit svg {
+    width: 1.15em;
+    height: 1.15em;
+  }
+
+  .leash-bundle__submit-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 17px/1.2 var(--leash-font-body);
+  }
+
+  .leash-bundle__ship {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    font: 500 clamp(11px, 3.2vw, 13px) / 1.2 var(--leash-font-body);
+    color: var(--leash-cream-300);
+  }
+
+  .leash-bundle__status {
+    margin: 0;
+    font: 500 14px/1.4 var(--leash-font-body);
+    color: var(--leash-danger);
+    text-align: center;
+  }
+
+  .leash-bundle__status:empty {
+    display: none;
+  }
+
+  .leash-main__trust {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 600 14px/1.3 var(--leash-font-body);
+  }
+
+  .leash-main__trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .leash-main__trust svg {
+    width: 20px;
+    height: 20px;
+    color: var(--leash-golden-600);
+  }
+
+  .leash-main__payments {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .leash-main__payments svg {
+    display: block;
+    width: 38px;
+    height: 24px;
+  }
+
+  .leash-main__mini {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .leash-main__mini-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .leash-main__mini-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .leash-main__mini-track {
+    flex: 1;
+    min-width: 0;
+    gap: 12px;
+    padding: 0;
+  }
+
+  .leash-main__mini-card {
+    flex: 0 0 calc((100% - 12px) / 2);
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid var(--leash-border-subtle);
+    border-radius: var(--leash-radius-md);
+    background: #fff;
+    scroll-snap-align: start;
+    --leash-star-size: 16px;
+  }
+
+  .leash-main__mini-text {
+    margin: 0;
+    font: 400 13px/1.45 var(--leash-font-body);
+    color: var(--leash-ink-700);
+  }
+
+  .leash-main__mini-name {
+    margin-block-start: auto;
+    font: 700 12px/1.3 var(--leash-font-body);
+  }
+
+  .leash-main__excellent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--leash-ink-900);
+    text-decoration: none;
+    font: 700 15px/1 var(--leash-font-body);
+  }
+
+  .leash-main__excellent > span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .leash-main__details {
+    margin-block-start: 0;
+  }
+
+  .leash-main__details summary {
+    padding-block: 18px;
+    font-size: 15px;
+  }
+
+  .leash-main__details .leash-faq__answer {
+    padding-block-end: 18px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Leash product",
+  "class": "leash-main-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Rating row"
+    },
+    {
+      "type": "text",
+      "id": "rating_count",
+      "label": "Number of reviews",
+      "default": "378"
+    },
+    {
+      "type": "text",
+      "id": "parents_long",
+      "label": "Social proof text",
+      "default": "9,120+ happy dog parents"
+    },
+    {
+      "type": "text",
+      "id": "parents_short",
+      "label": "Social proof text on small phones",
+      "info": "Shown under 360px wide so the row stays on one line.",
+      "default": "9,120+ dog parents"
+    },
+    {
+      "type": "text",
+      "id": "badge_long",
+      "label": "Donation badge",
+      "default": "3% of every order goes to dog shelters across the USA"
+    },
+    {
+      "type": "text",
+      "id": "badge_short",
+      "label": "Donation badge on phones",
+      "default": "3% of each order helps US dog shelters"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro text",
+      "default": "<p>Your dog stays close and calm, your hands stay free. Made for <strong>daily walks</strong>, <strong>running</strong>, <strong>hiking</strong> and <strong>stroller walks</strong>.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Bundles"
+    },
+    {
+      "type": "paragraph",
+      "content": "Per-leash prices below are shown on the page only. Create a matching quantity discount in Shopify so the cart charges them."
+    },
+    {
+      "type": "select",
+      "id": "default_bundle",
+      "label": "Preselected bundle",
+      "options": [
+        { "value": "1", "label": "1 leash" },
+        { "value": "2", "label": "2 leashes" },
+        { "value": "3", "label": "3 leashes" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "text",
+      "id": "tier_1_title",
+      "label": "Bundle 1 title",
+      "default": "1 leash"
+    },
+    {
+      "type": "text",
+      "id": "tier_1_text",
+      "label": "Bundle 1 description",
+      "default": "For you and your dog"
+    },
+    {
+      "type": "text",
+      "id": "tier_1_tag",
+      "label": "Bundle 1 tag"
+    },
+    {
+      "type": "text",
+      "id": "tier_2_title",
+      "label": "Bundle 2 title",
+      "default": "2 leashes"
+    },
+    {
+      "type": "text",
+      "id": "tier_2_text",
+      "label": "Bundle 2 description",
+      "default": "One for each dog or each walker"
+    },
+    {
+      "type": "text",
+      "id": "tier_2_tag",
+      "label": "Bundle 2 tag",
+      "default": "Most popular"
+    },
+    {
+      "type": "number",
+      "id": "tier_2_off",
+      "label": "Bundle 2: amount off each leash",
+      "info": "In store currency. 10 turns $59.99 into $49.99.",
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "tier_3_title",
+      "label": "Bundle 3 title",
+      "default": "3 leashes"
+    },
+    {
+      "type": "text",
+      "id": "tier_3_text",
+      "label": "Bundle 3 description",
+      "default": "The whole family walks hands-free"
+    },
+    {
+      "type": "text",
+      "id": "tier_3_tag",
+      "label": "Bundle 3 tag",
+      "default": "Best value"
+    },
+    {
+      "type": "number",
+      "id": "tier_3_off",
+      "label": "Bundle 3: amount off each leash",
+      "info": "In store currency. 15 turns $59.99 into $44.99.",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Add to cart and trust"
+    },
+    {
+      "type": "text",
+      "id": "ship_fallback",
+      "label": "Shipping line before the date loads",
+      "default": "Ships within 1–2 business days"
+    },
+    {
+      "type": "text",
+      "id": "trust_1",
+      "label": "Trust item 1",
+      "default": "90-day money-back guarantee"
+    },
+    {
+      "type": "text",
+      "id": "trust_2",
+      "label": "Trust item 2",
+      "default": "Free shipping"
+    },
+    {
+      "type": "text",
+      "id": "trust_3",
+      "label": "Trust item 3",
+      "default": "1-year warranty"
+    },
+    {
+      "type": "text",
+      "id": "rating_label",
+      "label": "Rating word under mini reviews",
+      "default": "Excellent"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bullet",
+      "name": "Bullet",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Bold start" },
+        { "type": "text", "id": "text", "label": "Rest of the line" }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Mini review",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "textarea", "id": "text", "label": "Review" },
+        { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 }
+      ]
+    },
+    {
+      "type": "detail",
+      "name": "Detail row",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "richtext", "id": "content", "label": "Content" }
+      ]
+    }
+  ]
+}
+{% endschema %}

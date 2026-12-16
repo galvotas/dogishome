@@ -1,0 +1,139 @@
+{% comment %}
+  Section contract.
+  Review summary (rating word, stars, review count) beside a swipeable review carousel
+  with arrows and dots. Reviews are merchant-entered blocks; untick "Verified" for any
+  review that is not from a verified buyer (for example the owner's own review).
+  The wrapper id "leash-reviews" is the target of the rating links in the main section.
+  @example
+  <!-- Add "Leash reviews" and add one Review block per review. -->
+{% endcomment %}
+
+{% render 'leash-styles' %}
+<script type="module" src="{{ 'leash-product.js' | asset_url }}"></script>
+
+<div class="leash leash-reviews{% if section.settings.background == 'cream-200' %} leash--cream-200{% endif %}" id="leash-reviews">
+  <div class="leash__container">
+    <div class="leash-reviews__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="leash__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+      <h2 class="leash__h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="leash__sub">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="leash-reviews__top">
+      <div class="leash-reviews__score">
+        <span class="leash-reviews__label">{{ section.settings.rating_label | escape }}</span>
+        <span class="leash__stars" aria-hidden="true">
+          {%- for i in (1..5) -%}<span class="leash__star">★</span>{%- endfor -%}
+        </span>
+        <span class="leash-reviews__based">
+          {{- 'leash.based_on_html' | t: number: section.settings.rating_count -}}
+        </span>
+      </div>
+
+      <leash-carousel-component class="leash-reviews__carousel">
+        <ul class="leash-track" ref="track" aria-label="{{ 'leash.reviews_label' | t }}">
+          {%- for block in section.blocks -%}
+            <li class="leash-review" ref="slides[]" {{ block.shopify_attributes }}>
+              <div class="leash-review__top">
+                <span class="leash__stars" role="img" aria-label="{{ 'leash.rating' | t: rating: block.settings.rating }}">
+                  {%- for i in (1..5) -%}
+                    <span class="leash__star{% if i > block.settings.rating %} leash__star--off{% endif %}" aria-hidden="true">★</span>
+                  {%- endfor -%}
+                </span>
+                {%- if block.settings.verified -%}
+                  <span class="leash-review__verified">
+                    {%- render 'leash-icon', icon: 'check-circle' -%}
+                    {{- 'leash.verified' | t -}}
+                  </span>
+                {%- endif -%}
+              </div>
+              <p class="leash-review__text">{{ block.settings.text | escape }}</p>
+              <span class="leash-review__name">{{ block.settings.name | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="leash-nav">
+          <button type="button" class="leash__icon-btn" ref="prev" on:click="/prev" aria-label="{{ 'leash.previous_review' | t }}">
+            {% render 'leash-icon', icon: 'chevron-left' %}
+          </button>
+          <div class="leash-nav__dots">
+            {%- for block in section.blocks -%}
+              <button
+                type="button"
+                class="leash-nav__dot"
+                ref="dots[]"
+                data-index="{{ forloop.index0 }}"
+                on:click="/goToDot"
+                aria-label="{{ 'leash.show_review' | t: number: forloop.index }}"
+                {% if forloop.first %}aria-current="true"{% endif %}
+              ></button>
+            {%- endfor -%}
+          </div>
+          <button type="button" class="leash__icon-btn" ref="next" on:click="/next" aria-label="{{ 'leash.next_review' | t }}">
+            {% render 'leash-icon', icon: 'chevron-right' %}
+          </button>
+        </div>
+      </leash-carousel-component>
+    </div>
+
+    {%- if section.settings.note != blank -%}
+      <span class="leash-reviews__note">{{ section.settings.note | escape }}</span>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .leash-reviews__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 620px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Leash reviews",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "cream-100", "label": "Light cream" },
+        { "value": "cream-200", "label": "Darker cream" }
+      ],
+      "default": "cream-100"
+    },
+    { "type": "text", "id": "eyebrow", "label": "Small label above heading", "default": "Reviews" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved by dogs. Even more by their humans." },
+    { "type": "textarea", "id": "text", "label": "Subheading" },
+    { "type": "text", "id": "rating_label", "label": "Rating word", "default": "Excellent" },
+    { "type": "text", "id": "rating_count", "label": "Number of reviews", "default": "378" },
+    { "type": "text", "id": "note", "label": "Note under reviews" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "textarea", "id": "text", "label": "Review" },
+        { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified buyer",
+          "info": "Untick for reviews by the team or anyone not a verified buyer.",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Leash reviews", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}
