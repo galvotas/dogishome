@@ -379,6 +379,8 @@
     "previous_image": "Previous image",
     "next_image": "Next image",
     "show_image": "Show image {{ number }}",
+    "previous_thumbnails": "Scroll thumbnails back",
+    "next_thumbnails": "Scroll thumbnails forward",
     "choose_bundle": "Choose how many leashes",
     "save": "Save {{ amount }}",
     "per_leash": "/leash",

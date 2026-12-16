@@ -13,6 +13,9 @@ const ADDED_STATE_DURATION = 2200;
  * @property {HTMLButtonElement} [prev] - Previous button.
  * @property {HTMLButtonElement} [next] - Next button.
  * @property {HTMLButtonElement[]} [dots] - Dot or thumbnail buttons, one per slide.
+ * @property {HTMLElement} [thumbTrack] - Scrolling row of gallery thumbnails.
+ * @property {HTMLButtonElement} [thumbPrev] - Scrolls the thumbnail row back.
+ * @property {HTMLButtonElement} [thumbNext] - Scrolls the thumbnail row forward.
  * @extends Component<LeashCarouselRefs>
  */
 class LeashCarouselComponent extends Component {
@@ -23,6 +26,9 @@ class LeashCarouselComponent extends Component {
 
   /** @type {number} */
   #frame = 0;
+
+  /** @type {number} Slide whose thumbnail was last scrolled into view. */
+  #lastIndex = -1;
 
   connectedCallback() {
     super.connectedCallback();
@@ -45,6 +51,7 @@ class LeashCarouselComponent extends Component {
     this.#controller = new AbortController();
     const { signal } = this.#controller;
     this.refs.track.addEventListener('scroll', () => this.#schedule(), { passive: true, signal });
+    this.refs.thumbTrack?.addEventListener('scroll', () => this.#schedule(), { passive: true, signal });
     window.addEventListener('resize', () => this.#schedule(), { passive: true, signal });
     this.#update();
   }
@@ -78,6 +85,7 @@ class LeashCarouselComponent extends Component {
     for (const [i, dot] of (this.refs.dots ?? []).entries()) {
       dot.setAttribute('aria-current', i === index ? 'true' : 'false');
     }
+    this.#updateThumbs(index);
   }
 
   /** @param {number} index */
@@ -99,6 +107,54 @@ class LeashCarouselComponent extends Component {
     const target = event.target;
     if (!(target instanceof HTMLElement)) return;
     this.goTo(Number(target.dataset.index) || 0);
+  }
+
+  /**
+   * Shows the thumbnail arrows only when the row overflows, and keeps the
+   * active slide's thumbnail in view.
+   * @param {number} index - The active slide.
+   */
+  #updateThumbs(index) {
+    const track = this.refs.thumbTrack;
+    if (!track) return;
+    const room = track.scrollWidth - track.clientWidth;
+    const overflow = room > 1;
+    const start = Math.abs(track.scrollLeft);
+    if (this.refs.thumbPrev) {
+      this.refs.thumbPrev.hidden = !overflow;
+      this.refs.thumbPrev.disabled = start <= 1;
+    }
+    if (this.refs.thumbNext) {
+      this.refs.thumbNext.hidden = !overflow;
+      this.refs.thumbNext.disabled = start >= room - 1;
+    }
+    if (index === this.#lastIndex) return;
+    this.#lastIndex = index;
+    const thumb = this.refs.dots?.[index];
+    if (!thumb || !overflow) return;
+    const trackBox = track.getBoundingClientRect();
+    const thumbBox = thumb.getBoundingClientRect();
+    if (thumbBox.left < trackBox.left) {
+      track.scrollBy({ left: thumbBox.left - trackBox.left - 4, behavior: 'smooth' });
+    } else if (thumbBox.right > trackBox.right) {
+      track.scrollBy({ left: thumbBox.right - trackBox.right + 4, behavior: 'smooth' });
+    }
+  }
+
+  thumbsPrev() {
+    this.#scrollThumbs(-1);
+  }
+
+  thumbsNext() {
+    this.#scrollThumbs(1);
+  }
+
+  /** @param {number} sign - -1 to go back, 1 to go forward. */
+  #scrollThumbs(sign) {
+    const track = this.refs.thumbTrack;
+    if (!track) return;
+    const direction = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
+    track.scrollBy({ left: sign * direction * track.clientWidth * 0.8, behavior: 'smooth' });
   }
 }
 

@@ -358,6 +358,8 @@
     "previous_image": "Previous image",
     "next_image": "Next image",
     "show_image": "Show image {{ number }}",
+    "previous_thumbnails": "Scroll thumbnails back",
+    "next_thumbnails": "Scroll thumbnails forward",
     "choose_bundle": "Choose how many leashes",
     "save": "Save {{ amount }}",
     "per_leash": "/leash",
@@ -468,7 +470,16 @@
       "legal": "Legal"
     },
     "cart": {
-      "title": "Your cart",
+      "title": "Your Cart",
+      "items_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      },
+      "free_shipping_unlocked": "Free shipping unlocked",
+      "shipping": "Shipping",
+      "shipping_free": "FREE",
+      "total": "Total",
+      "saved_today": "Today you saved",
       "close": "Close cart",
       "tiers_label": "Bundle discounts",
       "tier_1": "1 bed: {{ price }}",
