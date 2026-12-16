@@ -1,0 +1,690 @@
+{
+  "sections": {
+    "main": {
+      "type": "leash-main",
+      "blocks": {
+        "bullet_1": {
+          "type": "bullet",
+          "settings": {
+            "title": "Hands-free waist belt",
+            "text": "for running, strollers and daily walks"
+          }
+        },
+        "bullet_2": {
+          "type": "bullet",
+          "settings": {
+            "title": "Keeps your dog close by your side,",
+            "text": "so they walk calmer and don't run ahead and pull"
+          }
+        },
+        "bullet_3": {
+          "type": "bullet",
+          "settings": {
+            "title": "Extra close-control handle",
+            "text": "to keep your dog right next to you"
+          }
+        },
+        "bullet_4": {
+          "type": "bullet",
+          "settings": {
+            "title": "Waist bag with poop bag dispenser",
+            "text": "for phone, keys and treats"
+          }
+        },
+        "bullet_5": {
+          "type": "bullet",
+          "settings": {
+            "title": "Reflective stitching",
+            "text": "so cars see you on night walks"
+          }
+        },
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "name": "Antanas, co-founder",
+            "text": "My dog walks felt like a job I hated doing, but with this leash I noticed my dog pulling much less compared to the previous long leash I used + I keep my hands in pockets when it’s cold now. Great invention",
+            "rating": 5
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "name": "Brendan W.",
+            "text": "This leash offers both style and substance; it’s perfect for my needs and my dog’s energy levels. I feel confident every time we head out!",
+            "rating": 5
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "name": "Abigail L.",
+            "text": "I admire the craftsmanship of this leash; it’s unmatched in reliability and durability compared to my previous leashes. It’s become an essential part of our routine!",
+            "rating": 5
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "name": "Zane G.",
+            "text": "This is my go-to leash for durability and style during all our outdoor adventures. Everyone loves the color, and I can’t recommend it enough!",
+            "rating": 5
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "name": "Yara J.",
+            "text": "The comfortable grip gives me excellent control during our walks, and I love the adjustable length for those days when my dog wants to roam a bit!",
+            "rating": 5
+          }
+        },
+        "review_6": {
+          "type": "review",
+          "settings": {
+            "name": "Walter R.",
+            "text": "This leash is a game-changer for our outdoor adventures. It’s strong enough for my energetic dog and stylish enough to turn heads. We love it!",
+            "rating": 5
+          }
+        },
+        "review_7": {
+          "type": "review",
+          "settings": {
+            "name": "Ju Won L",
+            "text": "Comfortable grip gives me excellent control over my Toller - same with the adjustment for distance.",
+            "rating": 5
+          }
+        },
+        "detail_1": {
+          "type": "detail",
+          "settings": {
+            "title": "Product details & care",
+            "content": "<p>Nylon leash with a shock-absorbing bungee section and reflective stitching.</p><p>Adjustable waist belt with a waist bag and built-in poop bag dispenser.</p><p>Two padded handles: one at the belt, one near the clip for close control.</p><p>360° swivel metal clip and a D-ring for extra accessories.</p><p>Care: [add care instructions].</p>"
+          }
+        },
+        "detail_2": {
+          "type": "detail",
+          "settings": {
+            "title": "Why buy more than one?",
+            "content": "<p>One for every dog: walk two dogs hands-free at the same time.</p><p>One for every walker: you and your partner both get your hands back.</p><p>Keep a spare: one in the car or at the cottage, ready to go.</p><p>Save more: every leash is $49.99 when you buy 2 and $44.99 when you buy 3.</p>"
+          }
+        },
+        "detail_3": {
+          "type": "detail",
+          "settings": {
+            "title": "Shipping & easy returns",
+            "content": "<p>Free shipping on every order. Orders ship within 1–2 business days.</p><p>Not the right fit? Return it within 90 days for a full refund.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "bullet_1",
+        "bullet_2",
+        "bullet_3",
+        "bullet_4",
+        "bullet_5",
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "review_6",
+        "review_7",
+        "detail_1",
+        "detail_2",
+        "detail_3"
+      ],
+      "settings": {
+        "reviews_anchor": "reviews"
+      }
+    },
+    "problem": {
+      "type": "leash-cards",
+      "settings": {
+        "background": "cream-200",
+        "heading": "Love your dog. Not the tug of war.",
+        "text": "A walk with your dog should be the best part of the day, not a fight with the leash."
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "alt": "Dog pulling sideways on the leash on a city street",
+            "title": "Pulling on your arm",
+            "text": "Every squirrel or other dog turns the walk into a fight, and your shoulder pays for it.",
+            "image": "shopify://shop_images/leash-problem-pulling.jpg"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "alt": "Owner holding a dog on a leash outside a coffee kiosk",
+            "title": "Never enough hands",
+            "text": "Leash, phone, keys, coffee and poop bags. Something always ends up on the ground.",
+            "image": "shopify://shop_images/leash-problem-hands.jpg"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "alt": "Close-up of a hand gripping a tight dog leash",
+            "title": "Running is a struggle",
+            "text": "A normal leash swings and jerks, so you never find your rhythm.",
+            "image": "shopify://shop_images/leash-problem-grip.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ]
+    },
+    "uses": {
+      "type": "leash-cards",
+      "settings": {
+        "background": "cream-100",
+        "eyebrow": "Hands-free freedom",
+        "heading": "One leash. Every kind of walk.",
+        "text": "Your dog stays close. Your hands stay free for whatever the day brings.",
+        "closing": "More freedom for your dog. Both hands free for you."
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "alt": "Woman running in the rain with her small dog",
+            "title": "Running & jogging",
+            "text": "Swing your arms freely and keep your pace while the bungee takes the tugs.",
+            "image": "shopify://shop_images/leash-use-running.jpg"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "alt": "Baby in a stroller with a dog walking right behind",
+            "title": "Stroller walks",
+            "text": "Both hands on the stroller. Your dog walks safely right next to you.",
+            "image": "shopify://shop_images/leash-use-stroller.jpg"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "alt": "Woman on a relaxed walk with her dog",
+            "title": "Everyday walks",
+            "text": "Hold a coffee, answer the phone or pick up after your dog without letting go.",
+            "image": "shopify://shop_images/leash-use-walk.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ]
+    },
+    "benefits": {
+      "type": "leash-split",
+      "settings": {
+        "background": "cream-200",
+        "media_position": "left",
+        "ratio": "1:1",
+        "alt": "The hands-free leash set in gray: waist bag, bungee leash and handles",
+        "eyebrow": "Why dogs and humans love it",
+        "heading": "Everything your dog needs. Everything your hands want.",
+        "lead": "A leash, a control handle and a walking bag in one simple set, made for active dog parents.",
+        "lead_style": "regular",
+        "image": "shopify://shop_images/leash-gray.jpg"
+      },
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "hand",
+            "title": "Hands-free waist belt",
+            "text": "The adjustable belt sits on your hips, so the pull goes to your core, not your arm."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "activity",
+            "title": "Shock-absorbing bungee",
+            "text": "The elastic part softens sudden pulls. Gentler for you and for your dog's neck."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "grip",
+            "title": "Extra close-control handle",
+            "text": "A second padded handle near the clip. Grab it to keep your dog right by your side when crossing the road or passing other dogs."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "package",
+            "title": "Waist bag with poop bag dispenser",
+            "text": "Pockets for your phone, keys, cards and treats, plus a built-in dispenser for poop bags."
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "moon",
+            "title": "Reflective & tangle-free",
+            "text": "Reflective stitching for early mornings and late evenings. The 360° swivel clip stops the leash from twisting."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5"
+      ]
+    },
+    "reviews": {
+      "type": "dih-reviews",
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "Loved by dogs. Even more by their humans.",
+        "summary_label": "Excellent",
+        "rating": 5,
+        "count_prefix": "Based on",
+        "count_text": "378 reviews",
+        "footnote": "Based on 378 reviews. Showing our 5-star reviews.",
+        "anchor": "reviews",
+        "background": "cream-100",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
+      "blocks": {
+        "review_1": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "",
+            "text": "My dog walks felt like a job I hated doing, but with this leash I noticed my dog pulling much less compared to the previous long leash I used + I keep my hands in pockets when it’s cold now. Great invention",
+            "name": "Antanas, co-founder",
+            "date": "",
+            "verified": false
+          }
+        },
+        "review_2": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "",
+            "text": "This leash offers both style and substance; it’s perfect for my needs and my dog’s energy levels. I feel confident every time we head out!",
+            "name": "Brendan W.",
+            "date": "",
+            "verified": true
+          }
+        },
+        "review_3": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "",
+            "text": "I admire the craftsmanship of this leash; it’s unmatched in reliability and durability compared to my previous leashes. It’s become an essential part of our routine!",
+            "name": "Abigail L.",
+            "date": "",
+            "verified": true
+          }
+        },
+        "review_4": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "",
+            "text": "This is my go-to leash for durability and style during all our outdoor adventures. Everyone loves the color, and I can’t recommend it enough!",
+            "name": "Zane G.",
+            "date": "",
+            "verified": true
+          }
+        },
+        "review_5": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "",
+            "text": "The comfortable grip gives me excellent control during our walks, and I love the adjustable length for those days when my dog wants to roam a bit!",
+            "name": "Yara J.",
+            "date": "",
+            "verified": true
+          }
+        },
+        "review_6": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "",
+            "text": "This leash is a game-changer for our outdoor adventures. It’s strong enough for my energetic dog and stylish enough to turn heads. We love it!",
+            "name": "Walter R.",
+            "date": "",
+            "verified": true
+          }
+        },
+        "review_7": {
+          "type": "_dih-review",
+          "settings": {
+            "rating": 5,
+            "title": "",
+            "text": "Comfortable grip gives me excellent control over my Toller - same with the adjustment for distance.",
+            "name": "Ju Won L",
+            "date": "",
+            "verified": true
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "review_6",
+        "review_7"
+      ]
+    },
+    "comparison": {
+      "type": "leash-comparison",
+      "settings": {
+        "background": "cream-200",
+        "heading": "Not just another leash.",
+        "text": "The control of a short leash. The freedom of hands-free. No more choosing between the two.",
+        "ours": "Dog is Home",
+        "other_1": "Regular leash",
+        "other_2": "Retractable leash"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "feature": "Both hands free",
+            "other_1": "no",
+            "other_2": "no"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "feature": "Bungee absorbs sudden pulls",
+            "other_1": "no",
+            "other_2": "no"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "feature": "Extra handle to keep your dog close",
+            "other_1": "no",
+            "other_2": "no"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "feature": "Pockets for phone, keys & poop bags",
+            "other_1": "no",
+            "other_2": "no"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "feature": "Reflective for night walks",
+            "other_1": "yes",
+            "other_2": "no"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "feature": "Made for running & stroller walks",
+            "other_1": "no",
+            "other_2": "no"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ]
+    },
+    "groomer": {
+      "type": "dih-media-text",
+      "settings": {
+        "eyebrow": "Groomer approved",
+        "heading": "Made for dogs. Built for active humans.",
+        "image": "shopify://shop_images/leash-groomer.jpg",
+        "image_ratio": "4 / 3",
+        "focal_point": "",
+        "image_position": "left",
+        "mobile_image": "under_heading",
+        "background": "cream-100",
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      },
+      "blocks": {
+        "lead": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "lead",
+            "text": "<p>Picked and tested by a certified dog groomer.</p>"
+          }
+        },
+        "body_1": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "body",
+            "text": "<p>As a certified groomer, our co-founder Diana works with dogs every day and knows how much a hard pull on the leash can stress them.</p>"
+          }
+        },
+        "body_2": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "body",
+            "text": "<p>From the soft bungee that takes the shock out of every pull to the extra handle for close control, every detail was chosen with both dogs and their humans in mind.</p>"
+          }
+        },
+        "quote": {
+          "type": "_dih-quote",
+          "settings": {
+            "quote": "Because a good walk should feel good for both of you.",
+            "name": "Diana B., co-founder",
+            "role": "Certified dog groomer",
+            "badge": "Certified groomer"
+          }
+        }
+      },
+      "block_order": [
+        "lead",
+        "body_1",
+        "body_2",
+        "quote"
+      ]
+    },
+    "mission": {
+      "type": "dih-media-text",
+      "settings": {
+        "eyebrow": "Our mission",
+        "heading": "Because dogs belong wherever we are.",
+        "image": "shopify://shop_images/leash-founders.jpg",
+        "image_ratio": "4 / 5",
+        "focal_point": "50% 70%",
+        "image_position": "right",
+        "mobile_image": "under_heading",
+        "background": "cream-200",
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      },
+      "blocks": {
+        "lead": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "lead",
+            "text": "<p>On the couch. In our beds. On our adventures.</p>"
+          }
+        },
+        "body_1": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "body",
+            "text": "<p>We believe having a dog shouldn't mean choosing between a clean home and spending time with your best friend.</p>"
+          }
+        },
+        "body_2": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "body",
+            "text": "<p>That's why we created Dog is Home — thoughtfully designed essentials that make sharing your space with your dog cleaner, easier and more comfortable.</p>"
+          }
+        },
+        "body_3": {
+          "type": "_dih-text",
+          "settings": {
+            "style": "lead",
+            "text": "<p><em>Because home isn't just a place. It's wherever your dog is.</em></p>"
+          }
+        },
+        "callout": {
+          "type": "_dih-callout",
+          "settings": {
+            "icon": "heart-handshake",
+            "text": "Every purchase helps a dog find their home: we donate 3% of our profits to dog shelters across the USA, Canada and Australia."
+          }
+        }
+      },
+      "block_order": [
+        "lead",
+        "body_1",
+        "body_2",
+        "body_3",
+        "callout"
+      ]
+    },
+    "faq": {
+      "type": "dih-faq",
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "Everything you need to know",
+        "background": "cream-100",
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      },
+      "blocks": {
+        "question_1": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Will it help with a dog that pulls?",
+            "content": "<p>Yes. The leash keeps your dog close to your side, so there is no long slack to run ahead and pull. Many dogs walk calmer this way. For even more control, use the extra handle near the clip.</p>",
+            "open": true
+          }
+        },
+        "question_2": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Can I use it for running?",
+            "content": "<p>Yes. That is what it was made for. The belt sits on your hips, so your arms are free and the bungee keeps the leash from jerking you.</p>",
+            "open": false
+          }
+        },
+        "question_3": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Can I walk my dog and push a stroller at the same time?",
+            "content": "<p>Yes. Keep both hands on the stroller while your dog walks safely by your side, clipped to your waist.</p>",
+            "open": false
+          }
+        },
+        "question_4": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Will it fit my waist?",
+            "content": "<p>The waist belt is adjustable. [Add the smallest and largest waist size.]</p>",
+            "open": false
+          }
+        },
+        "question_5": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "What size dog is it for?",
+            "content": "<p>[Add the dog weight range the leash is made for.]</p>",
+            "open": false
+          }
+        },
+        "question_6": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "What fits in the waist bag?",
+            "content": "<p>Your phone, keys, cards, treats and poop bags. There is a built-in dispenser so a fresh bag is always ready.</p>",
+            "open": false
+          }
+        },
+        "question_7": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Is it safe for night walks?",
+            "content": "<p>Yes. Reflective stitching catches car headlights, so you and your dog are easier to see in the dark.</p>",
+            "open": false
+          }
+        },
+        "question_8": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "Can I mix colors in a bundle?",
+            "content": "<p>Yes. When you pick 2 or 3 leashes, you can choose a color for each one.</p>",
+            "open": false
+          }
+        },
+        "question_9": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "When will my order arrive?",
+            "content": "<p>Shipping is free. Orders ship within 1–2 business days and usually arrive within 5–9 days.</p>",
+            "open": false
+          }
+        },
+        "question_10": {
+          "type": "_dih-accordion-item",
+          "settings": {
+            "heading": "What if it doesn't work for us?",
+            "content": "<p>Return it within 90 days for a full refund. Every leash also comes with a 1-year warranty.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7",
+        "question_8",
+        "question_9",
+        "question_10"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "problem",
+    "uses",
+    "benefits",
+    "reviews",
+    "comparison",
+    "groomer",
+    "mission",
+    "faq"
+  ]
+}

@@ -10,12 +10,6 @@
 {% endcomment %}
 
 {% render 'leash-styles' %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Figtree:wght@400;500;600;700&display=swap"
->
 <script type="module" src="{{ 'leash-product.js' | asset_url }}"></script>
 
 {% liquid
@@ -38,7 +32,7 @@
   <div class="leash-main__grid">
     <div class="leash-main__head">
       <div class="leash-main__rating">
-        <a class="leash-main__rating-link" href="#leash-reviews">
+        <a class="leash-main__rating-link" href="#{{ section.settings.reviews_anchor | default: 'reviews' | handleize }}">
           <span class="leash__stars" aria-hidden="true">
             {%- for i in (1..5) -%}<span class="leash__star leash-main__star">★</span>{%- endfor -%}
           </span>
@@ -263,7 +257,12 @@
                               {%- when 'black', 'gray', 'grey', 'blue', 'pink' -%}
                                 {%- assign swatch_key = color_key | replace: 'grey', 'gray' -%}
                                 {%- assign swatch_file = 'leash-swatch-' | append: swatch_key | append: '.jpg' -%}
-                                <img src="{{ swatch_file | asset_url }}" alt="" width="160" height="160" loading="lazy">
+                                {%- assign swatch_image = images[swatch_file] -%}
+                                {%- if swatch_image != blank -%}
+                                  {{ swatch_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+                                {%- elsif variant.featured_image -%}
+                                  {{ variant.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+                                {%- endif -%}
                               {%- else -%}
                                 {%- if variant.featured_image -%}
                                   {{ variant.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
@@ -348,7 +347,7 @@
               {% render 'leash-icon', icon: 'chevron-right' %}
             </button>
           </div>
-          <a class="leash-main__excellent" href="#leash-reviews">
+          <a class="leash-main__excellent" href="#{{ section.settings.reviews_anchor | default: 'reviews' | handleize }}">
             <span>{{ section.settings.rating_label | escape }}</span>
             <span class="leash__stars" aria-hidden="true">
               {%- for i in (1..5) -%}<span class="leash__star">★</span>{%- endfor -%}
@@ -1241,6 +1240,13 @@
       "id": "trust_3",
       "label": "Trust item 3",
       "default": "1-year warranty"
+    },
+    {
+      "type": "text",
+      "id": "reviews_anchor",
+      "label": "Reviews section anchor",
+      "info": "Must match the Anchor setting of the reviews section further down the page.",
+      "default": "reviews"
     },
     {
       "type": "text",

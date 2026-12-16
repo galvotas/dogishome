@@ -8,30 +8,30 @@
 
 {% stylesheet %}
   .leash {
-    --leash-cream-50: #ffffff;
-    --leash-cream-100: #faf7f2;
-    --leash-cream-200: #f2ebe0;
-    --leash-cream-300: #e4d9c8;
-    --leash-ink-900: #1a1714;
-    --leash-ink-700: #3b3530;
-    --leash-ink-500: #6e655c;
-    --leash-ink-300: #b5aba0;
-    --leash-golden-100: #f8ecd6;
-    --leash-golden-300: #e6c185;
-    --leash-golden-600: #9a6a27;
-    --leash-success: #3e6b4f;
-    --leash-success-bg: #e2ede5;
-    --leash-danger: #b3362c;
-    --leash-border-subtle: #eae1d3;
-    --leash-border-default: #d8cbb8;
-    --leash-star: #00b67a;
+    --leash-cream-50: var(--dih-cream-50, #ffffff);
+    --leash-cream-100: var(--dih-cream-100, #faf7f2);
+    --leash-cream-200: var(--dih-cream-200, #f2ebe0);
+    --leash-cream-300: var(--dih-cream-300, #e4d9c8);
+    --leash-ink-900: var(--dih-ink-900, #1a1714);
+    --leash-ink-700: var(--dih-ink-700, #3b3530);
+    --leash-ink-500: var(--dih-ink-500, #6e655c);
+    --leash-ink-300: var(--dih-ink-300, #b5aba0);
+    --leash-golden-100: var(--dih-golden-100, #f8ecd6);
+    --leash-golden-300: var(--dih-golden-300, #e6c185);
+    --leash-golden-600: var(--dih-golden-600, #9a6a27);
+    --leash-success: var(--dih-success, #3e6b4f);
+    --leash-success-bg: var(--dih-success-bg, #e2ede5);
+    --leash-danger: var(--dih-danger, #b3362c);
+    --leash-border-subtle: var(--dih-border-subtle, #eae1d3);
+    --leash-border-default: var(--dih-border-default, #d8cbb8);
+    --leash-star: var(--dih-rating, #00b67a);
     --leash-radius-md: 14px;
     --leash-radius-lg: 24px;
     --leash-radius-xl: 36px;
     --leash-gutter: 24px;
     --leash-container: 1240px;
-    --leash-font-display: 'Newsreader', var(--font-heading--family, Georgia), serif;
-    --leash-font-body: 'Figtree', var(--font-body--family, system-ui), sans-serif;
+    --leash-font-display: var(--dih-font-display, Georgia), serif;
+    --leash-font-body: var(--dih-font-body, system-ui), sans-serif;
     --leash-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
     color: var(--leash-ink-900);

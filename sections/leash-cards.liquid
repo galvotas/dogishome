@@ -37,6 +37,8 @@
                 alt: block.settings.alt,
                 class: 'leash__img'
             }}
+          {%- elsif block.settings.fallback_asset != blank and images[block.settings.fallback_asset] != blank -%}
+            {{ images[block.settings.fallback_asset] | image_url: width: 1200 | image_tag: loading: 'lazy', alt: block.settings.alt, class: 'leash__img' }}
           {%- elsif block.settings.fallback_asset != blank -%}
             <img
               class="leash__img"
@@ -92,7 +94,7 @@
           "type": "text",
           "id": "fallback_asset",
           "label": "Fallback image file",
-          "info": "Theme asset shown until you pick an image, e.g. leash-use-running.jpg"
+          "info": "File (Content > Files) or theme asset shown until you pick an image, e.g. leash-use-running.jpg"
         },
         { "type": "text", "id": "alt", "label": "Image description" },
         { "type": "text", "id": "title", "label": "Title" },
