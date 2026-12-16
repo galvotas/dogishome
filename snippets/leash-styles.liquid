@@ -180,6 +180,22 @@
     list-style: none;
   }
 
+  .leash-cards__grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @media (max-width: 1000px) {
+    .leash-cards__grid--4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .leash-cards__grid--4 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   .leash-cards__grid:last-child {
     margin-block-end: 0;
   }
