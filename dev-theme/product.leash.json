@@ -70,14 +70,6 @@
             "rating": 5
           }
         },
-        "review_5": {
-          "type": "review",
-          "settings": {
-            "name": "Yara J.",
-            "text": "The comfortable grip gives me excellent control during our walks, and I love the adjustable length for those days when my dog wants to roam a bit!",
-            "rating": 5
-          }
-        },
         "review_6": {
           "type": "review",
           "settings": {
@@ -98,14 +90,7 @@
           "type": "detail",
           "settings": {
             "title": "Product details & care",
-            "content": "<p>Nylon leash with a shock-absorbing bungee section and reflective stitching.</p><p>Adjustable waist belt with a waist bag and built-in poop bag dispenser.</p><p>Two padded handles: one at the belt, one near the clip for close control.</p><p>360° swivel metal clip and a D-ring for extra accessories.</p><p>Care: [add care instructions].</p>"
-          }
-        },
-        "detail_2": {
-          "type": "detail",
-          "settings": {
-            "title": "Why buy more than one?",
-            "content": "<p>One for every dog: walk two dogs hands-free at the same time.</p><p>One for every walker: you and your partner both get your hands back.</p><p>Keep a spare: one in the car or at the cottage, ready to go.</p><p>Save more: every leash is $49.99 when you buy 2 and $44.99 when you buy 3.</p>"
+            "content": "<p>Nylon leash with a stretchy bungee section and reflective stitching.</p><p>Adjustable waist belt with a waist bag and built-in poop bag dispenser.</p><p>Two padded handles: one at the belt, one near the clip for close control.</p><p>360° swivel metal clip and a D-ring for extra accessories.</p>"
           }
         },
         "detail_3": {
@@ -126,11 +111,9 @@
         "review_2",
         "review_3",
         "review_4",
-        "review_5",
         "review_6",
         "review_7",
         "detail_1",
-        "detail_2",
         "detail_3"
       ],
       "settings": {
@@ -256,17 +239,6 @@
             "verified": true
           }
         },
-        "review_5": {
-          "type": "_dih-review",
-          "settings": {
-            "rating": 5,
-            "title": "",
-            "text": "The comfortable grip gives me excellent control during our walks, and I love the adjustable length for those days when my dog wants to roam a bit!",
-            "name": "Yara J.",
-            "date": "",
-            "verified": true
-          }
-        },
         "review_6": {
           "type": "_dih-review",
           "settings": {
@@ -295,7 +267,6 @@
         "review_2",
         "review_3",
         "review_4",
-        "review_5",
         "review_6",
         "review_7"
       ]
@@ -322,7 +293,7 @@
         "row_2": {
           "type": "row",
           "settings": {
-            "feature": "Bungee absorbs sudden pulls",
+            "feature": "Keeps your dog close by your side",
             "other_1": "no",
             "other_2": "no"
           }
@@ -402,7 +373,7 @@
           "type": "_dih-text",
           "settings": {
             "style": "body",
-            "text": "<p>From the soft bungee that takes the shock out of every pull to the extra handle for close control, every detail was chosen with both dogs and their humans in mind.</p>"
+            "text": "<p>From the leash that keeps your dog close by your side to the extra handle for even more control, every detail was chosen with both dogs and their humans in mind.</p>"
           }
         },
         "quote": {
@@ -441,14 +412,14 @@
           "type": "_dih-text",
           "settings": {
             "style": "body",
-            "text": "<p>We believe having a dog shouldn't mean choosing between a clean home and spending time with your best friend.</p>"
+            "text": "<p>We believe life with a dog should be simple, at home and on every walk.</p>"
           }
         },
         "body_2": {
           "type": "_dih-text",
           "settings": {
             "style": "body",
-            "text": "<p>That's why we created Dog is Home — thoughtfully designed essentials that make sharing your space with your dog cleaner, easier and more comfortable.</p>"
+            "text": "<p>That is why we created Dog is Home: well-made essentials that make every day with your dog calmer, cleaner and easier.</p>"
           }
         },
         "body_3": {
@@ -462,7 +433,7 @@
           "type": "_dih-callout",
           "settings": {
             "icon": "heart-handshake",
-            "text": "Every purchase helps a dog find their home: we donate 3% of our profits to dog shelters across the USA, Canada and Australia."
+            "text": "Every purchase helps a dog find their home: 3% of every order goes to dog shelters across the USA."
           }
         }
       },
@@ -495,7 +466,7 @@
           "type": "_dih-accordion-item",
           "settings": {
             "heading": "Can I use it for running?",
-            "content": "<p>Yes. That is what it was made for. The belt sits on your hips, so your arms are free and the bungee keeps the leash from jerking you.</p>",
+            "content": "<p>Yes. That is what it was made for. The belt sits on your hips, so your arms swing freely and your dog stays close by your side while you run.</p>",
             "open": false
           }
         },
@@ -511,15 +482,7 @@
           "type": "_dih-accordion-item",
           "settings": {
             "heading": "Will it fit my waist?",
-            "content": "<p>The waist belt is adjustable. [Add the smallest and largest waist size.]</p>",
-            "open": false
-          }
-        },
-        "question_5": {
-          "type": "_dih-accordion-item",
-          "settings": {
-            "heading": "What size dog is it for?",
-            "content": "<p>[Add the dog weight range the leash is made for.]</p>",
+            "content": "<p>Yes. The waist belt adjusts from 62 to 127 cm (24.4 to 50 in).</p>",
             "open": false
           }
         },
@@ -569,7 +532,6 @@
         "question_2",
         "question_3",
         "question_4",
-        "question_5",
         "question_6",
         "question_7",
         "question_8",
