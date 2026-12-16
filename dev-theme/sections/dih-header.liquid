@@ -8,7 +8,11 @@
 <script src="{{ 'dih.js' | asset_url }}" type="module"></script>
 <header class="dih dih-header">
   <div class="dih-container dih-header__inner">
+    {%- if section.settings.logo_link -%}
     <a class="dih-header__logo" href="{{ routes.root_url }}">
+    {%- else -%}
+    <span class="dih-header__logo">
+    {%- endif -%}
       {%- if section.settings.logo_mark != blank -%}
         {{ section.settings.logo_mark | image_url: height: 96 | image_tag: height: 48, class: 'dih-header__mark', alt: '' }}
       {%- elsif section.settings.logo_mark_asset != blank -%}
@@ -21,7 +25,7 @@
       {%- else -%}
         <span class="dih-header__name">{{ shop.name | escape }}</span>
       {%- endif -%}
-    </a>
+    {%- if section.settings.logo_link -%}</a>{%- else -%}</span>{%- endif -%}
     <dih-cart-button
       class="dih-header__actions"
       data-label-empty="{{ 'dih.header.cart' | t | escape }}"
@@ -128,6 +132,12 @@
   "tag": "div",
   "class": "dih-header-section",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "logo_link",
+      "label": "Link logo to homepage",
+      "default": true
+    },
     {
       "type": "image_picker",
       "id": "logo_mark",
