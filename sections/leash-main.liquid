@@ -112,7 +112,18 @@
           </button>
         </div>
       </div>
-      <div class="leash-main__thumbs">
+      <div class="leash-main__thumbs-row">
+        <button
+          type="button"
+          class="leash__icon-btn leash-main__thumbs-arrow"
+          ref="thumbPrev"
+          on:click="/thumbsPrev"
+          aria-label="{{ 'leash.previous_thumbnails' | t }}"
+          hidden
+        >
+          {% render 'leash-icon', icon: 'chevron-left' %}
+        </button>
+        <div class="leash-main__thumbs" ref="thumbTrack">
         {%- assign image_index = 0 -%}
         {%- for media in product.media -%}
           {%- if media.media_type != 'image' -%}{%- continue -%}{%- endif -%}
@@ -129,6 +140,17 @@
           </button>
           {%- assign image_index = image_index | plus: 1 -%}
         {%- endfor -%}
+        </div>
+        <button
+          type="button"
+          class="leash__icon-btn leash-main__thumbs-arrow"
+          ref="thumbNext"
+          on:click="/thumbsNext"
+          aria-label="{{ 'leash.next_thumbnails' | t }}"
+          hidden
+        >
+          {% render 'leash-icon', icon: 'chevron-right' %}
+        </button>
       </div>
     </leash-carousel-component>
 
@@ -626,10 +648,44 @@
     inset-inline-end: 14px;
   }
 
+  .leash-main__thumbs-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
   .leash-main__thumbs {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    --leash-thumbs-per-view: 6;
+    display: flex;
+    flex: 1;
     gap: 10px;
+    min-width: 0;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .leash-main__thumbs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .leash-main__thumbs .leash-main__thumb {
+    flex: 0 0 calc((100% - (var(--leash-thumbs-per-view) - 1) * 10px) / var(--leash-thumbs-per-view));
+  }
+
+  .leash-main__thumbs-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .leash-main__thumbs-arrow[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .leash-main__thumbs {
+      --leash-thumbs-per-view: 4;
+    }
   }
 
   .leash-main__thumb {
