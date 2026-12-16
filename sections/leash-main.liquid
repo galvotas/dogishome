@@ -317,9 +317,15 @@
         {%- endfor -%}
       </ul>
 
-      {%- if shop.enabled_payment_types.size > 0 -%}
+      {%- liquid
+        assign payment_types = shop.enabled_payment_types
+        if section.settings.payment_icons != blank
+          assign payment_types = section.settings.payment_icons | remove: ' ' | split: ','
+        endif
+      -%}
+      {%- if payment_types.size > 0 -%}
         <ul class="leash-main__payments" aria-label="{{ 'leash.payment_methods' | t }}">
-          {%- for type in shop.enabled_payment_types -%}
+          {%- for type in payment_types -%}
             <li>{{ type | payment_type_svg_tag }}</li>
           {%- endfor -%}
         </ul>
@@ -677,8 +683,8 @@
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    font: 400 15px/1.45 var(--leash-font-body);
-    color: var(--leash-ink-500);
+    font: 600 15px/1.45 var(--leash-font-body);
+    color: var(--leash-ink-900);
   }
 
   .leash-main__bullet strong {
@@ -991,11 +997,15 @@
   .leash-main__payments {
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 6px;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .leash-main__payments li {
+    flex: none;
   }
 
   .leash-main__payments svg {
@@ -1126,7 +1136,14 @@
       "type": "richtext",
       "id": "intro",
       "label": "Intro text",
-      "default": "<p>Your dog stays close and calm, your hands stay free. Made for <strong>daily walks</strong>, <strong>running</strong>, <strong>hiking</strong> and <strong>stroller walks</strong>.</p>"
+      "default": "<p><strong>Fall back in love with your dog walks.</strong> Your dog stays close and calm, your hands stay free. Made for <strong>daily walks</strong>, <strong>running</strong>, <strong>hiking</strong> and <strong>stroller walks</strong>.</p>"
+    },
+    {
+      "type": "text",
+      "id": "payment_icons",
+      "label": "Payment icons",
+      "info": "Payment types in order, separated by commas, such as visa, master, shopify_pay. Leave empty to show every payment method the store accepts.",
+      "default": "visa, master, shopify_pay, apple_pay, paypal, google_pay"
     },
     {
       "type": "header",
@@ -1156,8 +1173,7 @@
     {
       "type": "text",
       "id": "tier_1_text",
-      "label": "Bundle 1 description",
-      "default": "For you and your dog"
+      "label": "Bundle 1 description"
     },
     {
       "type": "text",
@@ -1173,8 +1189,7 @@
     {
       "type": "text",
       "id": "tier_2_text",
-      "label": "Bundle 2 description",
-      "default": "One for each dog or each walker"
+      "label": "Bundle 2 description"
     },
     {
       "type": "text",
@@ -1198,8 +1213,7 @@
     {
       "type": "text",
       "id": "tier_3_text",
-      "label": "Bundle 3 description",
-      "default": "The whole family walks hands-free"
+      "label": "Bundle 3 description"
     },
     {
       "type": "text",

@@ -6,36 +6,36 @@
         "bullet_1": {
           "type": "bullet",
           "settings": {
-            "title": "Hands-free waist belt",
-            "text": "for running, strollers and daily walks"
+            "title": "Hands-free, durable waist belt",
+            "text": ""
           }
         },
         "bullet_2": {
           "type": "bullet",
           "settings": {
-            "title": "Keeps your dog close by your side,",
-            "text": "so they walk calmer and don't run ahead and pull"
+            "title": "Stretchy bungee leash",
+            "text": ""
           }
         },
         "bullet_3": {
           "type": "bullet",
           "settings": {
             "title": "Extra close-control handle",
-            "text": "to keep your dog right next to you"
+            "text": ""
           }
         },
         "bullet_4": {
           "type": "bullet",
           "settings": {
             "title": "Waist bag with poop bag dispenser",
-            "text": "for phone, keys and treats"
+            "text": ""
           }
         },
         "bullet_5": {
           "type": "bullet",
           "settings": {
             "title": "Reflective stitching",
-            "text": "so cars see you on night walks"
+            "text": ""
           }
         },
         "review_1": {
@@ -133,155 +133,66 @@
         "detail_2",
         "detail_3"
       ],
-      "settings": {}
-    },
-    "problem": {
-      "type": "leash-cards",
       "settings": {
-        "background": "cream-200",
-        "heading": "Love your dog. Not the tug of war.",
-        "text": "A walk with your dog should be the best part of the day, not a fight with the leash."
-      },
-      "blocks": {
-        "card_1": {
-          "type": "card",
-          "settings": {
-            "fallback_asset": "leash-problem-pulling.jpg",
-            "alt": "Dog pulling sideways on the leash on a city street",
-            "title": "Pulling on your arm",
-            "text": "Every squirrel or other dog turns the walk into a fight, and your shoulder pays for it."
-          }
-        },
-        "card_2": {
-          "type": "card",
-          "settings": {
-            "fallback_asset": "leash-problem-hands.jpg",
-            "alt": "Owner holding a dog on a leash outside a coffee kiosk",
-            "title": "Never enough hands",
-            "text": "Leash, phone, keys, coffee and poop bags. Something always ends up on the ground."
-          }
-        },
-        "card_3": {
-          "type": "card",
-          "settings": {
-            "fallback_asset": "leash-problem-grip.jpg",
-            "alt": "Close-up of a hand gripping a tight dog leash",
-            "title": "Running is a struggle",
-            "text": "A normal leash swings and jerks, so you never find your rhythm."
-          }
-        }
-      },
-      "block_order": [
-        "card_1",
-        "card_2",
-        "card_3"
-      ]
+        "intro": "<p><strong>Fall back in love with your dog walks.</strong> Your dog stays close and calm, your hands stay free. Made for <strong>daily walks</strong>, <strong>running</strong>, <strong>hiking</strong> and <strong>stroller walks</strong>.</p>",
+        "payment_icons": "visa, master, shopify_pay, apple_pay, paypal, google_pay",
+        "tier_1_text": "",
+        "tier_2_text": "",
+        "tier_3_text": ""
+      }
     },
     "uses": {
       "type": "leash-cards",
       "settings": {
-        "background": "cream-100",
+        "background": "cream-200",
         "eyebrow": "Hands-free freedom",
         "heading": "One leash. Every kind of walk.",
-        "text": "Your dog stays close. Your hands stay free for whatever the day brings.",
+        "text": "A walk with your dog should be the best part of the day, not a fight with the leash.",
         "closing": "More freedom for your dog. Both hands free for you."
       },
       "blocks": {
-        "card_1": {
+        "card_daily": {
+          "type": "card",
+          "settings": {
+            "fallback_asset": "leash-use-walk.jpg",
+            "alt": "Woman on a relaxed walk with her dog",
+            "title": "Daily dog walks",
+            "text": "No more sore arms or juggling the leash, phone and coffee. Your dog walks close and calm, and your hands stay free."
+          }
+        },
+        "card_running": {
           "type": "card",
           "settings": {
             "fallback_asset": "leash-use-running.jpg",
             "alt": "Woman running in the rain with her small dog",
-            "title": "Running & jogging",
-            "text": "Swing your arms freely and keep your pace while the bungee takes the tugs."
+            "title": "Running",
+            "text": "A normal leash swings and jerks, so you never find your rhythm. With the leash on your waist, you keep your pace and swing your arms freely."
           }
         },
-        "card_2": {
+        "card_hiking": {
+          "type": "card",
+          "settings": {
+            "fallback_asset": "leash-use-hiking.jpg",
+            "alt": "Woman hiking on a forest trail with her dog",
+            "title": "Hiking",
+            "text": "Rocks, roots and steep steps need both hands. Your dog stays close and safe by your side the whole trail."
+          }
+        },
+        "card_stroller": {
           "type": "card",
           "settings": {
             "fallback_asset": "leash-use-stroller.jpg",
             "alt": "Baby in a stroller with a dog walking right behind",
             "title": "Stroller walks",
-            "text": "Both hands on the stroller. Your dog walks safely right next to you."
-          }
-        },
-        "card_3": {
-          "type": "card",
-          "settings": {
-            "fallback_asset": "leash-use-walk.jpg",
-            "alt": "Woman on a relaxed walk with her dog",
-            "title": "Everyday walks",
-            "text": "Hold a coffee, answer the phone or pick up after your dog without letting go."
+            "text": "No more pushing a stroller with one hand. Keep both hands on it while your dog walks right next to you."
           }
         }
       },
       "block_order": [
-        "card_1",
-        "card_2",
-        "card_3"
-      ]
-    },
-    "benefits": {
-      "type": "leash-split",
-      "settings": {
-        "background": "cream-200",
-        "media_position": "left",
-        "ratio": "1:1",
-        "fallback_asset": "leash-gray.jpg",
-        "alt": "The hands-free leash set in gray: waist bag, bungee leash and handles",
-        "eyebrow": "Why dogs and humans love it",
-        "heading": "Everything your dog needs. Everything your hands want.",
-        "lead": "A leash, a control handle and a walking bag in one simple set, made for active dog parents.",
-        "lead_style": "regular"
-      },
-      "blocks": {
-        "benefit_1": {
-          "type": "benefit",
-          "settings": {
-            "icon": "hand",
-            "title": "Hands-free waist belt",
-            "text": "The adjustable belt sits on your hips, so the pull goes to your core, not your arm."
-          }
-        },
-        "benefit_2": {
-          "type": "benefit",
-          "settings": {
-            "icon": "activity",
-            "title": "Shock-absorbing bungee",
-            "text": "The elastic part softens sudden pulls. Gentler for you and for your dog's neck."
-          }
-        },
-        "benefit_3": {
-          "type": "benefit",
-          "settings": {
-            "icon": "grip",
-            "title": "Extra close-control handle",
-            "text": "A second padded handle near the clip. Grab it to keep your dog right by your side when crossing the road or passing other dogs."
-          }
-        },
-        "benefit_4": {
-          "type": "benefit",
-          "settings": {
-            "icon": "package",
-            "title": "Waist bag with poop bag dispenser",
-            "text": "Pockets for your phone, keys, cards and treats, plus a built-in dispenser for poop bags."
-          }
-        },
-        "benefit_5": {
-          "type": "benefit",
-          "settings": {
-            "icon": "moon",
-            "title": "Reflective & tangle-free",
-            "text": "Reflective stitching for early mornings and late evenings. The 360° swivel clip stops the leash from twisting."
-          }
-        }
-      },
-      "block_order": [
-        "benefit_1",
-        "benefit_2",
-        "benefit_3",
-        "benefit_4",
-        "benefit_5"
+        "card_daily",
+        "card_running",
+        "card_hiking",
+        "card_stroller"
       ]
     },
     "reviews": {
@@ -491,7 +402,7 @@
         "image_focus": "object-position: 50% 70%",
         "eyebrow": "Our mission",
         "heading": "Because dogs belong wherever we are.",
-        "lead": "On the couch. In our beds. On our adventures.",
+        "lead": "",
         "lead_style": "bold"
       },
       "blocks": {
@@ -617,9 +528,7 @@
   },
   "order": [
     "main",
-    "problem",
     "uses",
-    "benefits",
     "reviews",
     "comparison",
     "groomer",
