@@ -19,8 +19,21 @@
   if compare_each == null or compare_each <= base_price
     assign compare_each = base_price
   endif
-  assign off_2 = section.settings.tier_2_off | times: 100 | round
-  assign off_3 = section.settings.tier_3_off | times: 100 | round
+  # Bundle discount per leash: a percentage of the price, rounded down to the
+  # cent like Shopify's percentage discounts, or a fixed amount when the
+  # percentage is 0. Keep these in step with the leash bundle discounts in Shopify.
+  assign pct_2 = section.settings.tier_2_percent | default: 0
+  assign pct_3 = section.settings.tier_3_percent | default: 0
+  if pct_2 > 0
+    assign off_2 = base_price | times: pct_2 | divided_by: 100 | floor
+  else
+    assign off_2 = section.settings.tier_2_off | times: 100 | round
+  endif
+  if pct_3 > 0
+    assign off_3 = base_price | times: pct_3 | divided_by: 100 | floor
+  else
+    assign off_3 = section.settings.tier_3_off | times: 100 | round
+  endif
   assign default_bundle = section.settings.default_bundle | plus: 0
   assign rating_count = section.settings.rating_count
   assign review_blocks = section.blocks | where: 'type', 'review'
@@ -1257,11 +1270,23 @@
       "default": "Most popular"
     },
     {
+      "type": "range",
+      "id": "tier_2_percent",
+      "label": "Bundle 2: percent off each leash",
+      "info": "Match the leash bundle discount in Shopify. Set to 0 to use a fixed amount off instead.",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": 10
+    },
+    {
       "type": "number",
       "id": "tier_2_off",
       "label": "Bundle 2: amount off each leash",
-      "info": "In store currency. 10 turns $59.99 into $49.99.",
-      "default": 10
+      "info": "In store currency. Used only when the percent above is 0.",
+      "default": 10,
+      "visible_if": "{{ section.settings.tier_2_percent == 0 }}"
     },
     {
       "type": "text",
@@ -1281,11 +1306,23 @@
       "default": "Best value"
     },
     {
+      "type": "range",
+      "id": "tier_3_percent",
+      "label": "Bundle 3: percent off each leash",
+      "info": "Match the leash bundle discount in Shopify. Set to 0 to use a fixed amount off instead.",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
       "type": "number",
       "id": "tier_3_off",
       "label": "Bundle 3: amount off each leash",
-      "info": "In store currency. 15 turns $59.99 into $44.99.",
-      "default": 15
+      "info": "In store currency. Used only when the percent above is 0.",
+      "default": 15,
+      "visible_if": "{{ section.settings.tier_3_percent == 0 }}"
     },
     {
       "type": "header",
